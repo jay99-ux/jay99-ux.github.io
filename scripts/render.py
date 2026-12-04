@@ -373,6 +373,14 @@ def render_headline(h):
 
 # ---------------------------------------------------------------- 페이지
 
+def icons(root):
+    """브라우저 탭 아이콘(파비콘)과 휴대폰 홈 화면 아이콘."""
+    return ('<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">'
+            '<link rel="icon" href="' + root + 'favicon-32.png" sizes="32x32" type="image/png">'
+            '<link rel="apple-touch-icon" href="' + root + 'apple-touch-icon.png">'
+            '<meta name="theme-color" content="#12305a">')
+
+
 def share_meta(d, url, site_url):
     """카톡·문자·슬랙 링크 미리보기(오픈그래프)."""
     title = "미국장 모닝 브리핑 " + short(brief_day(d)) + " · by Jay"
@@ -444,7 +452,7 @@ def page(d, root, prev_date=None, next_date=None, is_latest=False, perf_symbols=
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         "<title>" + escape(title) + "</title>"
         + (share_meta(d, site_url + ("" if is_latest else "archive/" + md + ".html"), site_url) if site_url else "")
-        + '<link rel="stylesheet" href="' + root + 'style.css?v=' + CSS_VER + '"></head><body><div class="wrap">'
+        + icons(root) + '<link rel="stylesheet" href="' + root + 'style.css?v=' + CSS_VER + '"></head><body><div class="wrap">'
         '<header><div class="label">US Market Morning Brief</div><h1>미국장 모닝 브리핑<span class="byline">by Jay</span></h1>'
         '<div class="asof"><b>' + (kdate(bd.isoformat()) if bd else "") + " 아침 브리핑</b> · "
         + short(md) + " 미국장 마감 기준 · 자동 갱신 " + escape(gen) + "</div>"
@@ -476,7 +484,7 @@ def archive_index(entries, root="../"):
         '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         "<title>지난 브리핑 · 미국장 모닝 브리핑</title>"
-        '<link rel="stylesheet" href="' + root + 'style.css?v=' + CSS_VER + '"></head><body><div class="wrap">'
+        + icons(root) + '<link rel="stylesheet" href="' + root + 'style.css?v=' + CSS_VER + '"></head><body><div class="wrap">'
         '<header><div class="label">Archive</div><h1>지난 브리핑</h1>'
         '<nav class="pager"><span></span><a href="' + root + 'index.html">최신 브리핑으로</a><span></span></nav></header>'
         '<section><ul class="archive"><li class="head"><span>브리핑 날짜 (한국)</span><span>S&amp;P 500</span><span>나스닥</span><span>다우</span></li>'
