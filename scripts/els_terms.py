@@ -89,21 +89,32 @@ def parse_terms(seg):
     m = re.search(r"(\d{2})\s*%\s*\]?\s*미만으로\s*하락한\s*적", seg)
     if m:
         t["knock_in"] = int(m.group(1))
-    elif "하락한 적" not in seg and t.get("barriers"):
-        t["knock_in"] = None  # 낙인 문구가 없으면 노낙인으로 봄
+    elif re.search(r"노\s*낙인|No[\s-]*Knock[\s-]*In|낙인\s*(?:조건\s*)?없|하락한계가격\s*(?:조건\s*)?없", seg, re.I):
+        t["knock_in"] = None  # 원문에 노낙인이라고 적힌 경우만 노낙인으로 표시 (못 찾으면 '원문 확인')
     m = re.search(r"모집총액[\s|]*([\d,]{9,})", seg)
     if m:
         t["amount"] = int(m.group(1).replace(",", ""))
     return t
 
 
+SUMMARY = re.compile(r"주가연계증권\s*\|\s*(?:제\s*)?(\d{1,6})\s*(?:회)?\s*\|\s*([\d,]{7,})\s*\|\s*([^|\n]+?)\s*\|")
+
+
 def extract(text, max_rounds=60):
     """원문 텍스트 → [{round, name, ...조건}] (원문에 나온 순서)."""
-    seen, order = {}, []
+    seen, order, summary = {}, [], {}
     for m in NAME.finditer(text):
         r = m.group(2)
         if r not in seen:
             seen[r] = " ".join(m.group(1).split())
+            order.append(r)
+    # 종목명 표가 없는 서식(삼성증권 등): 맨 앞 '모집 또는 매출에 관한 사항의 요약' 표에서 회차를 찾음
+    for m in SUMMARY.finditer(text):
+        r = m.group(1)
+        summary[r] = {"amount": int(m.group(2).replace(",", "")),
+                      "underlyings": [u.strip() for u in re.split(r"\s*/\s*|\s*,\s*", m.group(3)) if u.strip()][:4]}
+        if r not in seen:
+            seen[r] = "제" + r + "회 주가연계증권"
             order.append(r)
     order = order[:max_rounds]
     segs = segments(text, set(order))
@@ -116,5 +127,7 @@ def extract(text, max_rounds=60):
             continue
         item = {"round": r, "name": name}
         item.update(parse_terms(segs.get(r, "")))
+        for k, v in summary.get(r, {}).items():
+            item.setdefault(k, v)
         out.append(item)
     return out
