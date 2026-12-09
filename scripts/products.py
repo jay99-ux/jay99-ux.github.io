@@ -194,8 +194,14 @@ def dart_filings(cfg, now):
                 debug["empty"] += 1
                 i = max(0, text.find("기초자산") - 800)
                 debug.setdefault("samples", {}).setdefault(r["corp"], text[i:i + 8000])
-            elif not any(f.get("coupon") for f in found):
-                debug.setdefault("sample_nocoupon", text[:6000])
+            else:
+                miss = [f for f in found if not f.get("barriers") or not f.get("sub_end") or not f.get("maturity_m")]
+                if miss and r["corp"] not in debug.setdefault("probe", {}):
+                    i = max(0, text.find("자동조기상환평가일") - 1500)
+                    j = max(0, text.find("청약") - 300)
+                    debug["probe"][r["corp"]] = {"missing": {k: sum(1 for f in found if not f.get(k)) for k in
+                                                             ("barriers", "sub_end", "maturity_m", "period_m", "knock_in", "underlyings")},
+                                                 "of": len(found), "at_early": text[i:i + 6000], "at_sub": text[j:j + 2000]}
             for f in found:
                 f.update({"corp": r["corp"], "no": r["no"], "filed": r["date"]})
                 items.append(f)
@@ -404,23 +410,27 @@ def els_card(it, today):
     coupon = ('<span class="cp">연 ' + format(it["coupon"], ".2f").rstrip("0").rstrip(".") + "%</span>"
               if it.get("coupon") else '<span class="cp na">수익률 원문 확인</span>')
     bars = it.get("barriers") or []
-    sched = "-".join(format(b, "g") for b in bars)
-    if it.get("maturity_barrier") and (not bars or it["maturity_barrier"] != bars[-1]):
-        sched += ("-" if sched else "") + str(it["maturity_barrier"])
+    steps = bars + ([it["maturity_barrier"]] if it.get("maturity_barrier") else [])
+    sched = "-".join(format(b, "g") for b in steps) if bars else ""
+    if not bars and it.get("maturity_barrier"):
+        sched = "조기상환 원문 확인 · 만기 " + str(it["maturity_barrier"])
+    term = []
+    if it.get("maturity_m"):
+        mm = it["maturity_m"]
+        term.append((format(mm / 12, "g") + "년" if mm % 6 == 0 else str(mm) + "개월") + " 만기")
+    if it.get("period_m"):
+        term.append(str(it["period_m"]) + "개월 평가")
     ki = it.get("knock_in", "?")
     ki_txt = "노낙인" if ki is None else ("낙인 " + str(ki) + "%" if ki != "?" else "낙인 원문 확인")
     facts = []
-    if sched:
-        facts.append("상환조건 <b>" + escape(sched) + "</b>")
     if ki_txt:
         facts.append(('<b class="ki">' if ki not in (None, "?") else "<b>") + ki_txt + "</b>")
-    if bars:
-        facts.append(str(len(bars) + 1) + "회 평가")
     if it.get("grade"):
         facts.append(str(it["grade"]) + "등급")
+    if term:
+        facts.insert(0, "<b>" + " · ".join(term) + "</b>")
     period = (_md(it.get("sub_start", "")) + " ~ " + _md(end)) if end else ""
     url = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + it["no"]
-    steps = bars + ([it["maturity_barrier"]] if it.get("maturity_barrier") else [])
     attrs = {
         "data-firm": firm,
         "data-cp": format(it.get("coupon") or -1, "g"),
@@ -433,7 +443,9 @@ def els_card(it, today):
             + ' href="' + escape(url, quote=True) + '" target="_blank" rel="noopener noreferrer">'
             '<div class="eh"><span class="firm">' + escape(firm) + " " + escape(it["round"]) + "회</span>" + state + "</div>"
             '<div class="uls">' + (unders or '<span class="ul">기초자산 원문 확인</span>') + "</div>"
-            + coupon + '<div class="facts">' + " · ".join(facts) + "</div>"
+            + coupon
+            + ('<div class="steps">' + escape(sched) + "</div>" if sched else '<div class="steps na">상환조건 원문 확인</div>')
+            + '<div class="facts">' + " · ".join(facts) + "</div>"
             '<div class="date">' + (("청약 " + period) if period else "청약일 원문 확인") + "</div></a>")
 
 
@@ -574,7 +586,7 @@ def demo(cfg, day):
                       "filed": day.replace("-", ""), "underlyings": u,
                       "coupon": round(rnd.uniform(11, 19) if stock else rnd.uniform(6, 9), 2),
                       "barriers": [85, 85, 80, 80, 75] if stock else [90, 90, 85, 85, 80], "maturity_barrier": 65 if stock else 75,
-                      "knock_in": (40 if stock else 45) if i % 4 else None, "grade": 1 if stock else 2,
+                      "knock_in": (40 if stock else 45) if i % 4 else None, "grade": 1 if stock else 2, "maturity_m": 36, "period_m": 6 if i % 3 else 4,
                       "sub_start": st.isoformat(), "sub_end": (st + timedelta(days=3)).isoformat()})
     dart = {"enabled": True, "begin": (end - timedelta(days=7)).isoformat(), "end": day, "rows": [], "items": els_items}
     return {"generated_at": datetime.fromisoformat(day + "T22:40:00+00:00").isoformat(),

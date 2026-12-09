@@ -263,3 +263,5 @@ a.card.els:hover { border-color: var(--accent); }
 .chips .lab:first-child { margin-left: 0; }
 .chips.sorts .lab + button, .chips.sorts button + .lab { }
 .chips.sorts .lab:not(:first-child) { margin-left: 10px; }
+.els .steps { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+.els .steps.na { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); }
