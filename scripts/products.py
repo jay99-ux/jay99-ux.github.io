@@ -390,6 +390,18 @@ def short_ul(u):
     return u.strip() or u
 
 
+INDEX_WORDS = ("지수", "KOSPI", "S&P", "SPX", "EURO", "STOXX", "NIKKEI", "닛케이", "HSCEI", "HSI", "항셍", "NASDAQ",
+               "나스닥", "NDX", "DOW", "다우", "RUSSELL", "CSI", "TOPIX", "DAX", "FTSE", "SX5E", "NKY", "MSCI")
+
+
+def kind_of(unders):
+    """기초자산이 모두 지수 → 지수형, 하나라도 개별 종목 → 종목형(지수+종목 혼합 포함), 모르면 ''."""
+    if not unders:
+        return ""
+    is_idx = [any(w in u.upper() for w in INDEX_WORDS) for u in unders]
+    return "idx" if all(is_idx) else "stk"
+
+
 def _md(iso):
     try:
         d = date.fromisoformat(iso)
@@ -437,6 +449,7 @@ def els_card(it, today):
         "data-ki": "0" if ki is None else (str(ki) if ki != "?" else "999"),  # 노낙인=0, 모름=맨 뒤
         "data-step": format(sum(steps) / len(steps), ".2f") if steps else "999",
         "data-open": "0" if closed else "1",
+        "data-kind": kind_of(it.get("underlyings") or []),
     }
     return ('<a class="card els' + (" closed" if closed else "") + '" '
             + " ".join(k + '="' + escape(v, quote=True) + '"' for k, v in attrs.items())
@@ -475,14 +488,15 @@ def render_dart(d, today=None):
              '<div class="chips sorts" role="group" aria-label="정렬"><span class="lab">정렬</span>'
              '<button class="on" data-sort="cp">수익률순</button><button data-sort="ki">저낙인순</button>'
              '<button data-sort="step">저스텝순</button>'
-             '<span class="lab">조건</span><button data-only="noki">노낙인만</button><button data-only="open">청약 가능만</button></div>')
+             '<span class="lab">조건</span><button data-only="noki">노낙인만</button><button data-only="open">청약 가능만</button>'
+             '<button data-kind="idx">지수형</button><button data-kind="stk">종목형</button></div>')
     coupons = [i["coupon"] for i in open_ if i.get("coupon")]
     note = ""
     if coupons:
         note = ('<div class="knote">청약 가능 ' + str(len(open_)) + "개 · 연 수익률 " + format(min(coupons), ".2f")
                 + "% ~ " + format(max(coupons), ".2f") + "% (중간값 " + format(sorted(coupons)[len(coupons) // 2], ".2f") + "%)</div>")
     script = """<script>(function(){
-var grid=document.querySelector('.elsgrid'),cards=[].slice.call(grid.children),st={f:'',sort:'cp',noki:false,open:false};
+var grid=document.querySelector('.elsgrid'),cards=[].slice.call(grid.children),st={f:'',sort:'cp',noki:false,open:false,kind:''};
 function n(c,k){return parseFloat(c.getAttribute('data-'+k))}
 var cmp={cp:function(a,b){return n(b,'cp')-n(a,'cp')},
 ki:function(a,b){return n(a,'ki')-n(b,'ki')||n(b,'cp')-n(a,'cp')},
@@ -490,18 +504,20 @@ step:function(a,b){return n(a,'step')-n(b,'step')||n(b,'cp')-n(a,'cp')}};
 function apply(){
 cards.sort(function(a,b){return n(b,'open')-n(a,'open')||cmp[st.sort](a,b)});
 var shown=0;cards.forEach(function(c){grid.appendChild(c);
-var ok=(!st.f||c.getAttribute('data-firm')===st.f)&&(!st.noki||n(c,'ki')===0)&&(!st.open||n(c,'open')===1);
+var ok=(!st.f||c.getAttribute('data-firm')===st.f)&&(!st.noki||n(c,'ki')===0)&&(!st.open||n(c,'open')===1)&&(!st.kind||c.getAttribute('data-kind')===st.kind);
 c.style.display=ok?'':'none';if(ok)shown++});
 document.querySelector('.elsnone').style.display=shown?'none':''}
 document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){
 if(b.hasAttribute('data-f')){st.f=b.getAttribute('data-f');b.parentNode.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b)})}
 else if(b.hasAttribute('data-sort')){st.sort=b.getAttribute('data-sort');b.parentNode.querySelectorAll('[data-sort]').forEach(function(x){x.classList.toggle('on',x===b)})}
+else if(b.hasAttribute('data-kind')){var v=b.getAttribute('data-kind');st.kind=st.kind===v?'':v;b.parentNode.querySelectorAll('[data-kind]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-kind')===st.kind)})}
 else{var k=b.getAttribute('data-only');st[k]=!st[k];b.classList.toggle('on',st[k])}
 apply()})});apply()})()</script>"""
     return (note + chips + '<div class="elsgrid">' + "".join(els_card(i, today) for i in ordered) + "</div>"
             '<p class="empty elsnone" style="display:none">조건에 맞는 상품이 없습니다.</p>'
             '<p class="note">청약 가능한 상품이 항상 위에 옵니다. <b>저낙인순</b>은 낙인 기준이 낮은(안전한) 순이며 노낙인이 맨 앞, '
-            "<b>저스텝순</b>은 조기상환·만기 기준의 평균이 낮은(상환받기 쉬운) 순입니다. 같은 값이면 수익률 높은 순. 상환조건은 차수별 조기상환 기준(최초기준가 대비 %)이고 "
+            "<b>저스텝순</b>은 조기상환·만기 기준의 평균이 낮은(상환받기 쉬운) 순입니다. <b>지수형</b>은 기초자산이 모두 지수, "
+            "<b>종목형</b>은 개별 종목이 하나라도 들어간 상품(지수+종목 혼합 포함)입니다. 같은 값이면 수익률 높은 순. 상환조건은 차수별 조기상환 기준(최초기준가 대비 %)이고 "
             "마지막 숫자가 만기 기준입니다. 공시 원문에서 자동으로 읽어 온 값이라 틀릴 수 있으니, 카드를 눌러 DART 원문으로 꼭 확인하세요.</p>"
             + script)
 
