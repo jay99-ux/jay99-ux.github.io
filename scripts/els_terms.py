@@ -1,0 +1,120 @@
+"""DART 일괄신고추가서류(ELS) 원문에서 회차별 조건을 뽑아냅니다.
+
+공시 원문 형식은 증권사마다 조금씩 달라서, 자주 쓰이는 문구를 기준으로 '찾을 수 있는 만큼' 찾습니다.
+못 찾은 항목은 비워 두고, 화면에서는 원문 링크로 확인하도록 합니다.
+"""
+import io
+import re
+import zipfile
+from html import unescape
+
+CELL_END = re.compile(r"</(TD|TH|TE|TU)\s*>", re.I)
+ROW_END = re.compile(r"</(TR|P|TITLE|SECTION-\d|LIBRARY)\s*>|<BR\s*/?>", re.I)
+TAG = re.compile(r"<[^>]+>")
+
+
+def xml_to_text(raw):
+    s = CELL_END.sub(" | ", raw)
+    s = ROW_END.sub("\n", s)
+    s = TAG.sub(" ", s)
+    s = unescape(s).replace("\xa0", " ").replace("［", "[").replace("］", "]")
+    s = re.sub(r"[ \t\r\f\v]+", " ", s)
+    return "\n".join(line.strip() for line in s.split("\n") if line.strip())
+
+
+def zip_to_text(blob):
+    """DART document.xml 응답(zip) → 본문 텍스트. 파일이 여러 개면 가장 큰 것(본문)을 씀."""
+    zf = zipfile.ZipFile(io.BytesIO(blob))
+    names = sorted(zf.namelist(), key=lambda n: zf.getinfo(n).file_size, reverse=True)
+    if not names:
+        raise ValueError("빈 문서")
+    data = zf.read(names[0])
+    for enc in ("utf-8", "cp949"):
+        try:
+            return xml_to_text(data.decode(enc))
+        except UnicodeDecodeError:
+            continue
+    return xml_to_text(data.decode("utf-8", errors="replace"))
+
+
+NAME = re.compile(r"종목명\s*\|[\s|]*([^|\n]*?제\s?(\d{1,6})\s?회[^|\n]*)")
+ROUND = re.compile(r"제\s?(\d{1,6})\s?회")
+DATE = r"(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일"
+
+
+def _date(m):
+    return m.group(1) + "-" + m.group(2).zfill(2) + "-" + m.group(3).zfill(2) if m else ""
+
+
+def segments(text, rounds):
+    """회차별 텍스트 묶음: 회차 이름이 나온 곳부터 다른 회차 이름이 나올 때까지를 그 회차 몫으로 모음."""
+    marks = [(m.start(), m.group(1)) for m in ROUND.finditer(text) if m.group(1) in rounds]
+    seg = {r: [] for r in rounds}
+    for i, (pos, r) in enumerate(marks):
+        end = next((p for p, r2 in marks[i + 1:] if r2 != r), len(text))
+        if end > pos:
+            seg[r].append(text[pos:end])
+    return {r: "\n".join(v) for r, v in seg.items()}
+
+
+def _num(s):
+    return float(s) if "." in s else int(s)
+
+
+def parse_terms(seg):
+    t = {}
+    m = re.search(r"기초자산\s*\|[\s|]*([^|\n]+)", seg)
+    if m:
+        t["underlyings"] = [u.strip() for u in re.split(r"\s*/\s*|\s*,\s*", m.group(1)) if u.strip()][:4]
+    t["sub_start"] = _date(re.search(r"청약시작일[\s|]*" + DATE, seg))
+    t["sub_end"] = _date(re.search(r"청약종료일[\s|]*" + DATE, seg))
+    m = re.search(r"\(\s*(\d)\s*등급\s*\)|상품위험등급\s*:?\s*(\d)\s*등급|(\d)\s*등급\s*\(", seg)
+    if m:
+        t["grade"] = int(next(g for g in m.groups() if g))
+    m = re.search(r"연\s*\[?\s*(\d{1,2}\.\d{1,3})\s*\]?\s*%", seg)
+    if m:
+        t["coupon"] = float(m.group(1))
+    # 조기상환 기준: "N차 ... 최초기준가격의 85% 이상" / "[최초기준가격×85%]"
+    bars = {}
+    for line in seg.split("\n"):
+        for m in re.finditer(r"(\d{1,2})\s*차[^\n]{0,140}?최초기준가격\s*(?:의|×|x|X|\*)?\s*\[?\s*(\d{2,3}(?:\.\d+)?)\s*%", line):
+            n = int(m.group(1))
+            if 1 <= n <= 12 and n not in bars:
+                bars[n] = _num(m.group(2))
+    if bars:
+        t["barriers"] = [bars[k] for k in sorted(bars)]
+    m = re.search(r"만기평가가격이[^\n]{0,80}?최초기준가격\s*(?:의|×|x|X|\*)?\s*\[?\s*(\d{2,3})\s*%\s*\]?\s*이상", seg)
+    if m:
+        t["maturity_barrier"] = int(m.group(1))
+    m = re.search(r"(\d{2})\s*%\s*\]?\s*미만으로\s*하락한\s*적", seg)
+    if m:
+        t["knock_in"] = int(m.group(1))
+    elif "하락한 적" not in seg and t.get("barriers"):
+        t["knock_in"] = None  # 낙인 문구가 없으면 노낙인으로 봄
+    m = re.search(r"모집총액[\s|]*([\d,]{9,})", seg)
+    if m:
+        t["amount"] = int(m.group(1).replace(",", ""))
+    return t
+
+
+def extract(text, max_rounds=60):
+    """원문 텍스트 → [{round, name, ...조건}] (원문에 나온 순서)."""
+    seen, order = {}, []
+    for m in NAME.finditer(text):
+        r = m.group(2)
+        if r not in seen:
+            seen[r] = " ".join(m.group(1).split())
+            order.append(r)
+    order = order[:max_rounds]
+    segs = segments(text, set(order))
+    out = []
+    for r in order:
+        name = seen[r]
+        if "주가연계" not in name and "ELS" not in name.upper():
+            continue  # ELB·DLS 등은 제외
+        if "파생결합사채" in name:
+            continue
+        item = {"round": r, "name": name}
+        item.update(parse_terms(segs.get(r, "")))
+        out.append(item)
+    return out
