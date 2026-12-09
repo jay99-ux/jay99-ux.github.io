@@ -87,7 +87,7 @@
     "_설명": "금융상품 동향 페이지(products.html) 설정. underlyings 심볼은 Yahoo 표기, barriers 는 6개월마다 조기상환 기준(%) 예시입니다.",
     "underlyings": [
         {"name": "S&P 500", "short": "S&P", "symbol": "^GSPC", "chart": "SP:SPX"},
-        {"name": "코스피200", "short": "K200", "symbol": "^KS200", "chart": "KRX:KOSPI200"},
+        {"name": "코스피200", "short": "K200", "symbol": "^KS200", "chart": "KRX:KOSPI200", "fallback": ["069500.KS"]},
         {"name": "유로스톡스50", "short": "SX5E", "symbol": "^STOXX50E", "chart": "TVC:SX5E"},
         {"name": "닛케이225", "short": "닛케이", "symbol": "^N225", "chart": "TVC:NI225"},
         {"name": "홍콩 H지수(HSCEI)", "short": "HSCEI", "symbol": "^HSCE", "chart": "HSI:HSCEI"}
