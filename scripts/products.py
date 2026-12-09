@@ -393,8 +393,17 @@ def els_card(it, today):
         facts.append(str(it["grade"]) + "등급")
     period = (_md(it.get("sub_start", "")) + " ~ " + _md(end)) if end else ""
     url = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + it["no"]
-    return ('<a class="card els' + (" closed" if closed else "") + '" data-firm="' + escape(firm, quote=True)
-            + '" href="' + escape(url, quote=True) + '" target="_blank" rel="noopener noreferrer">'
+    steps = bars + ([it["maturity_barrier"]] if it.get("maturity_barrier") else [])
+    attrs = {
+        "data-firm": firm,
+        "data-cp": format(it.get("coupon") or -1, "g"),
+        "data-ki": "0" if ki is None else (str(ki) if ki != "?" else "999"),  # 노낙인=0, 모름=맨 뒤
+        "data-step": format(sum(steps) / len(steps), ".2f") if steps else "999",
+        "data-open": "0" if closed else "1",
+    }
+    return ('<a class="card els' + (" closed" if closed else "") + '" '
+            + " ".join(k + '="' + escape(v, quote=True) + '"' for k, v in attrs.items())
+            + ' href="' + escape(url, quote=True) + '" target="_blank" rel="noopener noreferrer">'
             '<div class="eh"><span class="firm">' + escape(firm) + " " + escape(it["round"]) + "회</span>" + state + "</div>"
             '<div class="uls">' + (unders or '<span class="ul">기초자산 원문 확인</span>') + "</div>"
             + coupon + '<div class="facts">' + " · ".join(facts) + "</div>"
@@ -423,18 +432,37 @@ def render_dart(d, today=None):
     count = {f: sum(1 for i in items if FIRM_SHORT.get(i["corp"], i["corp"]) == f) for f in order}
     chips = ('<div class="chips" role="group" aria-label="증권사"><button class="on" data-f="">전체 ' + str(len(items)) + "</button>"
              + "".join('<button data-f="' + escape(f, quote=True) + '">' + escape(f) + " " + str(count[f]) + "</button>" for f in order)
-             + "</div>")
+             + "</div>"
+             '<div class="chips sorts" role="group" aria-label="정렬"><span class="lab">정렬</span>'
+             '<button class="on" data-sort="cp">수익률순</button><button data-sort="ki">저낙인순</button>'
+             '<button data-sort="step">저스텝순</button>'
+             '<span class="lab">조건</span><button data-only="noki">노낙인만</button><button data-only="open">청약 가능만</button></div>')
     coupons = [i["coupon"] for i in open_ if i.get("coupon")]
     note = ""
     if coupons:
         note = ('<div class="knote">청약 가능 ' + str(len(open_)) + "개 · 연 수익률 " + format(min(coupons), ".2f")
                 + "% ~ " + format(max(coupons), ".2f") + "% (중간값 " + format(sorted(coupons)[len(coupons) // 2], ".2f") + "%)</div>")
-    script = ("<script>document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){"
-              "document.querySelectorAll('.chips button').forEach(function(x){x.classList.toggle('on',x===b)});"
-              "var f=b.getAttribute('data-f');document.querySelectorAll('.els').forEach(function(c){"
-              "c.style.display=(!f||c.getAttribute('data-firm')===f)?'':'none'})})})</script>")
+    script = """<script>(function(){
+var grid=document.querySelector('.elsgrid'),cards=[].slice.call(grid.children),st={f:'',sort:'cp',noki:false,open:false};
+function n(c,k){return parseFloat(c.getAttribute('data-'+k))}
+var cmp={cp:function(a,b){return n(b,'cp')-n(a,'cp')},
+ki:function(a,b){return n(a,'ki')-n(b,'ki')||n(b,'cp')-n(a,'cp')},
+step:function(a,b){return n(a,'step')-n(b,'step')||n(b,'cp')-n(a,'cp')}};
+function apply(){
+cards.sort(function(a,b){return n(b,'open')-n(a,'open')||cmp[st.sort](a,b)});
+var shown=0;cards.forEach(function(c){grid.appendChild(c);
+var ok=(!st.f||c.getAttribute('data-firm')===st.f)&&(!st.noki||n(c,'ki')===0)&&(!st.open||n(c,'open')===1);
+c.style.display=ok?'':'none';if(ok)shown++});
+document.querySelector('.elsnone').style.display=shown?'none':''}
+document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){
+if(b.hasAttribute('data-f')){st.f=b.getAttribute('data-f');b.parentNode.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b)})}
+else if(b.hasAttribute('data-sort')){st.sort=b.getAttribute('data-sort');b.parentNode.querySelectorAll('[data-sort]').forEach(function(x){x.classList.toggle('on',x===b)})}
+else{var k=b.getAttribute('data-only');st[k]=!st[k];b.classList.toggle('on',st[k])}
+apply()})});apply()})()</script>"""
     return (note + chips + '<div class="elsgrid">' + "".join(els_card(i, today) for i in ordered) + "</div>"
-            '<p class="note">청약 가능한 상품을 수익률 높은 순으로 먼저 보여줍니다. 상환조건은 차수별 조기상환 기준(최초기준가 대비 %)이고 '
+            '<p class="empty elsnone" style="display:none">조건에 맞는 상품이 없습니다.</p>'
+            '<p class="note">청약 가능한 상품이 항상 위에 옵니다. <b>저낙인순</b>은 낙인 기준이 낮은(안전한) 순이며 노낙인이 맨 앞, '
+            "<b>저스텝순</b>은 조기상환·만기 기준의 평균이 낮은(상환받기 쉬운) 순입니다. 같은 값이면 수익률 높은 순. 상환조건은 차수별 조기상환 기준(최초기준가 대비 %)이고 "
             "마지막 숫자가 만기 기준입니다. 공시 원문에서 자동으로 읽어 온 값이라 틀릴 수 있으니, 카드를 눌러 DART 원문으로 꼭 확인하세요.</p>"
             + script)
 

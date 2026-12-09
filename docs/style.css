@@ -258,3 +258,8 @@ a.card.els:hover { border-color: var(--accent); }
 .els .facts b.ki { color: var(--up); }
 @media (max-width: 820px) { .elsgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .elsgrid { grid-template-columns: minmax(0, 1fr); } }
+.chips.sorts { align-items: center; }
+.chips .lab { font-size: 12px; color: var(--muted); margin: 0 2px 0 4px; }
+.chips .lab:first-child { margin-left: 0; }
+.chips.sorts .lab + button, .chips.sorts button + .lab { }
+.chips.sorts .lab:not(:first-child) { margin-left: 10px; }
