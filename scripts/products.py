@@ -33,21 +33,34 @@ def yahoo_series(symbol, rng="5y"):
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(symbol, safe="")
            + "?range=" + rng + "&interval=1d")
     res = json.loads(sources.get(url))["chart"]["result"][0]
-    offset = res["meta"].get("gmtoffset", 0)
+    meta = res["meta"]
+    offset = meta.get("gmtoffset", 0)
     by_date = {}
     for ts, v in zip(res.get("timestamp") or [], res["indicators"]["quote"][0]["close"]):
         if v is not None:
             by_date[datetime.fromtimestamp(ts + offset, timezone.utc).strftime("%Y-%m-%d")] = float(v)
-    meta = res["meta"]
-    price, when = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
-    if price is not None and when:
-        d = datetime.fromtimestamp(when + offset, timezone.utc).strftime("%Y-%m-%d")
-        if not by_date or d > max(by_date):
-            by_date[d] = float(price)
+    # 장중에 실행되면 오늘 값은 '종가'가 아니라 장중 시세이므로 버림 (아시아 지수는 한국 낮 시간에 장중)
+    reg = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+    now_ts = datetime.now(timezone.utc).timestamp()
+    if reg.get("start") and reg.get("end") and reg["start"] <= now_ts < reg["end"]:
+        by_date.pop(datetime.fromtimestamp(reg["start"] + offset, timezone.utc).strftime("%Y-%m-%d"), None)
     pts = sorted(by_date.items())
     if len(pts) < 300:
         raise ValueError("일별 종가가 부족합니다(" + str(len(pts)) + "일)")
     return pts
+
+
+def series_with_fallback(it):
+    """심볼별로 기간을 바꿔 다시 시도하고, 그래도 안 되면 대체 심볼(ETF 등)을 씀."""
+    tries = [(it["symbol"], r) for r in ("5y", "max", "2y")]
+    tries += [(f, "5y") for f in it.get("fallback", [])]
+    last = None
+    for sym, rng in tries:
+        try:
+            return sym, yahoo_series(sym, rng)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+    raise last
 
 
 def months_ago(d, k):
@@ -83,10 +96,15 @@ def analyze(points, ref, months):
 def els_watch(cfg):
     pc = cfg["products"]
     months = pc["vintage_months"]
-    series, out = {}, []
+    series, out, subs = {}, [], {}
     for it in pc["underlyings"]:
         try:
-            series[it["symbol"]] = yahoo_series(it["symbol"])
+            used, pts = series_with_fallback(it)
+            series[it["symbol"]] = pts
+            if used != it["symbol"]:
+                it = dict(it)
+                warn(it["name"], "지수 데이터가 없어 " + used + "로 대체")
+                subs[it["symbol"]] = used
         except Exception as exc:  # noqa: BLE001
             warn(it["name"] + " 시세", exc)
     if not series:
@@ -98,7 +116,7 @@ def els_watch(cfg):
         if pts:
             a = analyze(pts, ref, months)
             a.update({"name": it["name"], "short": it.get("short", it["name"]), "symbol": it["symbol"],
-                      "chart": it.get("chart", "")})
+                      "chart": it.get("chart", ""), "sub": subs.get(it["symbol"], "")})
             out.append(a)
     return {"ref": ref.isoformat(), "items": out}
 
@@ -237,7 +255,8 @@ def render_watch(els, pc):
                  '<div class="chg"><span class="' + render.sign(it["pct"]) + '">' + render.pct(it["pct"]) + "</span>"
                  '<span class="flat">3년 고점 ' + format(it["dd3y"], "+.1f") + "%</span></div>"
                  + render.spark(it["spark"], render.sign(it["spark"][-1] - it["spark"][0]))
-                 + '<div class="date">' + escape(it["date"]) + " 종가</div>")
+                 + '<div class="date">' + escape(it["date"]) + " 종가"
+                 + (" · " + escape({"069500.KS": "KODEX 200 ETF"}.get(it["sub"], it["sub"])) + " 대체" if it.get("sub") else "") + "</div>")
         cards.append('<a class="card idx" href="' + escape(url, quote=True) + '" target="_blank" rel="noopener noreferrer">'
                      + inner + "</a>" if url else '<div class="card idx">' + inner + "</div>")
     ki = pc["knock_in"]
