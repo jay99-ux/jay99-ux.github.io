@@ -1,4 +1,4 @@
-"""금융상품 동향 페이지 (docs/products.html).
+"""금융상품 페이지: ELS(docs/els.html)와 펀드(docs/funds.html). 예전 주소 products.html 은 els.html 로 이동.
 
 1. ELS 기초자산 위험 체크  — Yahoo Finance 5년치 일별 종가 (키 필요 없음)
 2. 신규 ELS 공시(청약 상품) — 금융감독원 DART 공시검색 API (DART_API_KEY)
@@ -540,38 +540,55 @@ def render_kofia(d, what):
     return '<div class="card tablewrap"><table class="perf raw">' + head + "<tbody>" + body + "</tbody></table></div>"
 
 
-def page(d, cfg):
-    pc = cfg["products"]
+def shell(active, label, title, asof, body, foot):
+    return (
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        "<title>" + escape(title) + " · by Jay</title>" + render.icons("")
+        + '<link rel="stylesheet" href="style.css?v=' + render.CSS_VER + '"></head><body><div class="wrap">'
+        "<header>" + render.tabs(active) + '<div class="label">' + label + "</div>"
+        "<h1>" + escape(title) + '<span class="byline">by Jay</span></h1>'
+        '<div class="asof">' + asof + "</div></header>"
+        + body + "<footer><p>" + foot + "</p></footer></div></body></html>"
+    )
+
+
+def _gen(d):
     gen = d.get("generated_at", "")
     try:
-        gen = datetime.fromisoformat(gen).astimezone(KST).strftime("%Y-%m-%d %H:%M") + " KST"
+        return datetime.fromisoformat(gen).astimezone(KST).strftime("%Y-%m-%d %H:%M") + " KST"
     except ValueError:
-        pass
+        return gen
+
+
+def page_els(d, cfg):
+    pc = cfg["products"]
     lines = summary(d.get("els"), pc)
-    glance = ('<section class="glance"><h2>한눈에 보기</h2><ul>' + "".join("<li>" + s + "</li>" for s in lines)
+    glance = ('<section class="glance"><h2>기초자산 한눈에 보기</h2><ul>' + "".join("<li>" + s + "</li>" for s in lines)
               + "</ul></section>") if lines else ""
     first = "<section><h2>신규 ELS 조건 (대형 5개사 · 최근 1주 공시)</h2>" + render_dart(d.get("dart")) + "</section>"
     sections = [
         ("ELS 기초자산 위험 체크", render_watch(d.get("els"), pc)),
         ("ELS 발행 · 상환 동향", render_kofia(d.get("els_trend"), "ELS 발행·상환")),
-        ("펀드 자금 흐름", render_kofia(d.get("fund"), "펀드 순자산")),
     ]
-    body = "".join("<section><h2>" + escape(t) + "</h2>" + h + "</section>" for t, h in sections)
+    body = first + glance + "".join("<section><h2>" + escape(t) + "</h2>" + h + "</section>" for t, h in sections)
     ref = (d.get("els") or {}).get("ref", "")
-    return (
-        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        "<title>금융상품 동향 · by Jay</title>" + render.icons("")
-        + '<link rel="stylesheet" href="style.css?v=' + render.CSS_VER + '"></head><body><div class="wrap">'
-        "<header>" + render.tabs("products") + '<div class="label">Structured Products &amp; Funds</div>'
-        '<h1>금융상품 동향<span class="byline">by Jay</span></h1>'
-        '<div class="asof">' + ("<b>" + render.kdate(ref) + " 종가 기준</b> · " if ref else "")
-        + "자동 갱신 " + escape(gen) + "</div></header>"
-        + first + glance + body
-        + "<footer><p>업무 참고용 정보이며 투자 권유가 아닙니다. 지수는 Yahoo Finance, 공시는 금융감독원 DART, "
-        "발행·펀드 통계는 금융투자협회(공공데이터포털)에서 가져옵니다. 상환·낙인 판정은 일반 구조를 가정한 단순 계산이며 "
-        "실제 상품 조건과 다를 수 있습니다.</p></footer></div></body></html>"
-    )
+    asof = ("<b>" + render.kdate(ref) + " 종가 기준</b> · " if ref else "") + "자동 갱신 " + escape(_gen(d))
+    return shell("els", "Equity-Linked Securities", "ELS 동향", asof, body,
+                 "업무 참고용 정보이며 투자 권유가 아닙니다. 신규 ELS 조건은 금융감독원 DART 공시 원문, 지수는 Yahoo Finance, "
+                 "발행 통계는 금융투자협회(공공데이터포털)에서 가져옵니다. 조건은 원문에서 자동으로 읽은 값이고, "
+                 "상환·낙인 판정은 일반 구조를 가정한 단순 계산이라 실제와 다를 수 있습니다.")
+
+
+def page_funds(d, cfg):
+    body = "<section><h2>펀드 자금 흐름</h2>" + render_kofia(d.get("fund"), "펀드 순자산") + "</section>"
+    return shell("funds", "Funds", "펀드 동향", "자동 갱신 " + escape(_gen(d)), body,
+                 "업무 참고용 정보이며 투자 권유가 아닙니다. 펀드 통계는 금융투자협회(공공데이터포털)에서 가져옵니다.")
+
+
+REDIRECT = ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=els.html">'
+            '<link rel="canonical" href="els.html"><title>ELS 동향으로 이동</title></head>'
+            '<body><a href="els.html">ELS 동향으로 이동</a></body></html>')
 
 
 # ---------------------------------------------------------------- 샘플
@@ -636,5 +653,7 @@ def build(cfg, docs, store, now=None, demo_day=None):
                 data[key] = dict(prev[key], stale=True)
         store.parent.mkdir(parents=True, exist_ok=True)
         store.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    (docs / "products.html").write_text(page(data, cfg), encoding="utf-8")
-    print("docs/products.html 생성 완료")
+    (docs / "els.html").write_text(page_els(data, cfg), encoding="utf-8")
+    (docs / "funds.html").write_text(page_funds(data, cfg), encoding="utf-8")
+    (docs / "products.html").write_text(REDIRECT, encoding="utf-8")  # 예전 주소로 들어오면 ELS 페이지로
+    print("docs/els.html, docs/funds.html 생성 완료")

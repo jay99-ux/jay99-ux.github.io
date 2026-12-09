@@ -97,7 +97,9 @@ python scripts/build.py --demo
 
 ---
 
-# 금융상품 동향 페이지 (`products.html`)
+# 금융상품 페이지: ELS (`els.html`) · 펀드 (`funds.html`)
+
+예전 주소 `products.html`로 들어오면 `els.html`로 넘어갑니다.
 
 모닝 브리핑과 같은 실행(평일 오전 7시)에서 함께 만들어집니다. 맨 위 탭으로 두 페이지를 오갈 수 있습니다.
 이 페이지는 만들다 실패해도 모닝 브리핑에는 영향이 없고, 실패한 항목은 마지막으로 받은 값(`data/products/latest.json`)을 보여줍니다.
