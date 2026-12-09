@@ -61,39 +61,91 @@ def _num(s):
     return float(s) if "." in s else int(s)
 
 
+BAD_UL = ("발행가액", "모집총액", "회 차", "회차", "내 용", "내용", "항 목", "기초자산의", "에 관한", "단위")
+
+
+def split_ul(v):
+    v = re.sub(r"(지수|보통주|\))(?=[A-Za-z가-힣0-9])", r"\1 / ", v)  # 'KOSPI200 지수S&P500 지수' → 나눔
+    return [u.strip() for u in re.split(r"\s*/\s*|\s*,\s*", v) if u.strip()][:4]
+
+
+def _d(m, i=1):
+    return m.group(i) + "-" + m.group(i + 1).zfill(2) + "-" + m.group(i + 2).zfill(2)
+
+
+def _months(a, b):
+    """ISO 날짜 두 개 사이 개월 수(반올림)."""
+    y1, m1, d1 = map(int, a.split("-"))
+    y2, m2, d2 = map(int, b.split("-"))
+    return round((y2 - y1) * 12 + (m2 - m1) + (d2 - d1) / 30)
+
+
 def parse_terms(seg):
     t = {}
-    m = re.search(r"기초자산\s*\|[\s|]*([^|\n]+)", seg)
-    if m:
-        t["underlyings"] = [u.strip() for u in re.split(r"\s*/\s*|\s*,\s*", m.group(1)) if u.strip()][:4]
+    flat = seg.replace("\n", " ")  # 표 칸 안의 줄바꿈 때문에 '1차'와 조건이 다른 줄로 갈라지는 경우 대비
+    for m in re.finditer(r"기초자산\s*\|[\s|]*([^|\n]+)", seg):
+        v = m.group(1).strip()
+        if len(v) >= 2 and not any(b in v for b in BAD_UL):
+            t["underlyings"] = split_ul(v)
+            break
     t["sub_start"] = _date(re.search(r"청약시작일[\s|]*" + DATE, seg))
     t["sub_end"] = _date(re.search(r"청약종료일[\s|]*" + DATE, seg))
+    if not t["sub_end"]:
+        m = re.search(r"청약\s*(?:기간|일)[^\n\d]{0,30}" + DATE + r"[^\n\d]{0,20}~\s*(?:" + DATE + ")?", flat)
+        if m:
+            t["sub_start"] = _d(m, 1)
+            t["sub_end"] = _d(m, 4) if m.group(4) else t["sub_start"]
     m = re.search(r"\(\s*(\d)\s*등급\s*\)|상품위험등급\s*:?\s*(\d)\s*등급|(\d)\s*등급\s*\(", seg)
     if m:
         t["grade"] = int(next(g for g in m.groups() if g))
     m = re.search(r"연\s*\[?\s*(\d{1,2}\.\d{1,3})\s*\]?\s*%", seg)
     if m:
         t["coupon"] = float(m.group(1))
-    # 조기상환 기준: "N차 ... 최초기준가격의 85% 이상" / "[최초기준가격×85%]"
+    # 조기상환 기준: "N차 ... 최초기준가격의 85% 이상" / "[최초기준가격×85%]" (다음 'N차' 전까지만 봄)
     bars = {}
-    for line in seg.split("\n"):
-        for m in re.finditer(r"(\d{1,2})\s*차[^\n]{0,140}?최초기준가격\s*(?:의|×|x|X|\*)?\s*\[?\s*(\d{2,3}(?:\.\d+)?)\s*%", line):
-            n = int(m.group(1))
-            if 1 <= n <= 12 and n not in bars:
-                bars[n] = _num(m.group(2))
+    pat = (r"(\d{1,2})\s*차(?:(?!\d{1,2}\s*차).){0,200}?최초기준가격\s*(?:의|×|x|X|\*)?\s*\[?\s*"
+           r"(\d{2,3}(?:\.\d+)?)\s*%")
+    for m in re.finditer(pat, flat):
+        n = int(m.group(1))
+        if 1 <= n <= 12 and n not in bars:
+            bars[n] = _num(m.group(2))
     if bars:
-        t["barriers"] = [bars[k] for k in sorted(bars)]
-    m = re.search(r"만기평가가격이[^\n]{0,80}?최초기준가격\s*(?:의|×|x|X|\*)?\s*\[?\s*(\d{2,3})\s*%\s*\]?\s*이상", seg)
+        t["barriers"] = [bars[k] for k in range(1, max(bars) + 1) if k in bars]
+    m = re.search(r"만기평가가격이(?:(?!\d{1,2}\s*차).){0,100}?최초기준가격\s*(?:의|×|x|X|\*)?\s*\[?\s*(\d{2,3})\s*%\s*\]?\s*이상", flat)
     if m:
         t["maturity_barrier"] = int(m.group(1))
-    m = re.search(r"(\d{2})\s*%\s*\]?\s*미만으로\s*하락한\s*적", seg)
+    m = re.search(r"(\d{2})\s*%\s*\]?\s*미만으로\s*하락한\s*적", flat)
     if m:
         t["knock_in"] = int(m.group(1))
-    elif re.search(r"노\s*낙인|No[\s-]*Knock[\s-]*In|낙인\s*(?:조건\s*)?없|하락한계가격\s*(?:조건\s*)?없", seg, re.I):
+    elif re.search(r"노\s*낙인|No[\s-]*Knock[\s-]*In|낙인\s*(?:조건\s*)?없|하락한계가격\s*(?:조건\s*)?없", flat, re.I):
         t["knock_in"] = None  # 원문에 노낙인이라고 적힌 경우만 노낙인으로 표시 (못 찾으면 '원문 확인')
     m = re.search(r"모집총액[\s|]*([\d,]{9,})", seg)
     if m:
         t["amount"] = int(m.group(1).replace(",", ""))
+    # 만기와 평가 주기
+    m = re.search(r"(\d)\s*차\s*\(\s*(\d{1,2})\s*개월\s*\)", flat)
+    if m and m.group(1) == "1":
+        t["period_m"] = int(m.group(2))
+    evals = {}
+    for m in re.finditer(r"(\d{1,2})\s*차\s*\|?\s*" + DATE, flat):
+        evals.setdefault(int(m.group(1)), _d(m, 2))
+    base = re.search(r"최초기준가격\s*평가일\s*[:：|]?\s*" + DATE, flat)
+    mat = re.search(r"만기\s*평가일\s*[:：|]?\s*" + DATE, flat)
+    base = _d(base) if base else ""
+    mat = _d(mat) if mat else ""
+    if not t.get("period_m"):
+        if 1 in evals and 2 in evals:
+            t["period_m"] = _months(evals[1], evals[2])
+        elif 1 in evals and base:
+            t["period_m"] = _months(base, evals[1])
+    if base and mat:
+        t["maturity_m"] = _months(base, mat)
+    elif t.get("period_m") and t.get("barriers"):
+        t["maturity_m"] = t["period_m"] * (len(t["barriers"]) + 1)
+    if t.get("period_m") is not None and not (1 <= t["period_m"] <= 12):
+        t.pop("period_m")
+    if t.get("maturity_m") is not None and not (3 <= t["maturity_m"] <= 72):
+        t.pop("maturity_m")
     return t
 
 
@@ -112,7 +164,7 @@ def extract(text, max_rounds=60):
     for m in SUMMARY.finditer(text):
         r = m.group(1)
         summary[r] = {"amount": int(m.group(2).replace(",", "")),
-                      "underlyings": [u.strip() for u in re.split(r"\s*/\s*|\s*,\s*", m.group(3)) if u.strip()][:4]}
+                      "underlyings": split_ul(m.group(3))}
         if r not in seen:
             seen[r] = "제" + r + "회 주가연계증권"
             order.append(r)
@@ -128,6 +180,9 @@ def extract(text, max_rounds=60):
         item = {"round": r, "name": name}
         item.update(parse_terms(segs.get(r, "")))
         for k, v in summary.get(r, {}).items():
-            item.setdefault(k, v)
+            if k == "underlyings" and not any(b in "".join(v) for b in BAD_UL):
+                item[k] = v  # 요약표의 기초자산이 더 정확함
+            else:
+                item.setdefault(k, v)
         out.append(item)
     return out
