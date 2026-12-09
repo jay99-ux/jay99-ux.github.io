@@ -82,5 +82,26 @@
     {"date": "2027-03-17", "name": "FOMC 금리 결정", "star": 3},
     {"date": "2027-04-28", "name": "FOMC 금리 결정", "star": 3},
     {"date": "2027-06-09", "name": "FOMC 금리 결정", "star": 3}
-  ]
+  ],
+  "products": {
+    "_설명": "금융상품 동향 페이지(products.html) 설정. underlyings 심볼은 Yahoo 표기, barriers 는 6개월마다 조기상환 기준(%) 예시입니다.",
+    "underlyings": [
+        {"name": "S&P 500", "short": "S&P", "symbol": "^GSPC", "chart": "SP:SPX"},
+        {"name": "코스피200", "short": "K200", "symbol": "^KS200", "chart": "KRX:KOSPI200"},
+        {"name": "유로스톡스50", "short": "SX5E", "symbol": "^STOXX50E", "chart": "TVC:SX5E"},
+        {"name": "닛케이225", "short": "닛케이", "symbol": "^N225", "chart": "TVC:NI225"},
+        {"name": "홍콩 H지수(HSCEI)", "short": "HSCEI", "symbol": "^HSCE", "chart": "HSI:HSCEI"}
+    ],
+    "combos": [
+        {"name": "S&P·K200·SX5E", "members": ["^GSPC", "^KS200", "^STOXX50E"]},
+        {"name": "S&P·닛케이·SX5E", "members": ["^GSPC", "^N225", "^STOXX50E"]},
+        {"name": "S&P·HSCEI·SX5E", "members": ["^GSPC", "^HSCE", "^STOXX50E"]}
+    ],
+    "vintage_months": [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36],
+    "step_months": 6,
+    "barriers": [90, 90, 85, 85, 80, 75],
+    "knock_in": 50,
+    "dart": {"days": 7, "keywords": ["주가연계증권", "파생결합증권"]},
+    "kofia": {"base": "https://apis.data.go.kr/1160100/service/GetKofiaStatisticsInfoService", "els_op": "", "fund_op": "", "days": 120}
+  }
 }

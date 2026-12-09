@@ -20,6 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import headline
+import products
 import render
 import sources
 
@@ -225,6 +226,7 @@ def main():
             (history / (day + ".json")).write_text(
                 json.dumps(demo_data(day, n), ensure_ascii=False, indent=2), encoding="utf-8")
         write_site(history)
+        products.build(CONFIG, DOCS, None, demo_day=sorted(days)[-1])
         return
 
     data = collect()
@@ -239,6 +241,10 @@ def main():
     (history / (data["market_date"] + ".json")).write_text(
         json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     write_site(history)
+    try:  # 금융상품 페이지는 실패해도 모닝 브리핑에 영향 없음
+        products.build(CONFIG, DOCS, ROOT / "data" / "products" / "latest.json")
+    except Exception as exc:  # noqa: BLE001
+        print("[금융상품-경고] 페이지 생성 실패: " + str(exc)[:200], file=sys.stderr)
 
 
 if __name__ == "__main__":

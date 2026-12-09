@@ -373,6 +373,14 @@ def render_headline(h):
 
 # ---------------------------------------------------------------- 페이지
 
+def tabs(active, root=""):
+    """페이지 맨 위 탭: 미국장 브리핑 / 금융상품 동향."""
+    items = (("brief", "미국장 브리핑", root + "index.html"), ("products", "금융상품 동향", root + "products.html"))
+    return ('<nav class="tabs">' + "".join(
+        '<a href="' + href + '"' + (' class="on" aria-current="page"' if key == active else "") + ">" + label + "</a>"
+        for key, label, href in items) + "</nav>")
+
+
 def icons(root):
     """브라우저 탭 아이콘(파비콘)과 휴대폰 홈 화면 아이콘."""
     return ('<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">'
@@ -453,7 +461,7 @@ def page(d, root, prev_date=None, next_date=None, is_latest=False, perf_symbols=
         "<title>" + escape(title) + "</title>"
         + (share_meta(d, site_url + ("" if is_latest else "archive/" + md + ".html"), site_url) if site_url else "")
         + icons(root) + '<link rel="stylesheet" href="' + root + 'style.css?v=' + CSS_VER + '"></head><body><div class="wrap">'
-        '<header><div class="label">US Market Morning Brief</div><h1>미국장 모닝 브리핑<span class="byline">by Jay</span></h1>'
+        '<header>' + tabs("brief", root) + '<div class="label">US Market Morning Brief</div><h1>미국장 모닝 브리핑<span class="byline">by Jay</span></h1>'
         '<div class="asof"><b>' + (kdate(bd.isoformat()) if bd else "") + " 아침 브리핑</b> · "
         + short(md) + " 미국장 마감 기준 · 자동 갱신 " + escape(gen) + "</div>"
         '<nav class="pager">' + "".join(nav) + "</nav></header>"

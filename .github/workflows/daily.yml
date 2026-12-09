@@ -35,12 +35,14 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }} # 없으면 경제지표 일정만 빠집니다
           HEADLINE: ${{ inputs.headline }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }} # 없으면 신규 ELS 공시만 빠집니다
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }} # 없으면 ELS 발행·펀드 통계만 빠집니다
         run: python scripts/build.py
       - name: 오늘 기록 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898783+github-actions[bot]@users.noreply.github.com"
-          git add data/history
+          git add data/history data/products
           if git diff --cached --quiet; then
             echo "새 기록 없음"
           else

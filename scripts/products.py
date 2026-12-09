@@ -1,0 +1,423 @@
+"""금융상품 동향 페이지 (docs/products.html).
+
+1. ELS 기초자산 위험 체크  — Yahoo Finance 5년치 일별 종가 (키 필요 없음)
+2. 신규 ELS 공시(청약 상품) — 금융감독원 DART 공시검색 API (DART_API_KEY)
+3. ELS 발행·상환 동향       — 공공데이터포털 금융투자협회종합통계 (DATA_GO_KR_KEY)
+4. 펀드 자금 흐름           — 공공데이터포털 금융투자협회종합통계 (DATA_GO_KR_KEY)
+
+어느 항목이 실패해도 나머지와 모닝 브리핑 본 페이지에는 영향을 주지 않습니다.
+설정은 config.json 의 "products" 에 있습니다.
+"""
+import json
+import math
+import os
+import random
+import sys
+import urllib.parse
+from datetime import date, datetime, timedelta, timezone
+from html import escape
+
+import render
+import sources
+
+KST = timezone(timedelta(hours=9))
+
+
+def warn(label, exc):
+    print("[금융상품-경고] " + label + ": " + str(exc)[:200], file=sys.stderr)
+
+
+# ---------------------------------------------------------------- 수집
+
+def yahoo_series(symbol, rng="5y"):
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(symbol, safe="")
+           + "?range=" + rng + "&interval=1d")
+    res = json.loads(sources.get(url))["chart"]["result"][0]
+    offset = res["meta"].get("gmtoffset", 0)
+    by_date = {}
+    for ts, v in zip(res.get("timestamp") or [], res["indicators"]["quote"][0]["close"]):
+        if v is not None:
+            by_date[datetime.fromtimestamp(ts + offset, timezone.utc).strftime("%Y-%m-%d")] = float(v)
+    meta = res["meta"]
+    price, when = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if price is not None and when:
+        d = datetime.fromtimestamp(when + offset, timezone.utc).strftime("%Y-%m-%d")
+        if not by_date or d > max(by_date):
+            by_date[d] = float(price)
+    pts = sorted(by_date.items())
+    if len(pts) < 300:
+        raise ValueError("일별 종가가 부족합니다(" + str(len(pts)) + "일)")
+    return pts
+
+
+def months_ago(d, k):
+    y, m = d.year, d.month - k
+    while m <= 0:
+        m += 12
+        y -= 1
+    day = min(d.day, [31, 29 if y % 4 == 0 and (y % 100 or y % 400 == 0) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1])
+    return date(y, m, day)
+
+
+def analyze(points, ref, months):
+    """기초자산 하나: 현재 수준과 'k개월 전 발행분' 기준 현재 비율·발행 후 최저 비율."""
+    dates = [d for d, _ in points]
+    closes = [v for _, v in points]
+    last_d, last = points[-1]
+    prev = closes[-2]
+    three_y = [v for d, v in points if d > months_ago(date.fromisoformat(last_d), 36).isoformat()]
+    hi3 = max(three_y)
+    out = {"date": last_d, "close": last, "pct": (last / prev - 1) * 100, "spark": [round(v, 2) for v in closes[-60:]],
+           "dd3y": (last / hi3 - 1) * 100, "vintages": {}}
+    for k in months:
+        issue = months_ago(ref, k).isoformat()
+        idx = max((i for i, d in enumerate(dates) if d <= issue), default=None)
+        if idx is None:
+            continue
+        base = closes[idx]
+        out["vintages"][str(k)] = {"issue": dates[idx], "base": base,
+                                   "now": last / base * 100, "low": min(closes[idx:]) / base * 100}
+    return out
+
+
+def els_watch(cfg):
+    pc = cfg["products"]
+    months = pc["vintage_months"]
+    series, out = {}, []
+    for it in pc["underlyings"]:
+        try:
+            series[it["symbol"]] = yahoo_series(it["symbol"])
+        except Exception as exc:  # noqa: BLE001
+            warn(it["name"] + " 시세", exc)
+    if not series:
+        return None
+    # 기준일: 미국 지수 마감일(가장 늦은 날짜) — 각 지수는 그날까지의 마지막 종가를 씀
+    ref = date.fromisoformat(max(p[-1][0] for p in series.values()))
+    for it in pc["underlyings"]:
+        pts = series.get(it["symbol"])
+        if pts:
+            a = analyze(pts, ref, months)
+            a.update({"name": it["name"], "short": it.get("short", it["name"]), "symbol": it["symbol"],
+                      "chart": it.get("chart", "")})
+            out.append(a)
+    return {"ref": ref.isoformat(), "items": out}
+
+
+def dart_filings(cfg, now):
+    key = os.environ.get("DART_API_KEY", "").strip()
+    if not key:
+        return {"enabled": False}
+    pc = cfg["products"]["dart"]
+    end = now.astimezone(KST).date()
+    begin = end - timedelta(days=pc.get("days", 7))
+    rows, page = [], 1
+    try:
+        while page <= 10:
+            q = urllib.parse.urlencode({
+                "crtfc_key": key, "bgn_de": begin.strftime("%Y%m%d"), "end_de": end.strftime("%Y%m%d"),
+                "pblntf_ty": "C", "page_no": page, "page_count": 100, "last_reprt_at": "Y",
+            })
+            res = json.loads(sources.get("https://opendart.fss.or.kr/api/list.json?" + q))
+            if res.get("status") == "013":  # 조회된 데이터 없음
+                break
+            if res.get("status") != "000":
+                raise ValueError("DART 응답 " + str(res.get("status")) + " " + str(res.get("message")))
+            for r in res.get("list") or []:
+                name = r.get("report_nm", "")
+                if any(w in name for w in pc["keywords"]):
+                    rows.append({"corp": r.get("corp_name", ""), "report": " ".join(name.split()),
+                                 "no": r.get("rcept_no", ""), "date": r.get("rcept_dt", "")})
+            if page >= int(res.get("total_page") or 1):
+                break
+            page += 1
+    except Exception as exc:  # noqa: BLE001 (키가 담긴 주소는 출력하지 않음)
+        warn("DART 공시", exc)
+        return {"enabled": True, "error": True, "rows": []}
+    rows.sort(key=lambda r: (r["date"], r["no"]), reverse=True)
+    return {"enabled": True, "begin": begin.isoformat(), "end": end.isoformat(), "rows": rows}
+
+
+def kofia(cfg, op_key):
+    """공공데이터포털 금융투자협회종합통계. 오퍼레이션 이름(config)과 키가 있어야 동작."""
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    kc = cfg["products"]["kofia"]
+    op = kc.get(op_key, "")
+    if not key or not op:
+        return {"enabled": False, "has_key": bool(key)}
+    begin = (datetime.now(KST).date() - timedelta(days=kc.get("days", 120))).strftime("%Y%m%d")
+    q = urllib.parse.urlencode({"serviceKey": key, "resultType": "json", "numOfRows": 500, "pageNo": 1,
+                                "beginBasDt": begin})
+    try:
+        res = json.loads(sources.get(kc["base"] + "/" + op + "?" + q))
+        body = res.get("response", {}).get("body", {})
+        items = body.get("items", {})
+        items = items.get("item", []) if isinstance(items, dict) else items
+        if isinstance(items, dict):
+            items = [items]
+    except Exception as exc:  # noqa: BLE001
+        warn("금융투자협회 " + op, exc)
+        return {"enabled": True, "error": True, "items": []}
+    return {"enabled": True, "items": items[:500]}
+
+
+def collect(cfg, now):
+    data = {"generated_at": now.isoformat(timespec="seconds")}
+    try:
+        data["els"] = els_watch(cfg)
+    except Exception as exc:  # noqa: BLE001
+        warn("기초자산", exc)
+        data["els"] = None
+    data["dart"] = dart_filings(cfg, now)
+    data["els_trend"] = kofia(cfg, "els_op")
+    data["fund"] = kofia(cfg, "fund_op")
+    return data
+
+
+# ---------------------------------------------------------------- 계산
+
+def barrier_for(k, schedule, step):
+    """발행 후 k개월 경과 → 다음(또는 이번) 상환 평가의 기준(%)."""
+    n = max(1, math.ceil(k / step))
+    return schedule[min(n, len(schedule)) - 1], n * step
+
+
+def combo_rows(els, pc):
+    by = {i["symbol"]: i for i in els["items"]}
+    rows = []
+    for k in pc["vintage_months"]:
+        bar, due = barrier_for(k, pc["barriers"], pc["step_months"])
+        row = {"k": k, "barrier": bar, "due": due, "combos": []}
+        for c in pc["combos"]:
+            mem = [by[s] for s in c["members"] if s in by and str(k) in by[s]["vintages"]]
+            if len(mem) != len(c["members"]):
+                row["combos"].append(None)
+                continue
+            vs = [m["vintages"][str(k)] for m in mem]
+            worst = min(range(len(vs)), key=lambda i: vs[i]["now"])
+            now_ = vs[worst]["now"]
+            low = min(v["low"] for v in vs)
+            if low < pc["knock_in"]:
+                status = ("ki", "낙인 터치")
+            elif now_ >= bar:
+                status = ("ok", "상환권")
+            elif now_ >= pc["knock_in"] + 15:
+                status = ("wait", "대기")
+            else:
+                status = ("warn", "주의")
+            row["combos"].append({"now": now_, "low": low, "worst": mem[worst]["short"], "status": status})
+        rows.append(row)
+    return rows
+
+
+# ---------------------------------------------------------------- 렌더링
+
+def lvl_cls(v, bar, ki):
+    if v < ki:
+        return "lv-ki"
+    if v >= bar:
+        return "lv-ok"
+    if v < ki + 15:
+        return "lv-warn"
+    return ""
+
+
+def ym(iso):
+    return iso[2:4] + "." + iso[5:7]
+
+
+def render_watch(els, pc):
+    if not els or not els.get("items"):
+        return render.empty("기초자산 시세를 가져오지 못했습니다.")
+    cards = []
+    for it in els["items"]:
+        url = "https://www.tradingview.com/chart/?symbol=" + urllib.parse.quote(it["chart"], safe=":") if it["chart"] else ""
+        inner = ('<div class="name"><span>' + escape(it["name"]) + "</span>"
+                 + ('<span class="go">↗<span class="gt"> 차트</span></span>' if url else "") + "</div>"
+                 '<div class="level">' + format(it["close"], ",.2f") + "</div>"
+                 '<div class="chg"><span class="' + render.sign(it["pct"]) + '">' + render.pct(it["pct"]) + "</span>"
+                 '<span class="flat">3년 고점 ' + format(it["dd3y"], "+.1f") + "%</span></div>"
+                 + render.spark(it["spark"], render.sign(it["spark"][-1] - it["spark"][0]))
+                 + '<div class="date">' + escape(it["date"]) + " 종가</div>")
+        cards.append('<a class="card idx" href="' + escape(url, quote=True) + '" target="_blank" rel="noopener noreferrer">'
+                     + inner + "</a>" if url else '<div class="card idx">' + inner + "</div>")
+    ki = pc["knock_in"]
+    rows = combo_rows(els, pc)
+    items = els["items"]
+    head = ("<thead><tr><th>발행 시점</th><th>다음 평가<br><small>기준</small></th>"
+            + "".join("<th>" + escape(i["short"]) + "</th>" for i in items)
+            + "".join('<th class="combo">' + escape(c["name"]) + "<br><small>최약 지수 · 발행 후 최저</small></th>"
+                      for c in pc["combos"]) + "</tr></thead>")
+    body = []
+    for r in rows:
+        k = str(r["k"])
+        issue = next((i["vintages"][k]["issue"] for i in items if k in i["vintages"]), "")
+        cells = ["<th>" + ym(issue) + " <small>(" + k + "개월 전)</small></th>",
+                 "<td>" + str(r["due"]) + "개월 <small>" + str(r["barrier"]) + "%</small></td>"]
+        for i in items:
+            v = i["vintages"].get(k)
+            cells.append('<td class="' + lvl_cls(v["now"], r["barrier"], ki) + '">' + format(v["now"], ".0f") + "</td>"
+                         if v else "<td>–</td>")
+        for c in r["combos"]:
+            if not c:
+                cells.append('<td class="combo">–</td>')
+                continue
+            cells.append('<td class="combo" title="가장 약한 지수: ' + escape(c["worst"], quote=True) + '">'
+                         '<span class="tag ' + c["status"][0] + '">' + c["status"][1] + "</span> "
+                         + format(c["now"], ".0f") + " <small>최저 " + format(c["low"], ".0f") + "</small></td>")
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    sched = "·".join(str(b) for b in pc["barriers"])
+    legend = ('<p class="note">숫자는 <b>발행 당시 기준가격을 100</b>으로 본 현재 수준입니다. '
+              "일반적인 3년 스텝다운 구조(" + str(pc["step_months"]) + "개월마다 " + sched + "%, 낙인 " + str(ki)
+              + "%)를 가정해 단순 계산했어요. <span class=\"tag ok\">상환권</span> 다음 평가 기준 이상, "
+              "<span class=\"tag wait\">대기</span> 기준 미달이지만 낙인과 거리 있음, "
+              "<span class=\"tag warn\">주의</span> 낙인+15%p 이내, <span class=\"tag ki\">낙인 터치</span> 발행 후 "
+              "종가 기준 한 번이라도 " + str(ki) + "% 아래로 내려감. 실제 조건(기준·낙인·관찰 방식)은 상품마다 다르니 "
+              "개별 상품 설명서로 확인하세요.</p>")
+    return ('<div class="grid4 g5">' + "".join(cards) + "</div>"
+            '<h3>발행 시점별 현재 수준 (발행 기준가 = 100)</h3>'
+            '<div class="card tablewrap"><table class="perf vint">' + head + "<tbody>" + "".join(body)
+            + "</tbody></table></div>" + legend)
+
+
+def summary(els, pc):
+    if not els or not els.get("items"):
+        return []
+    rows = combo_rows(els, pc)
+    lines = []
+    for n, c in enumerate(pc["combos"]):
+        got = [r["combos"][n] for r in rows if r["combos"][n]]
+        if not got:
+            continue
+        cnt = {s: sum(1 for g in got if g["status"][0] == s) for s in ("ok", "wait", "warn", "ki")}
+        lines.append(
+            escape(c["name"]) + " 3지수 ELS는 최근 3년 발행 시점 " + str(len(got)) + "곳 중 "
+            '<b class="tagtxt ok">상환권 ' + str(cnt["ok"]) + "</b>, 대기 " + str(cnt["wait"])
+            + ", 주의 " + str(cnt["warn"]) + ', <b class="tagtxt ki">낙인 터치 ' + str(cnt["ki"]) + "</b>")
+    worst = min(els["items"], key=lambda i: i["dd3y"])
+    lines.append("3년 고점 대비 가장 많이 빠져 있는 지수는 " + escape(worst["name"]) + ' <b class="'
+                 + render.sign(worst["dd3y"]) + '">' + format(worst["dd3y"], "+.1f") + "%</b>")
+    return lines
+
+
+def render_dart(d):
+    if not d or not d.get("enabled"):
+        return render.empty("DART 인증키(DART_API_KEY)를 등록하면 최근 1주일 증권사들이 낸 ELS 발행 공시(일괄신고추가서류 등)가 여기에 나옵니다.")
+    if d.get("error"):
+        return render.empty("DART 공시를 가져오지 못했습니다. 다음 갱신 때 다시 시도합니다.")
+    rows = d.get("rows") or []
+    if not rows:
+        return render.empty("최근 기간에 해당하는 ELS 공시가 없습니다.")
+    by_corp = {}
+    for r in rows:
+        by_corp[r["corp"]] = by_corp.get(r["corp"], 0) + 1
+    top = " · ".join(escape(c) + " " + str(n) + "건" for c, n in sorted(by_corp.items(), key=lambda x: -x[1])[:6])
+    items = "".join(
+        "<li>" + render.link(r["report"], "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + r["no"])
+        + '<span class="meta">' + escape(r["corp"]) + " · " + escape(r["date"][:4] + "-" + r["date"][4:6] + "-" + r["date"][6:])
+        + "</span></li>" for r in rows[:15])
+    more = ('<p class="note">최근 ' + str(len(rows)) + "건 중 최근 15건만 표시합니다.</p>") if len(rows) > 15 else ""
+    return ('<div class="knote">' + escape(d.get("begin", "")) + " ~ " + escape(d.get("end", "")) + " · 공시 "
+            + str(len(rows)) + "건 — " + top + "</div>"
+            '<ul class="feed">' + items + "</ul>" + more
+            + '<p class="note">공시 제목을 누르면 DART 원문(기초자산·쿠폰·청약일정)이 열립니다.</p>')
+
+
+def render_kofia(d, what):
+    if not d or not d.get("enabled"):
+        need = "공공데이터포털 인증키(DATA_GO_KR_KEY)" if not (d or {}).get("has_key") else "API 주소 연결"
+        return render.empty(need + " 후 금융투자협회 " + what + " 통계가 여기에 나옵니다.")
+    if d.get("error") or not d.get("items"):
+        return render.empty("금융투자협회 " + what + " 통계를 가져오지 못했습니다. 다음 갱신 때 다시 시도합니다.")
+    items = d["items"]
+    keys = list(items[0].keys())[:8]
+    head = "<thead><tr>" + "".join("<th>" + escape(k) + "</th>" for k in keys) + "</tr></thead>"
+    body = "".join("<tr>" + "".join("<td>" + escape(str(r.get(k, ""))) + "</td>" for k in keys) + "</tr>" for r in items[-15:])
+    return '<div class="card tablewrap"><table class="perf raw">' + head + "<tbody>" + body + "</tbody></table></div>"
+
+
+def page(d, cfg):
+    pc = cfg["products"]
+    gen = d.get("generated_at", "")
+    try:
+        gen = datetime.fromisoformat(gen).astimezone(KST).strftime("%Y-%m-%d %H:%M") + " KST"
+    except ValueError:
+        pass
+    lines = summary(d.get("els"), pc)
+    glance = ('<section class="glance"><h2>한눈에 보기</h2><ul>' + "".join("<li>" + s + "</li>" for s in lines)
+              + "</ul></section>") if lines else ""
+    sections = [
+        ("ELS 기초자산 위험 체크", render_watch(d.get("els"), pc)),
+        ("신규 ELS 발행 공시 (최근 1주)", render_dart(d.get("dart"))),
+        ("ELS 발행 · 상환 동향", render_kofia(d.get("els_trend"), "ELS 발행·상환")),
+        ("펀드 자금 흐름", render_kofia(d.get("fund"), "펀드 순자산")),
+    ]
+    body = "".join("<section><h2>" + escape(t) + "</h2>" + h + "</section>" for t, h in sections)
+    ref = (d.get("els") or {}).get("ref", "")
+    return (
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        "<title>금융상품 동향 · by Jay</title>" + render.icons("")
+        + '<link rel="stylesheet" href="style.css?v=' + render.CSS_VER + '"></head><body><div class="wrap">'
+        "<header>" + render.tabs("products") + '<div class="label">Structured Products &amp; Funds</div>'
+        '<h1>금융상품 동향<span class="byline">by Jay</span></h1>'
+        '<div class="asof">' + ("<b>" + render.kdate(ref) + " 종가 기준</b> · " if ref else "")
+        + "자동 갱신 " + escape(gen) + "</div></header>"
+        + glance + body
+        + "<footer><p>업무 참고용 정보이며 투자 권유가 아닙니다. 지수는 Yahoo Finance, 공시는 금융감독원 DART, "
+        "발행·펀드 통계는 금융투자협회(공공데이터포털)에서 가져옵니다. 상환·낙인 판정은 일반 구조를 가정한 단순 계산이며 "
+        "실제 상품 조건과 다를 수 있습니다.</p></footer></div></body></html>"
+    )
+
+
+# ---------------------------------------------------------------- 샘플
+
+def demo(cfg, day):
+    rnd = random.Random(7)
+    end = date.fromisoformat(day)
+    bdays, d = [], end
+    while len(bdays) < 1300:
+        if d.weekday() < 5:
+            bdays.append(d.isoformat())
+        d -= timedelta(days=1)
+    bdays.reverse()
+    pc = cfg["products"]
+    items = []
+    drifts = {"^GSPC": 0.0005, "^KS200": 0.0006, "^STOXX50E": 0.0003, "^N225": 0.0004, "^HSCE": -0.0002}
+    for it in pc["underlyings"]:
+        path = [100.0]
+        for _ in range(len(bdays) - 1):
+            path.append(path[-1] * (1 + drifts.get(it["symbol"], 0.0003) + rnd.gauss(0, 0.012)))
+        a = analyze(list(zip(bdays, path)), end, pc["vintage_months"])
+        a.update({"name": it["name"], "short": it.get("short", it["name"]), "symbol": it["symbol"], "chart": it.get("chart", "")})
+        items.append(a)
+    corps = ["미래에셋증권", "한국투자증권", "삼성증권", "NH투자증권", "KB증권", "신한투자증권"]
+    rows = [{"corp": corps[i % 6], "report": "일괄신고추가서류(파생결합증권-주가연계증권)", "no": "2026120" + str(800000 + i),
+             "date": (end - timedelta(days=i // 4)).strftime("%Y%m%d")} for i in range(18)]
+    return {"generated_at": datetime.fromisoformat(day + "T22:40:00+00:00").isoformat(),
+            "els": {"ref": day, "items": items},
+            "dart": {"enabled": True, "begin": (end - timedelta(days=7)).isoformat(), "end": day, "rows": rows},
+            "els_trend": {"enabled": False, "has_key": False}, "fund": {"enabled": False, "has_key": False}}
+
+
+def build(cfg, docs, store, now=None, demo_day=None):
+    """store: 마지막 성공 데이터 저장 위치(data/products/latest.json). 실패한 항목은 이전 값을 유지."""
+    if demo_day:
+        data = demo(cfg, demo_day)
+    else:
+        data = collect(cfg, now or datetime.now(timezone.utc))
+        prev = {}
+        if store.exists():
+            try:
+                prev = json.loads(store.read_text(encoding="utf-8"))
+            except ValueError:
+                prev = {}
+        if not data.get("els") and prev.get("els"):
+            data["els"] = prev["els"]
+            data["els"]["stale"] = True
+        for key in ("dart", "els_trend", "fund"):
+            if (data.get(key) or {}).get("error") and (prev.get(key) or {}).get("rows" if key == "dart" else "items"):
+                data[key] = dict(prev[key], stale=True)
+        store.parent.mkdir(parents=True, exist_ok=True)
+        store.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    (docs / "products.html").write_text(page(data, cfg), encoding="utf-8")
+    print("docs/products.html 생성 완료")
