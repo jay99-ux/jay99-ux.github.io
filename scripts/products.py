@@ -447,7 +447,8 @@ def els_card(it, today):
         "data-firm": firm,
         "data-cp": format(it.get("coupon") or -1, "g"),
         "data-ki": "0" if ki is None else (str(ki) if ki != "?" else "999"),  # 노낙인=0, 모름=맨 뒤
-        "data-step": format(sum(steps) / len(steps), ".2f") if steps else "999",
+        "data-step": format(bars[0], "g") if bars else "999",  # 1차 조기상환 기준 (모르면 맨 뒤)
+        "data-stepavg": format(sum(steps) / len(steps), ".2f") if steps else "999",
         "data-open": "0" if closed else "1",
         "data-kind": kind_of(it.get("underlyings") or []),
     }
@@ -500,7 +501,7 @@ var grid=document.querySelector('.elsgrid'),cards=[].slice.call(grid.children),s
 function n(c,k){return parseFloat(c.getAttribute('data-'+k))}
 var cmp={cp:function(a,b){return n(b,'cp')-n(a,'cp')},
 ki:function(a,b){return n(a,'ki')-n(b,'ki')||n(b,'cp')-n(a,'cp')},
-step:function(a,b){return n(a,'step')-n(b,'step')||n(b,'cp')-n(a,'cp')}};
+step:function(a,b){return n(a,'step')-n(b,'step')||n(a,'stepavg')-n(b,'stepavg')||n(b,'cp')-n(a,'cp')}};
 function apply(){
 cards.sort(function(a,b){return n(b,'open')-n(a,'open')||cmp[st.sort](a,b)});
 var shown=0;cards.forEach(function(c){grid.appendChild(c);
@@ -516,7 +517,7 @@ apply()})});apply()})()</script>"""
     return (note + chips + '<div class="elsgrid">' + "".join(els_card(i, today) for i in ordered) + "</div>"
             '<p class="empty elsnone" style="display:none">조건에 맞는 상품이 없습니다.</p>'
             '<p class="note">청약 가능한 상품이 항상 위에 옵니다. <b>저낙인순</b>은 낙인 기준이 낮은(안전한) 순이며 노낙인이 맨 앞, '
-            "<b>저스텝순</b>은 조기상환·만기 기준의 평균이 낮은(상환받기 쉬운) 순입니다. <b>지수형</b>은 기초자산이 모두 지수, "
+            "<b>저스텝순</b>은 1차 조기상환 기준이 낮은 순이고, 같으면 전체 스텝 평균이 낮은 순입니다. <b>지수형</b>은 기초자산이 모두 지수, "
             "<b>종목형</b>은 개별 종목이 하나라도 들어간 상품(지수+종목 혼합 포함)입니다. 같은 값이면 수익률 높은 순. 상환조건은 차수별 조기상환 기준(최초기준가 대비 %)이고 "
             "마지막 숫자가 만기 기준입니다. 공시 원문에서 자동으로 읽어 온 값이라 틀릴 수 있으니, 카드를 눌러 DART 원문으로 꼭 확인하세요.</p>"
             + script)
