@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:53:46+00:00",
+  "generated_at": "2026-12-09T01:49:51+00:00",
   "indices": [
     {
       "date": "2026-12-08",
@@ -219,9 +219,9 @@
     },
     {
       "date": "2026-12-08",
-      "close": 111.7699966430664,
-      "change": 1.8599929809570312,
-      "pct": 1.6922872522824322,
+      "close": 111.77,
+      "change": 1.859996337890621,
+      "pct": 1.6922903065390766,
       "spark": [
         104.79,
         107.36,
@@ -247,14 +247,14 @@
         111.77
       ],
       "perf": {
-        "w1": 0.7935767501682456,
-        "m1": 6.6609367941181,
-        "ytd": -5.0543701290671645
+        "w1": 0.7935797774327513,
+        "m1": 6.660939997604665,
+        "ytd": -5.054367277441651
       },
       "hi52": 120.08000183105469,
-      "dd52": -6.920390623977468,
-      "ma200": 111.6032498550415,
-      "vs200": 0.14941033369682,
+      "dd52": -6.92038782839658,
+      "ma200": 111.60324987182618,
+      "vs200": 0.14941332655216133,
       "src": "Yahoo",
       "name": "커뮤니케이션",
       "symbol": "XLC"
@@ -597,9 +597,9 @@
     },
     {
       "date": "2026-12-08",
-      "close": 44.06999969482422,
-      "change": -0.11999893188476562,
-      "pct": -0.27155224171524817,
+      "close": 44.07,
+      "change": -0.11999862670898409,
+      "pct": -0.27155155111603785,
       "spark": [
         44.0,
         44.64,
@@ -625,14 +625,14 @@
         44.07
       ],
       "perf": {
-        "w1": 1.1707950079310914,
-        "m1": 0.15909021550959412,
-        "ytd": 9.21933422894423
+        "w1": 1.1707957085182574,
+        "m1": 0.15909090909091983,
+        "ytd": 9.219334985265903
       },
       "hi52": 46.0099983215332,
-      "dd52": -4.216471848470038,
-      "ma200": 43.58155004501343,
-      "vs200": 1.1207716322762629,
+      "dd52": -4.216471185188597,
+      "ma200": 43.581550046539306,
+      "vs200": 1.1207723289765825,
       "src": "Yahoo",
       "name": "부동산",
       "symbol": "XLRE"
@@ -856,9 +856,9 @@
     },
     {
       "date": "2026-12-08",
-      "close": 660.6199951171875,
-      "change": 10.02001953125,
-      "pct": 1.540119875077748,
+      "close": 660.62,
+      "change": 10.020024414062505,
+      "pct": 1.5401206255869224,
       "spark": [
         610.15,
         641.37,
@@ -884,14 +884,14 @@
         660.62
       ],
       "perf": {
-        "w1": 1.9522547318567396,
-        "m1": 8.271731325683751,
-        "ytd": 0.0802872699415591
+        "w1": 1.9522554854121132,
+        "m1": 8.271732125947985,
+        "ytd": 0.0802880096607339
       },
       "hi52": 777.5900268554688,
-      "dd52": -15.042635283184069,
-      "ma200": 627.2447976684571,
-      "vs200": 5.320920567661935,
+      "dd52": -15.042634655242315,
+      "ma200": 627.2447976928711,
+      "vs200": 5.320921342016605,
       "src": "Yahoo",
       "name": "메타",
       "symbol": "META",
@@ -985,9 +985,9 @@
     },
     {
       "date": "2026-12-08",
-      "close": 116.80000305175781,
-      "change": 1.1200027465820312,
-      "pct": 0.9681904768562831,
+      "close": 116.8,
+      "change": 1.119999694824216,
+      "pct": 0.9681878387530611,
       "spark": [
         97.17,
         88.91,
@@ -1004,7 +1004,7 @@
         116.8
       ],
       "perf": {
-        "w1": 5.4532329352055875,
+        "w1": 5.453230179916901,
         "m1": null,
         "ytd": null
       },
@@ -1146,9 +1146,9 @@
   "macro": [
     {
       "date": "2026-12-08",
-      "close": 82.27999877929688,
-      "change": 0.69000244140625,
-      "pct": 0.8456949042487099,
+      "close": 82.36000061035156,
+      "change": 0.7700042724609375,
+      "pct": 0.9437483846329644,
       "spark": [
         90.83,
         86.85,
@@ -1171,17 +1171,17 @@
         84.36,
         83.15,
         81.59,
-        82.28
+        82.36
       ],
       "perf": {
-        "w1": -4.7795448533507034,
-        "m1": -9.413192644937919,
-        "ytd": 43.29502160067413
+        "w1": -4.686960861145906,
+        "m1": -9.325114004134305,
+        "ytd": 43.43434907125206
       },
       "hi52": 112.94999694824219,
-      "dd52": -27.15360690359242,
-      "ma200": 89.3296501159668,
-      "vs200": -7.891726126228127,
+      "dd52": -27.082777480647547,
+      "ma200": 89.33005012512207,
+      "vs200": -7.802580995989317,
       "src": "Yahoo",
       "name": "WTI 유가",
       "symbol": "CL=F",
@@ -1191,9 +1191,9 @@
     },
     {
       "date": "2026-12-08",
-      "close": 3783.60009765625,
-      "change": -1.199951171875,
-      "pct": -0.031704479930096625,
+      "close": 3773.800048828125,
+      "change": -11.0,
+      "pct": -0.2906362253775042,
       "spark": [
         4074.8999,
         4114.5,
@@ -1216,17 +1216,17 @@
         3770.8999,
         3783.3,
         3784.8,
-        3783.6001
+        3773.8
       ],
       "perf": {
-        "w1": 4.297492862771457,
-        "m1": -7.148637062715424,
-        "ytd": -12.842366853070097
+        "w1": 4.027347895987221,
+        "m1": -7.389134966050137,
+        "ytd": -13.068117206843699
       },
       "hi52": 5318.39990234375,
-      "dd52": -28.858300106600364,
-      "ma200": 4370.088498535156,
-      "vs200": -13.42051542149536,
+      "dd52": -29.042566972726892,
+      "ma200": 4370.039498291016,
+      "vs200": -13.64380000904022,
       "src": "Yahoo",
       "name": "금",
       "symbol": "GC=F",
@@ -1235,12 +1235,11 @@
       "chart": "COMEX:GC1!"
     },
     {
-      "date": "2026-12-08",
-      "close": 1318.1199951171875,
-      "change": 2.2099609375,
-      "pct": 0.16794164343291496,
+      "date": "2026-12-09",
+      "close": 1318.93994140625,
+      "change": 7.22998046875,
+      "pct": 0.5511874335072227,
       "spark": [
-        1362.7,
         1343.84,
         1341.91,
         1336.26,
@@ -1261,17 +1260,18 @@
         1325.58,
         1316.39,
         1315.91,
-        1318.12
+        1311.71,
+        1318.9399
       ],
       "perf": {
-        "w1": -0.4426037733204824,
-        "m1": -2.8178754343502366,
-        "ytd": -8.33084380907314
+        "w1": -0.6433271452790157,
+        "m1": -3.2112725716319956,
+        "ytd": -8.273820332668357
       },
       "hi52": 1554.47998046875,
-      "dd52": -15.205083907242646,
-      "ma200": 1432.429599609375,
-      "vs200": -7.98012024628364,
+      "dd52": -15.152336602718641,
+      "ma200": 1431.5768994140626,
+      "vs200": -7.8680340576824275,
       "src": "Yahoo",
       "name": "달러/원",
       "symbol": "KRW=X",
@@ -1281,9 +1281,9 @@
     },
     {
       "date": "2026-12-08",
-      "close": 104.73600006103516,
-      "change": 0.09600067138671875,
-      "pct": 0.09174376141693256,
+      "close": 104.75900268554688,
+      "change": 0.1190032958984375,
+      "pct": 0.11372639200360121,
       "spark": [
         102.3,
         101.65,
@@ -1306,17 +1306,17 @@
         105.04,
         104.9,
         104.64,
-        104.736
+        104.759
       ],
       "perf": {
-        "w1": 0.015277731231422287,
-        "m1": 2.3812286770361846,
-        "ytd": 6.568987954747785
+        "w1": 0.03724356798044948,
+        "m1": 2.4037141353211444,
+        "ytd": 6.592393148884357
       },
       "hi52": 105.04000091552734,
-      "dd52": -0.2894143677099392,
-      "ma200": 100.4030802154541,
-      "vs200": 4.315524818843297,
+      "dd52": -0.267515448906408,
+      "ma200": 100.40319522857666,
+      "vs200": 4.3383155755689184,
       "src": "Yahoo",
       "name": "달러 인덱스",
       "symbol": "DX-Y.NYB",
@@ -1370,10 +1370,10 @@
       "chart": "TVC:VIX"
     },
     {
-      "date": "2026-12-08",
-      "close": 47463.87109375,
-      "change": 60.4375,
-      "pct": 0.12749603861600545,
+      "date": "2026-12-09",
+      "close": 47528.01953125,
+      "change": 124.5859375,
+      "pct": 0.2628204922194208,
       "spark": [
         64893.9453,
         62987.2656,
@@ -1396,17 +1396,17 @@
         43018.3359,
         46408.9492,
         47403.4336,
-        47463.8711
+        47528.0195
       ],
       "perf": {
-        "w1": -20.391459809180624,
-        "m1": -36.362412254951515,
-        "ytd": -45.761048215671096
+        "w1": -19.263392948974957,
+        "m1": -36.817295581905626,
+        "ytd": -45.687743111632486
       },
       "hi52": 96929.328125,
-      "dd52": -51.03249758159819,
-      "ma200": 70411.41482421875,
-      "vs200": -32.59065847172226,
+      "dd52": -50.96631695418553,
+      "ma200": 70411.73556640625,
+      "vs200": -32.499860784676024,
       "src": "Yahoo",
       "name": "비트코인",
       "symbol": "BTC-USD",
@@ -1445,10 +1445,58 @@
   ],
   "news": [
     {
+      "title": "Trump demands lowest rates ‘of any Country’ ahead of Fed policy verdict",
+      "link": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html",
+      "source": "CNBC",
+      "time": "2026-12-09T01:48:55+00:00"
+    },
+    {
+      "title": "Dollar Gains Appear Limited Ahead of Fed",
+      "link": "https://www.wsj.com/finance/currencies/dollar-gains-appear-limited-ahead-of-fed-21c2e5c4?mod=rss_markets_main",
+      "source": "WSJ 마켓",
+      "time": "2026-12-09T01:38:00+00:00"
+    },
+    {
+      "title": "Nvidia’s Auditor, PwC, Now Holds the Real Power Over Jensen Huang",
+      "link": "https://www.wsj.com/finance/nvidias-auditor-pwc-now-holds-the-real-power-over-jensen-huang-2eb072e6?mod=rss_markets_main",
+      "source": "WSJ 마켓",
+      "time": "2026-12-09T01:00:00+00:00"
+    },
+    {
+      "title": "Samsung shares fall after $14.5 billion Modexus buyout deal to expand AI cooling business",
+      "link": "https://www.cnbc.com/2026/12/09/samsung-modexus-data-center-ai-cooling-.html",
+      "source": "CNBC",
+      "time": "2026-12-09T00:45:54+00:00"
+    },
+    {
+      "title": "ChatGPT generated graphic and violent scenarios for Tumbler Ridge mass shooter: Court filing",
+      "link": "https://www.cnbc.com/2026/12/08/chatgpt-tumbler-ridge-shooter.html",
+      "source": "CNBC",
+      "time": "2026-12-09T00:43:18+00:00"
+    },
+    {
       "title": "Chinese CEO charged with conspiracy to divert Nvidia tech to China",
       "link": "https://www.cnbc.com/2026/12/08/nvidia-china-chips-ceo-doj.html",
       "source": "CNBC",
-      "time": "2026-12-08T22:38:45+00:00"
+      "time": "2026-12-09T00:23:14+00:00"
+    },
+    {
+      "title": "The AI Drag on the Stock Market Is Even Worse Than It Looks",
+      "link": "https://www.wsj.com/finance/stocks/the-ai-drag-on-the-stock-market-is-even-worse-than-it-looks-03976bb0?mod=rss_markets_main",
+      "source": "WSJ 마켓",
+      "time": "2026-12-09T00:00:00+00:00"
+    },
+    {
+      "title": "Congress scrambles to avoid government shutdown looming days away",
+      "link": "https://www.cnbc.com/2026/12/08/government-shutdown-congress.html",
+      "source": "CNBC",
+      "time": "2026-12-08T23:16:52+00:00"
+    },
+    {
+      "title": "Tesla’s stock could fall another 26% now that a SpaceX merger is off the table, analyst says",
+      "link": "https://www.marketwatch.com/story/teslas-stock-could-fall-another-26-now-that-a-spacex-merger-is-off-the-table-analyst-says-537bf982?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "time": "2026-12-08T23:15:00+00:00"
     },
     {
       "title": "Micron is gearing up for a historic stock-buyback push, ‘but nobody believes it,’ analyst says",
@@ -1467,54 +1515,6 @@
       "link": "https://www.marketwatch.com/story/doj-charges-chinese-executive-working-on-megaspeeds-behalf-of-diverting-nvidia-chips-with-two-others-also-accused-1608f700?mod=mw_rss_topstories",
       "source": "MarketWatch",
       "time": "2026-12-08T22:20:00+00:00"
-    },
-    {
-      "title": "Strip out Nvidia and struggling tech stocks, and the S&P 500 actually looks fine this quarter",
-      "link": "https://www.marketwatch.com/story/aside-from-tech-u-s-stocks-are-actually-holding-up-this-quarter-a54b7bf5?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "time": "2026-12-08T22:16:00+00:00"
-    },
-    {
-      "title": "Investors are anxious ahead of the Federal Reserve’s interest-rate decision. These charts show why.",
-      "link": "https://www.marketwatch.com/story/investors-are-anxious-ahead-of-the-federal-reserves-interest-rate-decision-these-charts-show-why-825efae6?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "time": "2026-12-08T22:06:00+00:00"
-    },
-    {
-      "title": "Nvidia's credit rating could be next casualty of Jensen Huang scandal",
-      "link": "https://www.cnbc.com/2026/12/08/nvidia-credit-rating-jensen-huang.html",
-      "source": "CNBC 투자",
-      "time": "2026-12-08T21:57:43+00:00"
-    },
-    {
-      "title": "Stocks are in a rocky patch as 2026 winds down. Revamp your bond holdings to boost returns",
-      "link": "",
-      "source": "CNBC",
-      "time": "2026-12-08T21:49:12+00:00"
-    },
-    {
-      "title": "Markets Waver As Fed Decision Looms",
-      "link": "https://www.wsj.com/finance/stocks/markets-waver-as-fed-decision-looms-c8ae5913?mod=rss_markets_main",
-      "source": "WSJ 마켓",
-      "time": "2026-12-08T21:37:00+00:00"
-    },
-    {
-      "title": "Buyer of Bankrupt Hospitals Lands in Bankruptcy Itself",
-      "link": "https://www.wsj.com/pro/bankruptcy/buyer-of-bankrupt-hospitals-lands-in-bankruptcy-itself-7256e0a1?mod=rss_markets_main",
-      "source": "WSJ 마켓",
-      "time": "2026-12-08T20:58:00+00:00"
-    },
-    {
-      "title": "Congressional Republicans race to pass stock trading ban before Democrats take power",
-      "link": "https://www.cnbc.com/2026/12/08/gop-stock-trading-ban-democrats.html",
-      "source": "CNBC",
-      "time": "2026-12-08T20:29:54+00:00"
-    },
-    {
-      "title": "Anthropic restricts Claude AI models from being used to break cryptography",
-      "link": "https://www.cnbc.com/2026/12/08/anthropic-claude-ai-cryptography.html",
-      "source": "CNBC",
-      "time": "2026-12-08T19:52:12+00:00"
     }
   ],
   "fed": [
@@ -1611,11 +1611,11 @@
   },
   "market_date": "2026-12-08",
   "headline": {
-    "text": "SpaceX-Tesla Merger Fails to Launch",
-    "tag": "인수합병",
-    "link": "https://www.wsj.com/finance/stocks/spacex-tesla-merger-fails-to-launch-d6bea000?mod=rss_markets_main",
-    "source": "WSJ 마켓",
-    "note": "테슬라 -0.93%",
+    "text": "Trump faced up to $104 million in Nvidia-linked stock losses before helping reinstate Jensen Huang",
+    "tag": "경영",
+    "link": "https://www.cnbc.com/2026/12/08/trump-nvidia-stock-investments-jensen-huang.html",
+    "source": "CNBC",
+    "note": "엔비디아 -0.77%",
     "manual": false
   },
   "health": {
