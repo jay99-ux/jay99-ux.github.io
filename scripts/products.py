@@ -123,6 +123,25 @@ def els_watch(cfg):
     return {"ref": ref.isoformat(), "items": out}
 
 
+FIRM_ALIASES = {
+    "미래에셋증권": ["미래에셋증권", "미래에셋"],
+    "삼성증권": ["삼성증권"],
+    "NH투자증권": ["NH투자증권", "엔에이치투자증권", "NH"],
+    "한국투자증권": ["한국투자증권", "한국투자"],
+    "KB증권": ["KB증권", "케이비증권", "KB"],
+}
+
+
+def firm_of(corp, firms):
+    """DART 회사명 표기(영문·한글·주식회사 등)가 달라도 같은 증권사로 묶음."""
+    c = corp.replace("주식회사", "").replace("(주)", "").replace(" ", "").upper()
+    for f in firms:
+        for a in FIRM_ALIASES.get(f, [f]):
+            if c.startswith(a.upper()) and ("증권" in c or a.upper() == c):
+                return f
+    return ""
+
+
 def dart_filings(cfg, now):
     key = os.environ.get("DART_API_KEY", "").strip()
     if not key:
@@ -131,9 +150,9 @@ def dart_filings(cfg, now):
     firms = pc.get("firms") or []
     end = now.astimezone(KST).date()
     begin = end - timedelta(days=pc.get("days", 7))
-    rows, page = [], 1
+    rows, page, all_corps = [], 1, {}
     try:
-        while page <= 15:
+        while page <= 30:
             q = urllib.parse.urlencode({
                 "crtfc_key": key, "bgn_de": begin.strftime("%Y%m%d"), "end_de": end.strftime("%Y%m%d"),
                 "pblntf_ty": "C", "page_no": page, "page_count": 100, "last_reprt_at": "Y",
@@ -145,8 +164,12 @@ def dart_filings(cfg, now):
                 raise ValueError("DART 응답 " + str(res.get("status")) + " " + str(res.get("message")))
             for r in res.get("list") or []:
                 name, corp = r.get("report_nm", ""), r.get("corp_name", "")
-                if any(w in name for w in pc["keywords"]) and (not firms or corp in firms):
-                    rows.append({"corp": corp, "report": " ".join(name.split()),
+                if not any(w in name for w in pc["keywords"]):
+                    continue
+                all_corps[corp] = all_corps.get(corp, 0) + 1
+                firm = firm_of(corp, firms)
+                if firm:
+                    rows.append({"corp": firm, "corp_raw": corp, "report": " ".join(name.split()),
                                  "no": r.get("rcept_no", ""), "date": r.get("rcept_dt", "")})
             if page >= int(res.get("total_page") or 1):
                 break
@@ -169,7 +192,8 @@ def dart_filings(cfg, now):
             debug["docs"] += 1
             if not found:
                 debug["empty"] += 1
-                debug.setdefault("sample", text[:3000])
+                i = max(0, text.find("기초자산") - 800)
+                debug.setdefault("samples", {}).setdefault(r["corp"], text[i:i + 8000])
             elif not any(f.get("coupon") for f in found):
                 debug.setdefault("sample_nocoupon", text[:6000])
             for f in found:
@@ -180,6 +204,9 @@ def dart_filings(cfg, now):
             warn("DART 원문 " + r["no"], exc)
     print("[금융상품] ELS 공시 " + str(len(rows)) + "건, 원문 " + str(debug["docs"]) + "건, 회차 " + str(len(items))
           + "개 (조건 못 찾음 " + str(debug["empty"]) + ", 실패 " + str(debug["failed"]) + ")", file=sys.stderr)
+    debug["all_corps"] = all_corps  # ELS 공시를 낸 모든 회사(이름 표기 확인용)
+    print("[금융상품] ELS 공시 회사: " + ", ".join(k + " " + str(v) for k, v in sorted(all_corps.items(), key=lambda x: -x[1])),
+          file=sys.stderr)
     return {"enabled": True, "begin": begin.isoformat(), "end": end.isoformat(), "rows": rows, "items": items,
             "debug": debug}
 
@@ -381,7 +408,7 @@ def els_card(it, today):
     if it.get("maturity_barrier") and (not bars or it["maturity_barrier"] != bars[-1]):
         sched += ("-" if sched else "") + str(it["maturity_barrier"])
     ki = it.get("knock_in", "?")
-    ki_txt = "노낙인" if ki is None else ("낙인 " + str(ki) + "%" if ki != "?" else "")
+    ki_txt = "노낙인" if ki is None else ("낙인 " + str(ki) + "%" if ki != "?" else "낙인 원문 확인")
     facts = []
     if sched:
         facts.append("상환조건 <b>" + escape(sched) + "</b>")
