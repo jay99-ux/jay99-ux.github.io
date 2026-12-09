@@ -265,3 +265,5 @@ a.card.els:hover { border-color: var(--accent); }
 .chips.sorts .lab:not(:first-child) { margin-left: 10px; }
 .els .steps { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
 .els .steps.na { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); }
+.elsmore { display: block; width: 100%; margin-top: 10px; padding: 11px; font: inherit; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.elsmore:hover { border-color: var(--accent); }

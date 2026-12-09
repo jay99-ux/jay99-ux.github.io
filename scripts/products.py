@@ -497,7 +497,7 @@ def render_dart(d, today=None):
         note = ('<div class="knote">청약 가능 ' + str(len(open_)) + "개 · 연 수익률 " + format(min(coupons), ".2f")
                 + "% ~ " + format(max(coupons), ".2f") + "% (중간값 " + format(sorted(coupons)[len(coupons) // 2], ".2f") + "%)</div>")
     script = """<script>(function(){
-var grid=document.querySelector('.elsgrid'),cards=[].slice.call(grid.children),st={f:'',sort:'cp',noki:false,open:false,kind:''};
+var grid=document.querySelector('.elsgrid'),cards=[].slice.call(grid.children),st={f:'',sort:'cp',noki:false,open:false,kind:''},PAGE=20,limit=PAGE,more=document.querySelector('.elsmore');
 function n(c,k){return parseFloat(c.getAttribute('data-'+k))}
 var cmp={cp:function(a,b){return n(b,'cp')-n(a,'cp')},
 ki:function(a,b){return n(a,'ki')-n(b,'ki')||n(b,'cp')-n(a,'cp')},
@@ -506,15 +506,19 @@ function apply(){
 cards.sort(function(a,b){return n(b,'open')-n(a,'open')||cmp[st.sort](a,b)});
 var shown=0;cards.forEach(function(c){grid.appendChild(c);
 var ok=(!st.f||c.getAttribute('data-firm')===st.f)&&(!st.noki||n(c,'ki')===0)&&(!st.open||n(c,'open')===1)&&(!st.kind||c.getAttribute('data-kind')===st.kind);
-c.style.display=ok?'':'none';if(ok)shown++});
-document.querySelector('.elsnone').style.display=shown?'none':''}
+if(ok)shown++;c.style.display=ok&&shown<=limit?'':'none'});
+document.querySelector('.elsnone').style.display=shown?'none':'';
+var left=shown-limit;more.style.display=left>0?'':'none';
+more.textContent='더보기 ('+Math.min(left,PAGE)+'개 · 남은 '+left+'개)'}
+more.addEventListener('click',function(){limit+=PAGE;apply()});
 document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){
 if(b.hasAttribute('data-f')){st.f=b.getAttribute('data-f');b.parentNode.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b)})}
 else if(b.hasAttribute('data-sort')){st.sort=b.getAttribute('data-sort');b.parentNode.querySelectorAll('[data-sort]').forEach(function(x){x.classList.toggle('on',x===b)})}
 else if(b.hasAttribute('data-kind')){var v=b.getAttribute('data-kind');st.kind=st.kind===v?'':v;b.parentNode.querySelectorAll('[data-kind]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-kind')===st.kind)})}
 else{var k=b.getAttribute('data-only');st[k]=!st[k];b.classList.toggle('on',st[k])}
-apply()})});apply()})()</script>"""
+limit=PAGE;apply()})});apply()})()</script>"""
     return (note + chips + '<div class="elsgrid">' + "".join(els_card(i, today) for i in ordered) + "</div>"
+            '<button class="elsmore" type="button" style="display:none">더보기</button>'
             '<p class="empty elsnone" style="display:none">조건에 맞는 상품이 없습니다.</p>'
             '<p class="note">청약 가능한 상품이 항상 위에 옵니다. <b>저낙인순</b>은 낙인 기준이 낮은(안전한) 순이며 노낙인이 맨 앞, '
             "<b>저스텝순</b>은 1차 조기상환 기준이 낮은 순이고, 같으면 전체 스텝 평균이 낮은 순입니다. <b>지수형</b>은 기초자산이 모두 지수, "
@@ -595,7 +599,7 @@ def demo(cfg, day):
     ul_sets = [["S&P500 지수", "KOSPI200 지수", "EUROSTOXX50 지수"], ["S&P500 지수", "NIKKEI225 지수", "EUROSTOXX50 지수"],
                ["삼성전자 보통주", "SK하이닉스 보통주"], ["테슬라", "엔비디아"], ["KOSPI200 지수", "HSCEI 지수", "S&P500 지수"]]
     els_items = []
-    for i in range(16):
+    for i in range(46):
         st = end + timedelta(days=(i % 5) - 2)
         u = ul_sets[i % 5]
         stock = "보통주" in u[0] or u[0] in ("테슬라",)
