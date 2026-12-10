@@ -615,48 +615,58 @@ def nice_step(peak, n=4):
 
 
 def els_svg(rows, W, H, cls, every):
-    L, R, T, B = 40, 6, 12, 24
+    """월별 ELS 발행·상환 선 그래프 (SVG)."""
+    L, R, T, B = 40, 10, 12, 24
     pw, ph = W - L - R, H - T - B
-    peak = max(max(r.get("ELS_발행실적") or 0, r.get("ELS_상환현황") or 0) for r in rows) or 1
-    step = nice_step(peak / 1e12) * 1e12
-    top = math.ceil(peak / step) * step
-    y = lambda v: T + ph - v / top * ph  # noqa: E731
+    vals = [v for r in rows for v in (r.get("ELS_발행실적"), r.get("ELS_상환현황")) if v is not None]
+    hi, lo = (max(vals), min(vals)) if vals else (1.0, 0.0)
+    step = nice_step(max(hi - lo, hi * 0.2) / 1e12, 4) * 1e12
+    top = math.ceil(hi / step) * step
+    bot = max(0.0, math.floor(lo / step) * step - step)  # 선 그래프라 0부터 시작하지 않아도 됨(축에 표시)
+    if top - bot < step * 2:
+        top = bot + step * 2
+    y = lambda v: T + ph - (v - bot) / (top - bot) * ph  # noqa: E731
     n = len(rows)
     slot = pw / n
-    bw = max(3.0, min(22, (slot - 6) / 2))
+    xs = [L + slot * i + slot / 2 for i in range(n)]
     out = ['<svg class="elschart ' + cls + '" viewBox="0 0 ' + str(W) + " " + str(H) + '" role="img" '
-           'aria-label="월별 ELS 발행액과 상환액 막대그래프 (아래 표에 같은 숫자)">']
-    t = 0.0
+           'aria-label="월별 ELS 발행액과 상환액 선 그래프 (아래 표에 같은 숫자)">']
+    t = bot
     while t <= top + 1:
         yy = y(t)
         out.append('<line class="grid" x1="' + str(L) + '" x2="' + str(W - R) + '" y1="' + format(yy, ".1f") + '" y2="' + format(yy, ".1f") + '"/>'
                    '<text class="ax" x="' + str(L - 6) + '" y="' + format(yy + 4, ".1f") + '" text-anchor="end">'
-                   + format(t / 1e12, "g") + ("조" if t else "") + "</text>")
+                   + format(round(t / 1e12, 2), "g") + ("조" if t else "") + "</text>")
         t += step
-
-    def bar(x, v, cls):
-        if not v:
-            return ""
-        h = max(1.0, T + ph - y(v))
-        r_ = min(4.0, h, bw / 2)
-        y0, y1 = T + ph, T + ph - h
-        return ('<path class="' + cls + '" d="M' + format(x, ".1f") + "," + format(y0, ".1f") + "V" + format(y1 + r_, ".1f")
-                + "Q" + format(x, ".1f") + "," + format(y1, ".1f") + " " + format(x + r_, ".1f") + "," + format(y1, ".1f")
-                + "H" + format(x + bw - r_, ".1f") + "Q" + format(x + bw, ".1f") + "," + format(y1, ".1f") + " "
-                + format(x + bw, ".1f") + "," + format(y1 + r_, ".1f") + "V" + format(y0, ".1f") + 'Z"/>')
+    # 마우스/터치 영역 + 세로 기준선
     for i, r in enumerate(rows):
-        cx = L + slot * i + slot / 2
         iss, red = r.get("ELS_발행실적"), r.get("ELS_상환현황")
-        out.append(bar(cx - bw - 1, iss, "iss") + bar(cx + 1, red, "red"))
-        if (n - 1 - i) % every == 0:
-            out.append('<text class="ax" x="' + format(cx, ".1f") + '" y="' + str(H - 8) + '" text-anchor="middle">'
-                       + r["ym"][2:4] + "." + r["ym"][4:6] + "</text>")
         net = (iss - red) if iss is not None and red is not None else None
         tip = (r["ym"][:4] + "년 " + str(int(r["ym"][4:6])) + "월|발행 " + won(iss) + "|상환 " + won(red)
                + ("|순발행 " + won(net, True) if net is not None else ""))
         out.append('<rect class="hit" x="' + format(L + slot * i, ".1f") + '" y="' + str(T) + '" width="' + format(slot, ".1f")
-                   + '" height="' + str(ph) + '" data-tip="' + escape(tip, quote=True) + '"/>')
-    out.append('<line class="base" x1="' + str(L) + '" x2="' + str(W - R) + '" y1="' + str(T + ph) + '" y2="' + str(T + ph) + '"/></svg>')
+                   + '" height="' + str(ph) + '" data-tip="' + escape(tip, quote=True) + '"/>'
+                   '<line class="xh" x1="' + format(xs[i], ".1f") + '" x2="' + format(xs[i], ".1f") + '" y1="' + str(T)
+                   + '" y2="' + str(T + ph) + '"/>')
+        if (n - 1 - i) % every == 0:
+            out.append('<text class="ax" x="' + format(xs[i], ".1f") + '" y="' + str(H - 8) + '" text-anchor="middle">'
+                       + r["ym"][2:4] + "." + r["ym"][4:6] + "</text>")
+    for key, c in (("ELS_상환현황", "red"), ("ELS_발행실적", "iss")):
+        pts, seg = [], []
+        for i, r in enumerate(rows):
+            v = r.get(key)
+            if v is None:
+                if seg:
+                    pts.append(seg)
+                seg = []
+                continue
+            seg.append((xs[i], y(v)))
+        if seg:
+            pts.append(seg)
+        for sg in pts:
+            out.append('<polyline class="ln ' + c + '" points="' + " ".join(format(a, ".1f") + "," + format(b_, ".1f") for a, b_ in sg) + '"/>')
+            out.extend('<circle class="pt ' + c + '" cx="' + format(a, ".1f") + '" cy="' + format(b_, ".1f") + '" r="3.5"/>' for a, b_ in sg)
+    out.append("</svg>")
     return "".join(out)
 
 

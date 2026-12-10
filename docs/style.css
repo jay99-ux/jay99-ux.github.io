@@ -284,12 +284,17 @@ a.card.els:hover { border-color: var(--accent); }
 .elschart .grid { stroke: var(--line); stroke-width: 1; }
 .elschart .base { stroke: var(--muted); stroke-width: 1; }
 .elschart .ax { font-size: 11px; fill: var(--muted); font-family: var(--font-mono); }
-.elschart path.iss { fill: var(--c-iss); }
-.elschart path.red { fill: var(--c-red); }
+.elschart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.elschart .ln.iss { stroke: var(--c-iss); }
+.elschart .ln.red { stroke: var(--c-red); }
+.elschart .pt { stroke: var(--surface); stroke-width: 2; pointer-events: none; }
+.elschart .pt.iss { fill: var(--c-iss); }
+.elschart .pt.red { fill: var(--c-red); }
 .elschart .hit { fill: transparent; cursor: pointer; }
-.elschart .hit.on { fill: var(--fg); fill-opacity: 0.06; }
+.elschart .xh { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; display: none; pointer-events: none; }
+.elschart .hit.on + .xh { display: inline; }
 .chartbox .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
-.chartbox .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.chartbox .sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: 3px; }
 .chartbox .sw.iss { background: var(--c-iss); }
 .chartbox .sw.red { background: var(--c-red); }
 .chartbox .tip { position: absolute; top: 34px; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,0.12); white-space: nowrap; }
