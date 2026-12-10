@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:06:34+00:00",
+  "generated_at": "2026-12-10T01:31:17+00:00",
   "els": {
     "ref": "2026-12-09",
     "items": [
@@ -3314,6 +3314,7 @@
         }
       },
       "all_corps": {
+        "교보증권": 3,
         "삼성증권": 2,
         "키움증권": 4,
         "대신증권": 1,
@@ -3327,7 +3328,6 @@
         "DB증권": 1,
         "신영증권": 3,
         "메리츠증권": 1,
-        "교보증권": 2,
         "신한투자증권": 3,
         "미래에셋증권": 2,
         "유안타증권": 1,
@@ -3338,11 +3338,6997 @@
     }
   },
   "els_trend": {
-    "enabled": false,
-    "has_key": false
+    "enabled": true,
+    "items": [
+      {
+        "basDt": "202610",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "443187902000",
+        "ccnt": "165"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "3152860775016",
+        "ccnt": "510"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "3464696985040",
+        "ccnt": "444"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "1954578717620",
+        "ccnt": "234"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "39444100000",
+        "ccnt": "18"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "129590020000",
+        "ccnt": "26"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "10176430391390",
+        "ccnt": "4719"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1752806989281",
+        "ccnt": "796"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2292729372450",
+        "ccnt": "865"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2751945357478",
+        "ccnt": "1083"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "260529064885",
+        "ccnt": "134"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "313597882000",
+        "ccnt": "139"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "59083303191106",
+        "ccnt": "10845"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "5205640929182",
+        "ccnt": "1458"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "6200614259490",
+        "ccnt": "1474"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "54376779116008",
+        "ccnt": "9528"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "4905667764297",
+        "ccnt": "1306"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "5757426357490",
+        "ccnt": "1309"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4706524075098",
+        "ccnt": "1317"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "299973164885",
+        "ccnt": "152"
+      },
+      {
+        "basDt": "202610",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "44200348724618",
+        "ccnt": "4809"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "1032836615849",
+        "ccnt": "232"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2658339894059",
+        "ccnt": "458"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2307382844480",
+        "ccnt": "359"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2045048037620",
+        "ccnt": "242"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "72959900000",
+        "ccnt": "21"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "307613580000",
+        "ccnt": "28"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "10721875268790",
+        "ccnt": "4788"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1587244012472",
+        "ccnt": "785"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1343447374830",
+        "ccnt": "667"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2807583574498",
+        "ccnt": "1088"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "525519402906",
+        "ccnt": "156"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "725223035849",
+        "ccnt": "204"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "60090477808891",
+        "ccnt": "10860"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "4844063209437",
+        "ccnt": "1420"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "4683666835159",
+        "ccnt": "1258"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "55237846196773",
+        "ccnt": "9530"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "4245583906531",
+        "ccnt": "1243"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "3650830219310",
+        "ccnt": "1026"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4852631612118",
+        "ccnt": "1330"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "598479302906",
+        "ccnt": "177"
+      },
+      {
+        "basDt": "202609",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "44515970927983",
+        "ccnt": "4742"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "385002875836",
+        "ccnt": "189"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2173828704750",
+        "ccnt": "436"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1818317995560",
+        "ccnt": "303"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2279955117620",
+        "ccnt": "249"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "50919797620",
+        "ccnt": "29"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "70013070000",
+        "ccnt": "18"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "10478061341960",
+        "ccnt": "4670"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1526491448285",
+        "ccnt": "577"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1089009765550",
+        "ccnt": "692"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "3009720041686",
+        "ccnt": "1136"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "451414019400",
+        "ccnt": "210"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "314989805836",
+        "ccnt": "171"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "59940895316364",
+        "ccnt": "10698"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "4202653970055",
+        "ccnt": "1252"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "3292330636946",
+        "ccnt": "1184"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "54651220157058",
+        "ccnt": "9313"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "3700320153035",
+        "ccnt": "1013"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2907327761110",
+        "ccnt": "995"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "5289675159306",
+        "ccnt": "1385"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "502333817020",
+        "ccnt": "239"
+      },
+      {
+        "basDt": "202608",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "44173158815098",
+        "ccnt": "4643"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "609975785800",
+        "ccnt": "204"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2678018245712",
+        "ccnt": "515"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "3207926050472",
+        "ccnt": "401"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2299952790000",
+        "ccnt": "238"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "970108460000",
+        "ccnt": "34"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "203963676500",
+        "ccnt": "17"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "10043164036710",
+        "ccnt": "4785"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "3001146205122",
+        "ccnt": "1066"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1940936094460",
+        "ccnt": "844"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2877101378499",
+        "ccnt": "1097"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "523135959400",
+        "ccnt": "221"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "406012109300",
+        "ccnt": "187"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "59051993827112",
+        "ccnt": "10631"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "7172408870234",
+        "ccnt": "1836"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "5758837930732",
+        "ccnt": "1449"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "53874939658613",
+        "ccnt": "9296"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "5679164450834",
+        "ccnt": "1581"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "5148862144932",
+        "ccnt": "1245"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "5177054168499",
+        "ccnt": "1335"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "1493244419400",
+        "ccnt": "255"
+      },
+      {
+        "basDt": "202607",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "43831775621903",
+        "ccnt": "4511"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "529594809467",
+        "ccnt": "189"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "3563560084181",
+        "ccnt": "582"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "4716629910190",
+        "ccnt": "517"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "1535213606500",
+        "ccnt": "221"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "146078130000",
+        "ccnt": "41"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "194036906000",
+        "ccnt": "23"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "8986021805970",
+        "ccnt": "4563"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1860447424240",
+        "ccnt": "909"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2356655685470",
+        "ccnt": "801"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2765818327477",
+        "ccnt": "1063"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "600525156243",
+        "ccnt": "225"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "335557903467",
+        "ccnt": "166"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "57667695837912",
+        "ccnt": "10247"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "6170610794664",
+        "ccnt": "1757"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "7602880405127",
+        "ccnt": "1507"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "53366663903935",
+        "ccnt": "8963"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "5424007508421",
+        "ccnt": "1491"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "7073285595660",
+        "ccnt": "1318"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4301031933977",
+        "ccnt": "1284"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "746603286243",
+        "ccnt": "266"
+      },
+      {
+        "basDt": "202606",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "44380642097965",
+        "ccnt": "4400"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "882463519100",
+        "ccnt": "203"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1676772458485",
+        "ccnt": "366"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1621188292143",
+        "ccnt": "301"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "1553158582500",
+        "ccnt": "199"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "138816800000",
+        "ccnt": "21"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "282238809000",
+        "ccnt": "19"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "9470445372420",
+        "ccnt": "4442"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "935253512056",
+        "ccnt": "541"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1031333331090",
+        "ccnt": "569"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2494775067026",
+        "ccnt": "1003"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "648017483100",
+        "ccnt": "201"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "600224710100",
+        "ccnt": "184"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "57064211653181",
+        "ccnt": "9815"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "3398860253641",
+        "ccnt": "1129"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "3534985142333",
+        "ccnt": "1073"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "53016278003655",
+        "ccnt": "8613"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2612025970541",
+        "ccnt": "907"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2652521623233",
+        "ccnt": "870"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4047933649526",
+        "ccnt": "1202"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "786834283100",
+        "ccnt": "222"
+      },
+      {
+        "basDt": "202605",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "43545832631235",
+        "ccnt": "4171"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "639792732350",
+        "ccnt": "158"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2423421063537",
+        "ccnt": "491"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2076915496860",
+        "ccnt": "393"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "1725708491500",
+        "ccnt": "201"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "209078350000",
+        "ccnt": "34"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "270097210000",
+        "ccnt": "18"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "9572529176910",
+        "ccnt": "4483"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2199661326067",
+        "ccnt": "918"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1554962284220",
+        "ccnt": "683"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2447778249546",
+        "ccnt": "988"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "342905303030",
+        "ccnt": "150"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "369695522350",
+        "ccnt": "140"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "59247698919220",
+        "ccnt": "9954"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "5175066042634",
+        "ccnt": "1593"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "4271670513430",
+        "ccnt": "1234"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "55074212178174",
+        "ccnt": "8765"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "4623082389604",
+        "ccnt": "1409"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "3631877781080",
+        "ccnt": "1076"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4173486741046",
+        "ccnt": "1189"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "551983653030",
+        "ccnt": "184"
+      },
+      {
+        "basDt": "202604",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "45501683001264",
+        "ccnt": "4282"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "791873018466",
+        "ccnt": "193"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2935344918467",
+        "ccnt": "473"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2705648443600",
+        "ccnt": "478"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "1787212251500",
+        "ccnt": "185"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "118330240000",
+        "ccnt": "24"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "212109390000",
+        "ccnt": "21"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "8928809481470",
+        "ccnt": "4248"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1195604035611",
+        "ccnt": "574"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1851383326080",
+        "ccnt": "765"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2476714929149",
+        "ccnt": "978"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "631580723819",
+        "ccnt": "200"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "579763628466",
+        "ccnt": "172"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "58346745617809",
+        "ccnt": "9597"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "4880859917897",
+        "ccnt": "1271"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "5348904788146",
+        "ccnt": "1436"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "54082818437160",
+        "ccnt": "8434"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "4130948954078",
+        "ccnt": "1047"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "4557031769680",
+        "ccnt": "1243"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4263927180649",
+        "ccnt": "1163"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "749910963819",
+        "ccnt": "224"
+      },
+      {
+        "basDt": "202603",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "45154008955690",
+        "ccnt": "4186"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "565620803995",
+        "ccnt": "192"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1680923771547",
+        "ccnt": "396"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2205834138700",
+        "ccnt": "352"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "1879835701500",
+        "ccnt": "182"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "33802810000",
+        "ccnt": "11"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "304985300000",
+        "ccnt": "27"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "9572949265800",
+        "ccnt": "4439"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1054216404919",
+        "ccnt": "724"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1122187979750",
+        "ccnt": "527"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2418834606237",
+        "ccnt": "950"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "348482187097",
+        "ccnt": "162"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "260635503995",
+        "ccnt": "165"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "58793882761417",
+        "ccnt": "9762"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "3117425173563",
+        "ccnt": "1293"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "3893642922445",
+        "ccnt": "1071"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "54495212453680",
+        "ccnt": "8630"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2735140176466",
+        "ccnt": "1120"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "3328022118450",
+        "ccnt": "879"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4298670307737",
+        "ccnt": "1132"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "382284997097",
+        "ccnt": "173"
+      },
+      {
+        "basDt": "202602",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "44922263187880",
+        "ccnt": "4191"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "404247307783",
+        "ccnt": "166"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2635149816824",
+        "ccnt": "436"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2708339495460",
+        "ccnt": "439"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2151050691500",
+        "ccnt": "198"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "53250676500",
+        "ccnt": "11"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "190157500000",
+        "ccnt": "19"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "9640062453420",
+        "ccnt": "4242"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1641152264320",
+        "ccnt": "734"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1587863555370",
+        "ccnt": "806"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2331041604633",
+        "ccnt": "953"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "711708423617",
+        "ccnt": "188"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "214089807783",
+        "ccnt": "147"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "59554967342138",
+        "ccnt": "9538"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "5041261181261",
+        "ccnt": "1369"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "4700450358613",
+        "ccnt": "1411"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "55072875046005",
+        "ccnt": "8387"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "4276302081144",
+        "ccnt": "1170"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "4296203050830",
+        "ccnt": "1245"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4482092296133",
+        "ccnt": "1151"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "764959100117",
+        "ccnt": "199"
+      },
+      {
+        "basDt": "202601",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "45432812592585",
+        "ccnt": "4145"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "738849125415",
+        "ccnt": "215"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "23456822056677",
+        "ccnt": "913"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "17955110987610",
+        "ccnt": "727"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2288060215000",
+        "ccnt": "206"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "134396906000",
+        "ccnt": "17"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "210753300000",
+        "ccnt": "21"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "9586426066270",
+        "ccnt": "4316"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2294417863941",
+        "ccnt": "797"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2104210187740",
+        "ccnt": "865"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "1833288941299",
+        "ccnt": "913"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "163071747100",
+        "ccnt": "127"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "528095825415",
+        "ccnt": "194"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "59213259637532",
+        "ccnt": "9585"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "26048708573718",
+        "ccnt": "1854"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "20798170300765",
+        "ccnt": "1807"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "55091910481233",
+        "ccnt": "8466"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "25751239920618",
+        "ccnt": "1710"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "20059321175350",
+        "ccnt": "1592"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4121349156299",
+        "ccnt": "1119"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "297468653100",
+        "ccnt": "144"
+      },
+      {
+        "basDt": "202512",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "45505484414963",
+        "ccnt": "4150"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "541186725525",
+        "ccnt": "176"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2757315878396",
+        "ccnt": "334"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2982933741130",
+        "ccnt": "362"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2359805309000",
+        "ccnt": "209"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "193368219000",
+        "ccnt": "24"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "207782440845",
+        "ccnt": "26"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "9398810550200",
+        "ccnt": "4386"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1022569524576",
+        "ccnt": "534"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1153788532310",
+        "ccnt": "524"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2200014178329",
+        "ccnt": "980"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "341382573768",
+        "ccnt": "150"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "333404284680",
+        "ccnt": "150"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "53449647865252",
+        "ccnt": "9540"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "4314636195740",
+        "ccnt": "1042"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "4677908998965",
+        "ccnt": "1062"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "48889828377923",
+        "ccnt": "8351"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "3779885402972",
+        "ccnt": "868"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "4136722273440",
+        "ccnt": "886"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4559819487329",
+        "ccnt": "1189"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "534750792768",
+        "ccnt": "174"
+      },
+      {
+        "basDt": "202511",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "39491017827723",
+        "ccnt": "3965"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "481934750967",
+        "ccnt": "207"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "2129688770239",
+        "ccnt": "325"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "2250614448620",
+        "ccnt": "557"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2374219530845",
+        "ccnt": "211"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "102732075000",
+        "ccnt": "17"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "85150488745",
+        "ccnt": "28"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "9522543460870",
+        "ccnt": "4376"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "1680578546392",
+        "ccnt": "747"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "1860731336020",
+        "ccnt": "924"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "2188838140007",
+        "ccnt": "980"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "398445481608",
+        "ccnt": "187"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금비보장형",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "상환현황",
+        "amt": "396784262222",
+        "ccnt": "179"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "미상환잔고",
+        "amt": "53801399590492",
+        "ccnt": "9560"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "발행실적",
+        "amt": "4311444873239",
+        "ccnt": "1276"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "총계",
+        "ctgPrplcPsub": "합계",
+        "presCtg": "상환현황",
+        "amt": "4593280535607",
+        "ccnt": "1688"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "49238341919640",
+        "ccnt": "8369"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "발행실적",
+        "amt": "3810267316631",
+        "ccnt": "1072"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "상환현황",
+        "amt": "4111345784640",
+        "ccnt": "1481"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "미상환잔고",
+        "amt": "4563057670852",
+        "ccnt": "1191"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "합계",
+        "ctgPrplcPsub": "사모",
+        "presCtg": "발행실적",
+        "amt": "501177556608",
+        "ccnt": "204"
+      },
+      {
+        "basDt": "202510",
+        "ctgElbEls": "원금보장형",
+        "ctgPrplcPsub": "공모",
+        "presCtg": "미상환잔고",
+        "amt": "39715798458770",
+        "ccnt": "3993"
+      }
+    ]
   },
   "fund": {
-    "enabled": false,
-    "has_key": false
+    "enabled": true,
+    "items": [
+      {
+        "basDt": "20261208",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7188621372449"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3632710510347"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "220181046865798"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77243652658234"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2303935714761"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200935869616594"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51155300958802"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87611693698909"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "293247256201557"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27852446026713"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "92606909530306"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130030029580381"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "56736000524"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10591392443520"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166655660273768"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "85908701930185"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23874686532549"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "805338812435281"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "822157446580284"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13899170024374"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89908739806744"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5221783791995"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7166600503072"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30186985768473"
+      },
+      {
+        "basDt": "20261208",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36329205510"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7158944384226"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3632710510347"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "222852201070224"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77210500177607"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2299878368188"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200670275990939"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51253439490150"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87379968954103"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "291375268704679"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27652169821530"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "92394097326526"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130110702623779"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "56414756177"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10545801845956"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166720258254119"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "85018624666021"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23760144005178"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "804977391736166"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "821446192683338"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13919477107373"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89946844049153"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5179058573841"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7147259156180"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30103216643306"
+      },
+      {
+        "basDt": "20261207",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36327939902"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7161848138809"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3632764086623"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "222938358959415"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77343661105257"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2298016428287"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200713782821059"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51698143750070"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88000015638660"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "296375254896149"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27905141040090"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "92378256863137"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130155507710561"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "56591845182"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10420808088584"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166780230057497"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "85809710973739"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23793399949447"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "811471136304606"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "823077544321865"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14021404409423"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90375791959814"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5221895070089"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7158809968866"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30272964862030"
+      },
+      {
+        "basDt": "20261204",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36322003683"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7193895816149"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "222492543918771"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "79110749981995"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2297592351981"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200579681437968"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51798838850438"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87950441396973"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "305643611897112"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28780184997727"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91942930534587"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130458400017870"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "56603547695"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10428824383264"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166879028123210"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "88233226940075"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23962780602154"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "823017810571741"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "826932702009685"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14035357329248"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "91130036817245"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5367425547850"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7233251293966"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30741136323205"
+      },
+      {
+        "basDt": "20261203",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36322495210"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7168353965257"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "219370281731551"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77128429020045"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2296335398034"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200664017344247"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51707226670645"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88040733322004"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "300494265425276"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28395454212361"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91646060218476"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130250410638009"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "56884039959"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10373166118895"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166995390347371"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "87020662209590"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23856837308622"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "812798644491326"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "824153806257139"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13999148576165"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90814290473674"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5290849093057"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7185357608857"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30564327933650"
+      },
+      {
+        "basDt": "20261202",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36321115987"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7165818873092"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "214943158171940"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77789418191516"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2297035064930"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200208442494339"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51479973586657"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87561583661232"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "296793192308851"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28100925046042"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91598867890964"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130449048655474"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "56987784645"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10417286794149"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166834383641244"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "86675720968316"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23821213578249"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "803902127119081"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "823433475570480"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13941906800882"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90671276562625"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5251529321074"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7176729105289"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30467136474590"
+      },
+      {
+        "basDt": "20261201",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36319736728"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7146068705748"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "210424617969080"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "78211641548284"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2298641910667"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200429959338893"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51120223448417"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87241595223776"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "293256022558498"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27814445893987"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91393566129068"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130030567011149"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57034249583"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10465439267485"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166792863626428"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "85895533576119"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23748321793443"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "794185167382722"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "822607382335778"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13849733027500"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90370681059848"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5198521641806"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7166555907906"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30246549514407"
+      },
+      {
+        "basDt": "20261130",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36318339675"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7094156908246"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "213250539454415"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "78655914862193"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2304886805897"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200552799768939"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "50553863029557"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87053378432061"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "281500289870411"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "26803063439312"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91864509240880"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130420989355806"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57629017470"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10480044706311"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "167057690927552"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "83336244348109"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23464825590196"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "782036690021840"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "821570229496884"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13862869167895"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89710721311693"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5037120723055"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7101411906683"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "29810010272076"
+      },
+      {
+        "basDt": "20261127",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36312403234"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7034738386626"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "212964755586233"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "79288028354097"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2301128334625"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200566096183716"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "49996052053573"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87029247603023"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "273050939081930"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "26211932872484"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "92020210123349"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129974300491104"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57729014633"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10398228492662"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166888745597768"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "81191957258669"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23292364773262"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "770123841406635"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "819941001317738"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13767896208810"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88969828081028"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "4926627354014"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7030341983264"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "29469734165607"
+      },
+      {
+        "basDt": "20261126",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36312747163"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7078641918668"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "212035998130813"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "79420380968055"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2314265735556"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200852728309335"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "50194288408698"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87148398536820"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "273106754691072"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "26197586737004"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "92400894816098"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129735377329648"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57656101366"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10340907709503"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166837164689651"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "81456651783839"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23249140296514"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "770081925478094"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "820072649460556"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13822852852192"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88875594963199"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "4915979864738"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7022331633563"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "29457020150633"
+      },
+      {
+        "basDt": "20261125",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36311334952"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7100582236305"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "213298279550470"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "79911908801676"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2319028400811"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200644367986681"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "50727512045522"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87977303369533"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "285147504285192"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "26928310586482"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "93200816235144"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129613538458595"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57527932440"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10474835978189"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166749161439605"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "84017898977428"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23484315817800"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "788424359605889"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "821949478398451"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13956824648550"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88820157644113"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5093652892335"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7064656148488"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30151696597542"
+      },
+      {
+        "basDt": "20261124",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36309994706"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7050376018507"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "215679803177815"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "78754490097449"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2310212736322"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200376879505943"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "49495984036787"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87221015076803"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "268481306043802"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "25741363146488"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "93148247461266"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129817077033339"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57965401783"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10475126671014"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166851869673356"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "80877252316206"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23225726943803"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "768622049993578"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "817855970874928"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13654934702524"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88162665109823"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "4918190113558"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "6998894890901"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "29544684119418"
+      },
+      {
+        "basDt": "20261123",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36308614866"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7149611226721"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "214733176539553"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77491683166756"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2321885924603"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200304955757474"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "50412476470330"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87618540784553"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "278087263953772"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "26380179840509"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "93187097140904"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129855637599213"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57631374354"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10382188971187"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166611944003085"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "82443867136907"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23371302526061"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "780355900378594"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "818013683866617"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "13888930258947"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88544574263961"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5006425175657"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7029975347197"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "29856286383600"
+      },
+      {
+        "basDt": "20261120",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36302423134"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7195983228736"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "217338749407696"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "79225038027596"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2329127584338"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199870659964918"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51016237196940"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87757056519873"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "289827223109928"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27305048661896"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "93203580131243"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130232913623262"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57370899730"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10569403366173"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166536014128360"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "85029322009255"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23591999897164"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "798906925619942"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "821639307091059"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14069488543724"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89171387378844"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5121286751879"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7098186783947"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30366204338025"
+      },
+      {
+        "basDt": "20261119",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36303180741"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7181007462674"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "217918422525928"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "79287734093635"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2262409773835"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199862737363284"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51003975626037"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87743224278666"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "286861243306974"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27161693795721"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "93083168274779"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130072322023517"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57506346185"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10649074489874"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166623575558243"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "84086951684092"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23575189085010"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "795329239593882"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "821184869793833"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14045506110462"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88950659289672"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5133484530205"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7071572520493"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30248701399370"
+      },
+      {
+        "basDt": "20261118",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36301872326"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7151496515344"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "217335248907280"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "78725583172957"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2263266879469"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199836784095112"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51550705805589"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87809046660459"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "284987864858488"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27022671624010"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "92258166148007"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130138323446598"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57755324302"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10780715373066"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166724960799811"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "83327207741222"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23495768801474"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "791912878205759"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "820471006380007"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14169919293632"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88855565582483"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5089698628078"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7055402380724"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30113784039118"
+      },
+      {
+        "basDt": "20261117",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36300531810"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7166828027949"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3597647976733"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "215588462779349"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "78187912685307"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2264686404780"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199611201657766"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "52155426841881"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88175933096268"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "292782514948799"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27524762361509"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "92088064950802"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130072728107317"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57701574608"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10766893370663"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166454608022558"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "84981617389542"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23593849749096"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "800476720301347"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "820973434555521"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14262065993019"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89450232767130"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5177913501478"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7080028529280"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30372775001779"
+      },
+      {
+        "basDt": "20261116",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36299119255"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7266774682946"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3604847976733"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "212017641081098"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77467449111640"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2261982916298"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199578280473438"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "52652160665221"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88151679150690"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "301589763175020"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28089501900981"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91855159669966"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130139881313366"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57894197926"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10826828563273"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166506034871287"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "87236330329461"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23758260110472"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "808900170576097"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "821776416555327"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14321651348143"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90007788809503"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5308692312946"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7148023956345"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30793667510020"
+      },
+      {
+        "basDt": "20261113",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36293004651"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7287852751797"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3604847976733"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "202166911454782"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77829011796653"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2253354858118"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199640326718688"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "52786960242220"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87932283411323"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "303013343683365"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28216996289730"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91873086728577"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130764869046124"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57777685804"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10889099955352"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166347279990918"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "87620036558196"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23788594930944"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "801144260787361"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "822899018067888"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14299936233544"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90278148914402"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5329056593815"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7151028554772"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30876180626888"
+      },
+      {
+        "basDt": "20261112",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36293852504"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7277357348511"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3604847976733"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "200196685060909"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "76311145170584"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2261091408879"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199662833789904"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "52481201469843"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "86666486922536"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "302114138048330"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28255163167066"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90892488947950"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130557501261130"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58138157438"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "11021434198145"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166508341144785"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "88208578736584"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23825436695047"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "797649742145817"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "819824856235044"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14245912458514"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89935313749497"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5336281762251"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7162290851813"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30855637593305"
+      },
+      {
+        "basDt": "20261111",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36292461107"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7310070177659"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3604847976733"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "201785178433094"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "76304154553085"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2266228538635"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199772946038114"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "52453499370000"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "86769182528725"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "296540880238109"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27898513501986"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90886044754256"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130704643222575"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58528842870"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "11096506055356"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166768261517008"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "86489454155967"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23725960665939"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "791568807151155"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "819661471390546"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14217176937197"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89634031773072"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5142183838555"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7110330592780"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30655363727871"
+      },
+      {
+        "basDt": "20261110",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36291102115"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7260638747557"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3604847976733"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "205670424780618"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77197347048994"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2266265601938"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199986460690416"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51734954019987"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "86382329513034"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "284753121532658"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27050722918342"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91056002552113"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130609724479535"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58591541273"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "11131313456590"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166899829464755"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "84087919494313"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23496497423501"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "780221711805593"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "818620520610458"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14131677097321"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89025194365356"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5112183036918"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7048336440962"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30241560380792"
+      },
+      {
+        "basDt": "20261109",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36289852345"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7286430025892"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3604847976733"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "207107702803479"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "76740475375413"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2269632312620"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200165413451453"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "51890301617223"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "86574473506556"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "284819853960470"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "27238587976828"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91249147744817"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130662858595241"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58960695749"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "11079667068972"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "167251558619995"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "84244360259172"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23553665628046"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "782239738430712"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "819254218345204"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14160349324417"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89091175878531"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5128298550589"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7025770614767"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30254140894567"
+      },
+      {
+        "basDt": "20261106",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36283894386"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7339295469695"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3599839252733"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "206818125580311"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77974837660024"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2276437947595"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199858166727231"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "53137167302803"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87237239215183"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "301548397400299"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28398457141674"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "91055110729086"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130318414725420"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58785951704"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "11120290239913"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166994200684420"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "87065474330819"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23858236226152"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "803631924640619"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "822657500540997"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14486393897156"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "89908503828023"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5330932377901"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7111523658738"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30757310060830"
+      },
+      {
+        "basDt": "20261105",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36284773906"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7389159204113"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3600703375133"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "206234740732630"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "77659545582729"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2278694318846"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199735782552841"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "53028688819380"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87433307688984"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "311841252840259"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "29106427493536"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90789947666741"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130783571887132"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58665258669"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10982181240721"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "167055719332241"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "89419791891484"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "24080076662541"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "815973536412298"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "824683844665867"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14611166819258"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90583605278958"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5492918871043"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7197280348990"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "31257868949688"
+      },
+      {
+        "basDt": "20261104",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36284262248"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7384652488287"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3600703375133"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "206778069003919"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "75832281143347"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2274012187170"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200046028575913"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "52996212694008"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87513084410715"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "309103163116830"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28963957615757"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90841692639167"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130308316739801"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58490111299"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10858300443734"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166999486787798"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "88989226890997"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "24031785431135"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "813153162946248"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "822368467513992"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14605514939483"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90445902300973"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5466620415597"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7183778533834"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "31204066400811"
+      },
+      {
+        "basDt": "20261103",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36284214532"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7394388699920"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3600703375133"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "202191261441610"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "75295416174042"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2272452766283"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200502682477159"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "53324407695786"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87671228395661"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "318871419383931"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "29520280976516"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90640314603389"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129949537249689"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58560880475"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10856830037734"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "167050190699876"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90951308697286"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "24183097841769"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "821042908358640"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "823461327145474"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14704563291307"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90986583792866"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5600418574369"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7248656582368"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "31593649044223"
+      },
+      {
+        "basDt": "20261102",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36282822722"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7390883603004"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3600703375133"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "193250190745552"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "74354615113944"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2286592424615"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "200354404252435"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "53698466297869"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87900952436137"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "318372939996748"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "29231513804532"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90901624933786"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129963915150396"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58269556027"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10921535551674"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166912744332267"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90484623780303"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "24068937578449"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "811859331455266"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "822009077156495"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14849997489955"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90946472165304"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5558519457600"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7225665788867"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "31498563910986"
+      },
+      {
+        "basDt": "20261030",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36276866178"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7413892962061"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3627413571713"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "197262908836230"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "76913359482215"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2289912692007"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199422817558943"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "54070771687708"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "88069869110120"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "327113649116372"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "29847265187838"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90593966600999"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "130509750277121"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58194487358"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10983030429385"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "167032855735049"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "93000369735372"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "24301768678817"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "827661142711416"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "825998287299165"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14968844617487"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "91510551588966"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5693250261033"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7290548658964"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "31648161131476"
+      },
+      {
+        "basDt": "20261029",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36277603347"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7440781255398"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3627413571713"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "195114434036017"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "73955157129620"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2292213704072"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "199119174531136"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "53976538701348"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "87803556246358"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "329382812177566"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "29994522759014"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90609846396720"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129612396549729"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58143994880"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10987108118531"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "167330159086256"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "93476291105585"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "24329513421467"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "828614831367294"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "822106069225866"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "15046504693049"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "91514819955422"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5727090185279"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7320430724873"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "31965715896172"
+      },
+      {
+        "basDt": "20261028",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36276352955"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7414817578028"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3675613571713"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "191599190422257"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "72067315113776"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2291179259086"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "198651471097722"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "53174716433071"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "86649436280271"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "313906449964453"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28752208175526"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90408918443493"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129797017710111"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "57888411845"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10902295313286"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166825732282794"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "89747615318652"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23909793966226"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "803697177958898"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "815559925982261"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14878252152980"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90516640443412"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5508424877214"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7241991350837"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "31243860710828"
+      },
+      {
+        "basDt": "20261027",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36275063578"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7409539684875"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "PEF",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "3675613571713"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "단기금융",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "190099539301405"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "단기금융",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "72700680496953"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "부동산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "2289689087501"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "부동산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "198817099970833"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "재간접",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "52906192608838"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "재간접",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "86334204771899"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "306538287547425"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "28215209337430"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "90198589244327"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "채권형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "129786220829062"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "투자계약",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "58063167094"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "특별자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "10901009671162"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "특별자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "166755949954917"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "파생상품",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "88129437370082"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "파생상품",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "23819049444338"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "합계",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "792205702587177"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "합계",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "814803078770017"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "14803889786431"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "혼합자산",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "90048391257141"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "5405195424417"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "혼합주식형",
+        "tstMthdCtg": "사모",
+        "nPptTotAmt": "7183056283762"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "혼합채권형",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "30897598802344"
+      },
+      {
+        "basDt": "20261026",
+        "ctg": "-",
+        "tstMthdCtg": "공모",
+        "nPptTotAmt": "36273743245"
+      }
+    ]
   }
 }
