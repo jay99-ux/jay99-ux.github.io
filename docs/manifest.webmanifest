@@ -1,0 +1,15 @@
+{
+  "name": "미국장 모닝 브리핑 by Jay",
+  "short_name": "모닝브리핑",
+  "description": "전날 미국장 지수·섹터·종목·금리·리스크를 한 페이지에",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f4f8",
+  "theme_color": "#12305a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

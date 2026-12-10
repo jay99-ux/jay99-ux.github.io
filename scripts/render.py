@@ -1,6 +1,7 @@
 """HTML 렌더링. 모든 외부 문자열은 escape 해서 넣습니다."""
 from datetime import date, datetime, timedelta, timezone
 import hashlib
+import json
 from html import escape
 from pathlib import Path
 from urllib.parse import quote as quote_url
@@ -387,7 +388,28 @@ def icons(root):
     return ('<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">'
             '<link rel="icon" href="' + root + 'favicon-32.png" sizes="32x32" type="image/png">'
             '<link rel="apple-touch-icon" href="' + root + 'apple-touch-icon.png">'
-            '<meta name="theme-color" content="#12305a">')
+            '<meta name="theme-color" content="#12305a">'
+            # 홈 화면에 추가했을 때: 이름 "모닝브리핑", 주소창 없이 앱처럼 실행
+            '<link rel="manifest" href="' + root + 'manifest.webmanifest">'
+            '<meta name="apple-mobile-web-app-capable" content="yes">'
+            '<meta name="mobile-web-app-capable" content="yes">'
+            '<meta name="apple-mobile-web-app-title" content="모닝브리핑">'
+            '<meta name="apple-mobile-web-app-status-bar-style" content="default">')
+
+
+def auto_refresh(d):
+    """앱처럼 열어 둔 화면은 당겨서 새로고침이 안 되므로, 다시 볼 때 새 브리핑이 있으면 자동으로 새로 불러옴."""
+    gen = json.dumps(d.get("generated_at", ""))
+    return (
+        "<script>(function(){var gen=" + gen + ";"
+        "function check(){if(document.visibilityState!=='visible')return;"
+        "fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null})"
+        ".then(function(x){if(x&&x.generated_at&&x.generated_at!==gen)"
+        "location.replace(location.pathname+'?t='+Date.now())}).catch(function(){})}"
+        "document.addEventListener('visibilitychange',check);"
+        "window.addEventListener('pageshow',function(e){if(e.persisted)check()});"
+        "setInterval(check,15*60*1000);})();</script>"
+    )
 
 
 def share_meta(d, url, site_url):
@@ -471,7 +493,7 @@ def page(d, root, prev_date=None, next_date=None, is_latest=False, perf_symbols=
         + summary_html + body
         + "<footer><p>정보 제공용이며 투자 조언이 아닙니다. 시세는 Yahoo Finance 차트 데이터(대체: FRED), 금리와 지표 일정은 FRED, "
         "하이일드 스프레드는 ICE BofA 지수(FRED), 연준 발표는 연준 공식 RSS, 뉴스는 각 언론사 RSS에서 가져옵니다. 데이터는 지연되거나 틀릴 수 있습니다.</p></footer>"
-        "</div></body></html>"
+        "</div>" + (auto_refresh(d) if is_latest else "") + "</body></html>"
     )
 
 
