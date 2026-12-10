@@ -276,3 +276,22 @@ a.card.els:hover { border-color: var(--accent); }
 .trend .bar i.red { background: #9aa6b8; }
 .fund tr.tot th, .fund tr.tot td { font-weight: 700; border-bottom: 2px solid var(--line); }
 .fund th small { font-size: 11px; }
+
+/* ELS 월별 발행·상환 그래프 */
+.chartbox { position: relative; padding: 12px 14px 6px; margin-bottom: 12px; --c-iss: #257de0; --c-red: #f47230; }
+@media (prefers-color-scheme: dark) { .chartbox { --c-iss: #338ced; --c-red: #e76624; } }
+.elschart { display: block; width: 100%; height: auto; }
+.elschart .grid { stroke: var(--line); stroke-width: 1; }
+.elschart .base { stroke: var(--muted); stroke-width: 1; }
+.elschart .ax { font-size: 11px; fill: var(--muted); font-family: var(--font-mono); }
+.elschart path.iss { fill: var(--c-iss); }
+.elschart path.red { fill: var(--c-red); }
+.elschart .hit { fill: transparent; cursor: pointer; }
+.elschart .hit.on { fill: var(--fg); fill-opacity: 0.06; }
+.chartbox .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.chartbox .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.chartbox .sw.iss { background: var(--c-iss); }
+.chartbox .sw.red { background: var(--c-red); }
+.chartbox .tip { position: absolute; top: 34px; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,0.12); white-space: nowrap; }
+.elschart.narrow { display: none; }
+@media (max-width: 560px) { .elschart.wide { display: none; } .elschart.narrow { display: block; } .elschart .ax { font-size: 10px; } }

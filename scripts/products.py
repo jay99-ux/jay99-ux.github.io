@@ -605,6 +605,77 @@ def kofia_off(d, what):
     return ""
 
 
+def nice_step(peak, n=4):
+    raw = peak / n
+    mag = 10 ** math.floor(math.log10(raw))
+    for m in (1, 2, 2.5, 5, 10):
+        if raw <= m * mag:
+            return m * mag
+    return 10 * mag
+
+
+def els_svg(rows, W, H, cls, every):
+    L, R, T, B = 40, 6, 12, 24
+    pw, ph = W - L - R, H - T - B
+    peak = max(max(r.get("ELS_발행실적") or 0, r.get("ELS_상환현황") or 0) for r in rows) or 1
+    step = nice_step(peak / 1e12) * 1e12
+    top = math.ceil(peak / step) * step
+    y = lambda v: T + ph - v / top * ph  # noqa: E731
+    n = len(rows)
+    slot = pw / n
+    bw = max(3.0, min(22, (slot - 6) / 2))
+    out = ['<svg class="elschart ' + cls + '" viewBox="0 0 ' + str(W) + " " + str(H) + '" role="img" '
+           'aria-label="월별 ELS 발행액과 상환액 막대그래프 (아래 표에 같은 숫자)">']
+    t = 0.0
+    while t <= top + 1:
+        yy = y(t)
+        out.append('<line class="grid" x1="' + str(L) + '" x2="' + str(W - R) + '" y1="' + format(yy, ".1f") + '" y2="' + format(yy, ".1f") + '"/>'
+                   '<text class="ax" x="' + str(L - 6) + '" y="' + format(yy + 4, ".1f") + '" text-anchor="end">'
+                   + format(t / 1e12, "g") + ("조" if t else "") + "</text>")
+        t += step
+
+    def bar(x, v, cls):
+        if not v:
+            return ""
+        h = max(1.0, T + ph - y(v))
+        r_ = min(4.0, h, bw / 2)
+        y0, y1 = T + ph, T + ph - h
+        return ('<path class="' + cls + '" d="M' + format(x, ".1f") + "," + format(y0, ".1f") + "V" + format(y1 + r_, ".1f")
+                + "Q" + format(x, ".1f") + "," + format(y1, ".1f") + " " + format(x + r_, ".1f") + "," + format(y1, ".1f")
+                + "H" + format(x + bw - r_, ".1f") + "Q" + format(x + bw, ".1f") + "," + format(y1, ".1f") + " "
+                + format(x + bw, ".1f") + "," + format(y1 + r_, ".1f") + "V" + format(y0, ".1f") + 'Z"/>')
+    for i, r in enumerate(rows):
+        cx = L + slot * i + slot / 2
+        iss, red = r.get("ELS_발행실적"), r.get("ELS_상환현황")
+        out.append(bar(cx - bw - 1, iss, "iss") + bar(cx + 1, red, "red"))
+        if (n - 1 - i) % every == 0:
+            out.append('<text class="ax" x="' + format(cx, ".1f") + '" y="' + str(H - 8) + '" text-anchor="middle">'
+                       + r["ym"][2:4] + "." + r["ym"][4:6] + "</text>")
+        net = (iss - red) if iss is not None and red is not None else None
+        tip = (r["ym"][:4] + "년 " + str(int(r["ym"][4:6])) + "월|발행 " + won(iss) + "|상환 " + won(red)
+               + ("|순발행 " + won(net, True) if net is not None else ""))
+        out.append('<rect class="hit" x="' + format(L + slot * i, ".1f") + '" y="' + str(T) + '" width="' + format(slot, ".1f")
+                   + '" height="' + str(ph) + '" data-tip="' + escape(tip, quote=True) + '"/>')
+    out.append('<line class="base" x1="' + str(L) + '" x2="' + str(W - R) + '" y1="' + str(T + ph) + '" y2="' + str(T + ph) + '"/></svg>')
+    return "".join(out)
+
+
+def els_chart(rows):
+    """월별 ELS 발행·상환 묶음 막대 (SVG, PC용·모바일용). 마우스를 올리거나 누르면 그 달 숫자가 뜸."""
+    out = [els_svg(rows, 720, 260, "wide", 1), els_svg(rows, 360, 250, "narrow", 2)]
+    legend = ('<div class="legend"><span><i class="sw iss"></i>ELS 발행</span><span><i class="sw red"></i>ELS 상환</span></div>')
+    script = ("<script>(function(){var box=document.querySelector('.chartbox'),tip=box.querySelector('.tip');"
+              "box.querySelectorAll('.hit').forEach(function(h){function show(){if(!h.getBoundingClientRect().width)return;var p=h.getAttribute('data-tip').split('|');"
+              "tip.innerHTML='<b>'+p[0]+'</b><br>'+p.slice(1).join('<br>');tip.style.display='block';"
+              "box.querySelectorAll('.hit').forEach(function(x){x.classList.toggle('on',x===h)});"
+              "var b=box.getBoundingClientRect(),r=h.getBoundingClientRect(),x=r.left-b.left+r.width/2;"
+              "if(x>b.width/2){tip.style.left='auto';tip.style.right=(b.width-r.left+b.left+4)+'px'}else{tip.style.right='auto';tip.style.left=(r.right-b.left+4)+'px'}}"
+              "h.addEventListener('mouseenter',show);h.addEventListener('click',show)});"
+              "box.addEventListener('mouseleave',function(){tip.style.display='none';"
+              "box.querySelectorAll('.hit').forEach(function(x){x.classList.remove('on')})})})()</script>")
+    return ('<div class="card chartbox">' + legend + "".join(out) + '<div class="tip" style="display:none"></div></div>' + script)
+
+
 def render_els_trend(d):
     off = kofia_off(d, "ELS 발행·상환")
     if off:
@@ -629,13 +700,8 @@ def render_els_trend(d):
                                                        + "</b>" if iss is not None else ""))
     if bal is not None:
         lines.append("미상환잔고 <b>" + won(bal) + "</b>")
-    peak = max(max(r.get("ELS_발행실적") or 0, r.get("ELS_상환현황") or 0) for r in rows) or 1
-
     def bar(v, cls):
-        if v is None:
-            return "–"
-        return ('<span class="bar"><i class="' + cls + '" style="width:' + format(v / peak * 100, ".1f") + '%"></i></span>'
-                + won(v))
+        return won(v)
     body = []
     for r in reversed(rows):
         i, rd = r.get("ELS_발행실적"), r.get("ELS_상환현황")
@@ -647,8 +713,8 @@ def render_els_trend(d):
                     "<td>" + won(r.get("ELS_미상환잔고")) + "</td>"
                     "<td>" + (format(pub / i * 100, ".0f") + "%" if pub is not None and i else "–") + "</td>"
                     "<td>" + won(r.get("ELB_발행실적")) + "</td></tr>")
-    return ('<div class="knote">' + " · ".join(lines) + "</div>"
-            '<div class="card tablewrap"><table class="perf trend"><thead><tr><th>월</th><th>ELS 발행</th><th>ELS 상환</th>'
+    return ('<div class="knote">' + " · ".join(lines) + "</div>" + els_chart(rows)
+            + '<div class="card tablewrap"><table class="perf trend"><thead><tr><th>월</th><th>ELS 발행</th><th>ELS 상환</th>'
             "<th>순발행</th><th>미상환잔고</th><th>공모 비중</th><th>ELB 발행</th></tr></thead><tbody>"
             + "".join(body) + "</tbody></table></div>"
             '<p class="note">ELS는 원금비보장형, ELB는 원금보장형이며 공모와 사모를 합친 금액입니다. 금융투자협회 월간 통계라 '
