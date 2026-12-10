@@ -102,6 +102,6 @@
     "barriers": [90, 90, 85, 85, 80, 75],
     "knock_in": 50,
     "dart": {"days": 7, "keywords": ["주가연계증권"], "firms": ["미래에셋증권", "삼성증권", "NH투자증권", "한국투자증권", "KB증권"], "max_docs": 40},
-    "kofia": {"base": "https://apis.data.go.kr/1160100/service/GetKofiaStatisticsInfoService", "els_op": "", "fund_op": "", "days": 120}
+    "kofia": {"base": "https://apis.data.go.kr/1160100/service/GetKofiaStatisticsInfoService", "els_op": "getELSAndELBInfo", "fund_op": "getFundTotalNetEssetInfo", "days": 45}
   }
 }

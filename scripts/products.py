@@ -217,27 +217,82 @@ def dart_filings(cfg, now):
             "debug": debug}
 
 
-def kofia(cfg, op_key):
-    """공공데이터포털 금융투자협회종합통계. 오퍼레이션 이름(config)과 키가 있어야 동작."""
+def kofia(cfg, op_key, begin):
+    """공공데이터포털 금융투자협회종합통계. begin: 시작 기준일자(ELS는 YYYYMM, 펀드는 YYYYMMDD)."""
     key = os.environ.get("DATA_GO_KR_KEY", "").strip()
     kc = cfg["products"]["kofia"]
     op = kc.get(op_key, "")
     if not key or not op:
         return {"enabled": False, "has_key": bool(key)}
-    begin = (datetime.now(KST).date() - timedelta(days=kc.get("days", 120))).strftime("%Y%m%d")
-    q = urllib.parse.urlencode({"serviceKey": key, "resultType": "json", "numOfRows": 500, "pageNo": 1,
-                                "beginBasDt": begin})
+    items, page = [], 1
     try:
-        res = json.loads(sources.get(kc["base"] + "/" + op + "?" + q))
-        body = res.get("response", {}).get("body", {})
-        items = body.get("items", {})
-        items = items.get("item", []) if isinstance(items, dict) else items
-        if isinstance(items, dict):
-            items = [items]
-    except Exception as exc:  # noqa: BLE001
+        while page <= 10:
+            q = urllib.parse.urlencode({"serviceKey": key, "resultType": "json", "numOfRows": 1000, "pageNo": page,
+                                        "beginBasDt": begin})
+            res = json.loads(sources.get(kc["base"] + "/" + op + "?" + q))
+            resp = res.get("response", {})
+            code = (resp.get("header") or {}).get("resultCode", "00")
+            if code not in ("00", "0"):
+                raise ValueError("응답 코드 " + str(code) + " " + str((resp.get("header") or {}).get("resultMsg")))
+            body = resp.get("body", {})
+            got = body.get("items", {})
+            got = got.get("item", []) if isinstance(got, dict) else got
+            if isinstance(got, dict):
+                got = [got]
+            items += got or []
+            if not got or len(items) >= int(body.get("totalCount") or 0):
+                break
+            page += 1
+    except Exception as exc:  # noqa: BLE001 (키가 담긴 주소는 출력하지 않음)
         warn("금융투자협회 " + op, exc)
         return {"enabled": True, "error": True, "items": []}
-    return {"enabled": True, "items": items[:500]}
+    print("[금융상품] 금융투자협회 " + op + " " + str(len(items)) + "행", file=sys.stderr)
+    return {"enabled": True, "items": items}
+
+
+def _amt(v):
+    try:
+        return float(str(v).replace(",", ""))
+    except ValueError:
+        return None
+
+
+def els_monthly(items):
+    """getELSAndELBInfo → 월별 {발행, 상환, 잔고} (ELS=원금비보장형, ELB=원금보장형; 공모+사모)."""
+    out = {}
+    for r in items:
+        ym_, kind, how, pres = str(r.get("basDt", ""))[:6], r.get("ctgElbEls", ""), r.get("ctgPrplcPsub", ""), r.get("presCtg", "")
+        v = _amt(r.get("amt"))
+        if v is None or kind not in ("원금비보장형", "원금보장형") or pres not in ("발행실적", "상환현황", "미상환잔고"):
+            continue
+        slot = out.setdefault(ym_, {}).setdefault(("ELS" if kind == "원금비보장형" else "ELB"), {}).setdefault(pres, {})
+        slot[how] = v
+    rows = []
+    for ym_ in sorted(out):
+        row = {"ym": ym_}
+        for k, by in out[ym_].items():
+            for pres, d in by.items():
+                tot = d.get("합계", (d.get("공모") or 0) + (d.get("사모") or 0) if ("공모" in d or "사모" in d) else None)
+                row[k + "_" + pres] = tot
+                if pres == "발행실적" and "공모" in d:
+                    row[k + "_발행_공모"] = d["공모"]
+        rows.append(row)
+    return rows
+
+
+def fund_daily(items):
+    """getFundTotalNetEssetInfo → {유형: {날짜: {"all": 공모+사모, "pub": 공모}}}."""
+    out = {}
+    for r in items:
+        ctg, how, d = r.get("ctg", ""), r.get("tstMthdCtg", ""), str(r.get("basDt", ""))
+        v = _amt(r.get("nPptTotAmt"))
+        if v is None or not d:
+            continue
+        slot = out.setdefault(ctg, {}).setdefault(d, {"all": 0.0})
+        slot["all"] += v
+        if how == "공모":
+            slot["pub"] = v
+    return out
 
 
 def collect(cfg, now):
@@ -248,8 +303,9 @@ def collect(cfg, now):
         warn("기초자산", exc)
         data["els"] = None
     data["dart"] = dart_filings(cfg, now)
-    data["els_trend"] = kofia(cfg, "els_op")
-    data["fund"] = kofia(cfg, "fund_op")
+    today = now.astimezone(KST).date()
+    data["els_trend"] = kofia(cfg, "els_op", months_ago(today, 14).strftime("%Y%m"))
+    data["fund"] = kofia(cfg, "fund_op", (today - timedelta(days=cfg["products"]["kofia"].get("days", 45))).strftime("%Y%m%d"))
     return data
 
 
@@ -527,17 +583,133 @@ limit=PAGE;apply()})});apply()})()</script>"""
             + script)
 
 
-def render_kofia(d, what):
+def won(v, sign=False):
+    """원 단위 금액 → '12.3조' / '4,560억'."""
+    if v is None:
+        return "–"
+    a = abs(v)
+    sg = ("+" if v > 0 else "−" if v < 0 else "") if sign else ("−" if v < 0 else "")
+    if a >= 1e12:
+        return sg + format(a / 1e12, ",.1f" if a < 1e14 else ",.0f") + "조"
+    if a >= 1e8:
+        return sg + format(a / 1e8, ",.0f") + "억"
+    return (sg + format(a / 1e8, ".1f") + "억") if a >= 1e6 else "0"
+
+
+def kofia_off(d, what):
     if not d or not d.get("enabled"):
         need = "공공데이터포털 인증키(DATA_GO_KR_KEY)" if not (d or {}).get("has_key") else "API 주소 연결"
         return render.empty(need + " 후 금융투자협회 " + what + " 통계가 여기에 나옵니다.")
     if d.get("error") or not d.get("items"):
         return render.empty("금융투자협회 " + what + " 통계를 가져오지 못했습니다. 다음 갱신 때 다시 시도합니다.")
-    items = d["items"]
-    keys = list(items[0].keys())[:8]
-    head = "<thead><tr>" + "".join("<th>" + escape(k) + "</th>" for k in keys) + "</tr></thead>"
-    body = "".join("<tr>" + "".join("<td>" + escape(str(r.get(k, ""))) + "</td>" for k in keys) + "</tr>" for r in items[-15:])
-    return '<div class="card tablewrap"><table class="perf raw">' + head + "<tbody>" + body + "</tbody></table></div>"
+    return ""
+
+
+def render_els_trend(d):
+    off = kofia_off(d, "ELS 발행·상환")
+    if off:
+        return off
+    rows = [r for r in els_monthly(d["items"]) if r.get("ELS_발행실적") is not None or r.get("ELS_미상환잔고") is not None]
+    if not rows:
+        return render.empty("금융투자협회 ELS 통계 형식을 읽지 못했습니다.")
+    rows = rows[-12:]
+    last = rows[-1]
+    prev = rows[-2] if len(rows) > 1 else {}
+    iss, red, bal = last.get("ELS_발행실적"), last.get("ELS_상환현황"), last.get("ELS_미상환잔고")
+    yy, mm = last["ym"][:4], str(int(last["ym"][4:6]))
+    lines = []
+    if iss is not None:
+        chg = ""
+        if prev.get("ELS_발행실적"):
+            p = (iss / prev["ELS_발행실적"] - 1) * 100
+            chg = ' (전월 대비 <b class="' + render.sign(p) + '">' + format(p, "+.0f") + "%</b>)"
+        lines.append(yy + "년 " + mm + "월 ELS 발행 <b>" + won(iss) + "</b>" + chg)
+    if red is not None:
+        lines.append("상환 <b>" + won(red) + "</b>" + (" · 순발행 <b class=\"" + render.sign(iss - red) + "\">" + won(iss - red, True)
+                                                       + "</b>" if iss is not None else ""))
+    if bal is not None:
+        lines.append("미상환잔고 <b>" + won(bal) + "</b>")
+    peak = max(max(r.get("ELS_발행실적") or 0, r.get("ELS_상환현황") or 0) for r in rows) or 1
+
+    def bar(v, cls):
+        if v is None:
+            return "–"
+        return ('<span class="bar"><i class="' + cls + '" style="width:' + format(v / peak * 100, ".1f") + '%"></i></span>'
+                + won(v))
+    body = []
+    for r in reversed(rows):
+        i, rd = r.get("ELS_발행실적"), r.get("ELS_상환현황")
+        net = (i - rd) if i is not None and rd is not None else None
+        pub = r.get("ELS_발행_공모")
+        body.append("<tr><th>" + r["ym"][2:4] + "." + r["ym"][4:6] + "</th><td class=\"bc\">" + bar(i, "iss") + "</td>"
+                    "<td class=\"bc\">" + bar(rd, "red") + "</td>"
+                    '<td class="' + (render.sign(net) if net is not None else "") + '">' + won(net, True) + "</td>"
+                    "<td>" + won(r.get("ELS_미상환잔고")) + "</td>"
+                    "<td>" + (format(pub / i * 100, ".0f") + "%" if pub is not None and i else "–") + "</td>"
+                    "<td>" + won(r.get("ELB_발행실적")) + "</td></tr>")
+    return ('<div class="knote">' + " · ".join(lines) + "</div>"
+            '<div class="card tablewrap"><table class="perf trend"><thead><tr><th>월</th><th>ELS 발행</th><th>ELS 상환</th>'
+            "<th>순발행</th><th>미상환잔고</th><th>공모 비중</th><th>ELB 발행</th></tr></thead><tbody>"
+            + "".join(body) + "</tbody></table></div>"
+            '<p class="note">ELS는 원금비보장형, ELB는 원금보장형이며 공모와 사모를 합친 금액입니다. 금융투자협회 월간 통계라 '
+            "한 달 정도 늦게 반영됩니다.</p>")
+
+
+FUND_ORDER = ("주식형", "혼합주식형", "혼합채권형", "채권형", "단기금융", "재간접", "파생상품", "부동산", "특별자산",
+              "혼합자산", "투자계약", "PEF")
+
+
+def render_funds(d):
+    off = kofia_off(d, "펀드 순자산")
+    if off:
+        return off
+    data = fund_daily(d["items"])
+    days = sorted({day for by in data.values() for day in by})
+    if not days:
+        return render.empty("금융투자협회 펀드 통계 형식을 읽지 못했습니다.")
+    last = days[-1]
+
+    def at(ctg, back, key="all"):
+        by = data.get(ctg, {})
+        i = len(days) - 1 - back
+        if i < 0:
+            return None
+        return (by.get(days[i]) or {}).get(key)
+
+    def chg(ctg, back, key="all"):
+        a, b = at(ctg, 0, key), at(ctg, back, key)
+        return a - b if a is not None and b is not None else None
+
+    w, m = min(5, len(days) - 1), min(20, len(days) - 1)
+    cats = [c for c in FUND_ORDER if c in data] + sorted(c for c in data if c not in FUND_ORDER + ("합계", "-"))
+    total = "합계" if "합계" in data else None
+
+    def cell(v):
+        return '<td class="' + (render.sign(v) if v else "") + '">' + won(v, True) + "</td>"
+    rows = []
+    for c in ([total] if total else []) + cats:
+        rows.append("<tr" + (' class="tot"' if c == total else "") + "><th>" + escape("전체" if c == "합계" else c) + "</th>"
+                    "<td>" + won(at(c, 0)) + "</td>" + cell(chg(c, 1)) + cell(chg(c, w)) + cell(chg(c, m))
+                    + cell(chg(c, m, "pub")) + "</tr>")
+    note = []
+    if total and chg(total, m) is not None:
+        note.append("전체 펀드 순자산 <b>" + won(at(total, 0)) + "</b>, 최근 " + str(m) + '영업일 <b class="'
+                    + render.sign(chg(total, m)) + '">' + won(chg(total, m), True) + "</b>")
+    moves = [(c, chg(c, m)) for c in cats if chg(c, m) is not None]
+    if moves:
+        up = max(moves, key=lambda x: x[1])
+        dn = min(moves, key=lambda x: x[1])
+        if up[1] > 0:
+            note.append('가장 많이 늘어난 유형 <b>' + escape(up[0]) + ' <span class="up">' + won(up[1], True) + "</span></b>")
+        if dn[1] < 0:
+            note.append('가장 많이 줄어든 유형 <b>' + escape(dn[0]) + ' <span class="down">' + won(dn[1], True) + "</span></b>")
+    d0 = last[:4] + "-" + last[4:6] + "-" + last[6:8]
+    return (('<div class="knote">' + " · ".join(note) + "</div>" if note else "")
+            + '<div class="card tablewrap"><table class="perf fund"><thead><tr><th>유형</th><th>순자산</th><th>1일</th>'
+            "<th>1주</th><th>1개월</th><th>1개월<br><small>공모만</small></th></tr></thead><tbody>" + "".join(rows)
+            + "</tbody></table></div>"
+            '<p class="note">' + d0 + " 기준 · 공모+사모 순자산총액 증감(1주=5영업일, 1개월=20영업일). 순자산 증감에는 자금 유출입과 "
+            "운용 손익이 함께 들어 있습니다. 금융투자협회 통계라 하루 이틀 늦게 반영됩니다.</p>")
 
 
 def shell(active, label, title, asof, body, foot):
@@ -569,7 +741,7 @@ def page_els(d, cfg):
     first = "<section><h2>신규 ELS 조건 (대형 5개사 · 최근 1주 공시)</h2>" + render_dart(d.get("dart")) + "</section>"
     sections = [
         ("ELS 기초자산 위험 체크", render_watch(d.get("els"), pc)),
-        ("ELS 발행 · 상환 동향", render_kofia(d.get("els_trend"), "ELS 발행·상환")),
+        ("ELS 발행 · 상환 동향 (월별)", render_els_trend(d.get("els_trend"))),
     ]
     body = first + glance + "".join("<section><h2>" + escape(t) + "</h2>" + h + "</section>" for t, h in sections)
     ref = (d.get("els") or {}).get("ref", "")
@@ -581,7 +753,7 @@ def page_els(d, cfg):
 
 
 def page_funds(d, cfg):
-    body = "<section><h2>펀드 자금 흐름</h2>" + render_kofia(d.get("fund"), "펀드 순자산") + "</section>"
+    body = "<section><h2>펀드 유형별 순자산 흐름</h2>" + render_funds(d.get("fund")) + "</section>"
     return shell("funds", "Funds", "펀드 동향", "자동 갱신 " + escape(_gen(d)), body,
                  "업무 참고용 정보이며 투자 권유가 아닙니다. 펀드 통계는 금융투자협회(공공데이터포털)에서 가져옵니다.")
 
@@ -592,6 +764,42 @@ REDIRECT = ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta ht
 
 
 # ---------------------------------------------------------------- 샘플
+
+def demo_els(rnd, end):
+    out = []
+    for k in range(13, 0, -1):
+        d = months_ago(end, k)
+        for how, share in (("공모", 0.62), ("사모", 0.38)):
+            iss = rnd.uniform(2.2e12, 4.2e12) * share
+            out += [{"basDt": d.strftime("%Y%m"), "ctgElbEls": "원금비보장형", "ctgPrplcPsub": how, "presCtg": "발행실적", "amt": iss},
+                    {"basDt": d.strftime("%Y%m"), "ctgElbEls": "원금비보장형", "ctgPrplcPsub": how, "presCtg": "상환현황",
+                     "amt": iss * rnd.uniform(0.7, 1.3)},
+                    {"basDt": d.strftime("%Y%m"), "ctgElbEls": "원금비보장형", "ctgPrplcPsub": how, "presCtg": "미상환잔고",
+                     "amt": 3.9e13 * share + k * 1e11},
+                    {"basDt": d.strftime("%Y%m"), "ctgElbEls": "원금보장형", "ctgPrplcPsub": how, "presCtg": "발행실적",
+                     "amt": rnd.uniform(4e11, 9e11) * share}]
+    return out
+
+
+def demo_fund(rnd, end):
+    base = {"주식형": 1.3e14, "혼합주식형": 1.1e13, "혼합채권형": 2.6e13, "채권형": 1.6e14, "단기금융": 2.0e14, "재간접": 9e13,
+            "파생상품": 7e13, "부동산": 1.8e14, "특별자산": 1.6e14, "혼합자산": 8e13, "투자계약": 1e11, "PEF": 1.4e14}
+    out, d, days = [], end, []
+    while len(days) < 30:
+        if d.weekday() < 5:
+            days.append(d)
+        d -= timedelta(days=1)
+    for i, day in enumerate(reversed(days)):
+        tot = 0.0
+        for c, v in base.items():
+            v2 = v * (1 + (0.002 if c in ("주식형", "단기금융", "채권형") else -0.0005) * i + rnd.gauss(0, 0.001))
+            tot += v2
+            out += [{"basDt": day.strftime("%Y%m%d"), "ctg": c, "tstMthdCtg": "공모", "nPptTotAmt": v2 * 0.45},
+                    {"basDt": day.strftime("%Y%m%d"), "ctg": c, "tstMthdCtg": "사모", "nPptTotAmt": v2 * 0.55}]
+        out += [{"basDt": day.strftime("%Y%m%d"), "ctg": "합계", "tstMthdCtg": "공모", "nPptTotAmt": tot * 0.45},
+                {"basDt": day.strftime("%Y%m%d"), "ctg": "합계", "tstMthdCtg": "사모", "nPptTotAmt": tot * 0.55}]
+    return out
+
 
 def demo(cfg, day):
     rnd = random.Random(7)
@@ -630,7 +838,7 @@ def demo(cfg, day):
     return {"generated_at": datetime.fromisoformat(day + "T22:40:00+00:00").isoformat(),
             "els": {"ref": day, "items": items},
             "dart": dart,
-            "els_trend": {"enabled": False, "has_key": False}, "fund": {"enabled": False, "has_key": False}}
+            "els_trend": {"enabled": True, "items": demo_els(rnd, end)}, "fund": {"enabled": True, "items": demo_fund(rnd, end)}}
 
 
 def build(cfg, docs, store, now=None, demo_day=None):
