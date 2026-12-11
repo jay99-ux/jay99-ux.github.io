@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:09:29+00:00",
+  "generated_at": "2026-12-11T04:18:08+00:00",
   "indices": [
     {
       "date": "2026-12-10",
@@ -89,9 +89,9 @@
     },
     {
       "date": "2026-12-10",
-      "close": 49148.58984375,
-      "change": -1586.58203125,
-      "pct": -3.127183712236118,
+      "close": 49148.6015625,
+      "change": -1586.5703125,
+      "pct": -3.127160614354379,
       "spark": [
         52231.8906,
         52486.4883,
@@ -114,17 +114,17 @@
         50420.6094,
         50738.8008,
         50735.1719,
-        49148.5898
+        49148.6016
       ],
       "perf": {
-        "w1": -3.925731201033833,
-        "m1": -5.903100087620084,
-        "ytd": 2.2580659842873274
+        "w1": -3.9257082935538534,
+        "m1": -5.903077651614296,
+        "ytd": 2.258090366201726
       },
       "hi52": 54349.12109375,
-      "dd52": -9.568749494640949,
-      "ma200": 50833.19615234375,
-      "vs200": -3.313988566733228,
+      "dd52": -9.568727932654731,
+      "ma200": 50833.1962109375,
+      "vs200": -3.3139656248391436,
       "src": "Yahoo",
       "name": "다우존스",
       "symbol": "^DJI",
@@ -1148,9 +1148,9 @@
   "macro": [
     {
       "date": "2026-12-10",
-      "close": 81.37000274658203,
-      "change": -0.6399993896484375,
-      "pct": -0.7803918704761231,
+      "close": 80.0199966430664,
+      "change": -1.9900054931640625,
+      "pct": -2.4265399845477087,
       "spark": [
         86.04,
         86.53,
@@ -1173,17 +1173,17 @@
         81.59,
         82.29,
         82.01,
-        81.37
+        80.02
       ],
       "perf": {
-        "w1": -3.544331249569288,
-        "m1": -5.4277058568726,
-        "ytd": 41.71021480559658
+        "w1": -5.1446229680949145,
+        "m1": -6.996750590892342,
+        "ytd": 39.359106922340416
       },
       "hi52": 112.94999694824219,
-      "dd52": -27.959269636927274,
-      "ma200": 89.4913501739502,
-      "vs200": -9.075008267929995,
+      "dd52": -29.154494196458902,
+      "ma200": 89.48460014343262,
+      "vs200": -10.576795879062583,
       "src": "Yahoo",
       "name": "WTI 유가",
       "symbol": "CL=F",
@@ -1193,9 +1193,9 @@
     },
     {
       "date": "2026-12-10",
-      "close": 3705.39990234375,
-      "change": -96.400146484375,
-      "pct": -2.5356448326126357,
+      "close": 3662.39990234375,
+      "change": -139.400146484375,
+      "pct": -3.6666880081540323,
       "spark": [
         4030.2,
         4000.5,
@@ -1218,17 +1218,17 @@
         3784.8,
         3797.1001,
         3801.8,
-        3705.3999
+        3662.3999
       ],
       "perf": {
-        "w1": -1.7369859104265695,
-        "m1": -8.059154701088268,
-        "ytd": -14.643758056989132
+        "w1": -2.8772972714699585,
+        "m1": -9.12609928252266,
+        "ytd": -15.63429038825731
       },
       "hi52": 5318.39990234375,
-      "dd52": -30.328670833668824,
-      "ma200": 4355.679498291016,
-      "vs200": -14.929463846052215,
+      "dd52": -31.13718468726322,
+      "ma200": 4355.464498291016,
+      "vs200": -15.912530023358206,
       "src": "Yahoo",
       "name": "금",
       "symbol": "GC=F",
@@ -1237,12 +1237,11 @@
       "chart": "COMEX:GC1!"
     },
     {
-      "date": "2026-12-10",
-      "close": 1327.5400390625,
-      "change": 10.280029296875,
-      "pct": 0.7804100345158194,
+      "date": "2026-12-11",
+      "close": 1331.4300537109375,
+      "change": 14.330078125,
+      "pct": 1.088002307389383,
       "spark": [
-        1341.91,
         1336.26,
         1333.78,
         1333.25,
@@ -1263,17 +1262,18 @@
         1315.91,
         1311.71,
         1317.26,
-        1327.54
+        1317.1,
+        1331.4301
       ],
       "perf": {
-        "w1": 0.1478660716661917,
-        "m1": -1.2129365975406592,
-        "ytd": -7.675723271529455
+        "w1": 1.142521509213723,
+        "m1": -0.780974894129649,
+        "ytd": -7.405190723875554
       },
       "hi52": 1554.47998046875,
-      "dd52": -14.59909064495104,
-      "ma200": 1430.9024499511718,
-      "vs200": -7.223581935456114,
+      "dd52": -14.348845244732733,
+      "ma200": 1430.1098498535157,
+      "vs200": -6.900154988281903,
       "src": "Yahoo",
       "name": "달러/원",
       "symbol": "KRW=X",
@@ -1283,9 +1283,9 @@
     },
     {
       "date": "2026-12-10",
-      "close": 105.67500305175781,
-      "change": 1.0250015258789062,
-      "pct": 0.9794567710784347,
+      "close": 105.66799926757812,
+      "change": 1.0179977416992188,
+      "pct": 0.9727641919312138,
       "spark": [
         102.23,
         102.91,
@@ -1308,17 +1308,17 @@
         104.64,
         104.74,
         104.65,
-        105.675
+        105.668
       ],
       "perf": {
-        "w1": 0.6045336354681963,
-        "m1": 3.369851884672337,
-        "ytd": 7.524424465111745
+        "w1": 0.5978659049668211,
+        "m1": 3.363000878167677,
+        "ytd": 7.5172981074940415
       },
-      "hi52": 105.67500305175781,
+      "hi52": 105.66799926757812,
       "dd52": 0.0,
-      "ma200": 100.47682525634765,
-      "vs200": 5.173509196919768,
+      "ma200": 100.47679023742675,
+      "vs200": 5.166575303495002,
       "src": "Yahoo",
       "name": "달러 인덱스",
       "symbol": "DX-Y.NYB",
@@ -1372,10 +1372,10 @@
       "chart": "TVC:VIX"
     },
     {
-      "date": "2026-12-10",
-      "close": 47039.33984375,
-      "change": -3380.7890625,
-      "pct": -6.705236848533567,
+      "date": "2026-12-11",
+      "close": 46875.26171875,
+      "change": -3544.8671875,
+      "pct": -7.030658715869692,
       "spark": [
         61901.8203,
         58798.9805,
@@ -1398,17 +1398,17 @@
         47403.4336,
         47297.5195,
         50420.1289,
-        47039.3398
+        46875.2617
       ],
       "perf": {
-        "w1": -10.84430287941145,
-        "m1": -36.191989868776275,
-        "ytd": -46.246177840985695
+        "w1": 3.344422127915214,
+        "m1": -36.624621915167886,
+        "ytd": -46.4336767808248
       },
       "hi52": 96929.328125,
-      "dd52": -51.47047776593675,
-      "ma200": 70129.60794921876,
-      "vs200": -32.925135018847605,
+      "dd52": -51.63975380258523,
+      "ma200": 70128.78755859374,
+      "vs200": -33.1583172180398,
       "src": "Yahoo",
       "name": "비트코인",
       "symbol": "BTC-USD",
@@ -1447,6 +1447,42 @@
   ],
   "news": [
     {
+      "title": "Chinese AI models lose ground as U.S. rivals dominate on performance, overcome cost gap",
+      "link": "",
+      "source": "CNBC",
+      "time": "2026-12-11T01:35:49+00:00"
+    },
+    {
+      "title": "Costco CEO says panic buying amid tech outages boosted sales, including of $1,300 massage chairs",
+      "link": "https://www.cnbc.com/2026/12/10/costco-ceo-says-panic-buying-amid-tech-outages-boosted-sales-including-of-1300-massage-chairs.html",
+      "source": "CNBC",
+      "time": "2026-12-11T00:56:16+00:00"
+    },
+    {
+      "title": "White House, Lisa Cook lawyer clash over evidence sharing as clock ticks before hearing",
+      "link": "https://www.cnbc.com/2026/12/10/lisa-cook-fed-trump-committee-hearing-evidence.html",
+      "source": "CNBC",
+      "time": "2026-12-11T00:22:24+00:00"
+    },
+    {
+      "title": "GameStop’s stock drops 13% after the company proposes more than doubling its share count",
+      "link": "https://www.marketwatch.com/story/gamestops-stock-drops-13-after-the-company-floats-more-than-double-its-share-count-430e37df?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "time": "2026-12-11T00:16:00+00:00"
+    },
+    {
+      "title": "Fintech Company Plaid Plans Long-Awaited IPO Next Year",
+      "link": "https://www.wsj.com/finance/fintech-company-plaid-plans-long-awaited-ipo-next-year-a2a6040e?mod=rss_markets_main",
+      "source": "WSJ 마켓",
+      "time": "2026-12-11T00:03:00+00:00"
+    },
+    {
+      "title": "Costco says it’s using tariff refunds to cut prices on steaks and coffee, but the benefits could be running out",
+      "link": "https://www.marketwatch.com/story/costco-says-its-using-tariff-refunds-to-cut-prices-on-steaks-and-coffee-but-the-benefits-could-be-running-out-9269682d?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "time": "2026-12-10T23:32:00+00:00"
+    },
+    {
       "title": "Lawmakers slam Nvidia CEO Jensen Huang after closed-door hearing",
       "link": "https://www.cnbc.com/2026/12/10/nvidia-jensen-huang-capitol-hill-classified.html",
       "source": "CNBC",
@@ -1465,22 +1501,10 @@
       "time": "2026-12-10T22:25:00+00:00"
     },
     {
-      "title": "Wall Street Fears Market Rally Will Be Collateral Damage in Fed’s Inflation Fight",
-      "link": "https://www.wsj.com/finance/stocks/wall-street-fears-markets-rally-will-be-collateral-damage-in-fed-inflation-fight-d75e5e31?mod=rss_markets_main",
+      "title": "U.S. Stocks Tumble on Fears Fed Might Break Bull Market",
+      "link": "",
       "source": "WSJ 마켓",
       "time": "2026-12-10T21:58:00+00:00"
-    },
-    {
-      "title": "Chip export control bills in peril as House fails to advance defense authorization measure",
-      "link": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html",
-      "source": "CNBC",
-      "time": "2026-12-10T21:36:33+00:00"
-    },
-    {
-      "title": "A $44.6 billion AI deal with Anthropic is on the line as Nvidia-backed Nscale pauses data-center construction",
-      "link": "https://www.marketwatch.com/story/a-44-6-billion-ai-deal-with-anthropic-is-on-the-line-as-nvidia-backed-nscale-pauses-data-center-construction-b6d114e1?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "time": "2026-12-10T21:28:00+00:00"
     },
     {
       "title": "Nscale’s Data-Center Pause Sparks AI Selloff",
@@ -1489,34 +1513,10 @@
       "time": "2026-12-10T21:21:00+00:00"
     },
     {
-      "title": "Prediction markets whiff on Time ‘Person of the Year’ after Dario Amodei revealed as winner",
-      "link": "https://www.cnbc.com/2026/12/10/time-person-year-dario-amodei-prediction-markets.html",
-      "source": "CNBC",
-      "time": "2026-12-10T21:12:47+00:00"
-    },
-    {
-      "title": "The stock at the center of the AI collapse is cracking. Options traders are pouncing",
-      "link": "https://www.cnbc.com/2026/12/10/the-stock-at-the-center-of-the-ai-collapse-is-cracking-options-traders-are-pouncing.html",
-      "source": "CNBC",
-      "time": "2026-12-10T19:47:19+00:00"
-    },
-    {
       "title": "The Fed Finalizes Bank Capital Rules Over Rare Dissent",
       "link": "https://www.wsj.com/finance/the-fed-is-set-to-finalize-bank-capital-rules-over-rare-dissent-3f1e6108?mod=rss_markets_main",
       "source": "WSJ 마켓",
       "time": "2026-12-10T17:38:00+00:00"
-    },
-    {
-      "title": "Nvidia’s China problem: A map through the indictments",
-      "link": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
-      "source": "CNBC",
-      "time": "2026-12-10T17:31:32+00:00"
-    },
-    {
-      "title": "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’",
-      "link": "https://www.cnbc.com/2026/12/10/trump-warsh-fed-board-interest-rates.html",
-      "source": "CNBC",
-      "time": "2026-12-10T17:06:47+00:00"
     }
   ],
   "fed": [
