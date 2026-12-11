@@ -8,10 +8,12 @@
 어느 항목이 실패해도 나머지와 모닝 브리핑 본 페이지에는 영향을 주지 않습니다.
 설정은 config.json 의 "products" 에 있습니다.
 """
+import hashlib
 import json
 import math
 import os
 import random
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -788,11 +790,34 @@ def render_funds(d):
             "운용 손익이 함께 들어 있습니다. 금융투자협회 통계라 하루 이틀 늦게 반영됩니다.</p>")
 
 
-def shell(active, label, title, asof, body, foot):
+def og_meta(cfg, page, title, desc):
+    """카톡·문자·슬랙 링크 미리보기(오픈그래프): 큰 이미지 카드로 나오게 함."""
+    site = cfg.get("site_url", "")
+    img_file = render._CSS.parent / ("og-" + page + ".png")
+    ver = hashlib.md5(img_file.read_bytes()).hexdigest()[:8] if img_file.exists() else "0"
+    tags = [
+        ("property", "og:type", "website"), ("property", "og:site_name", title.split(" ")[0] + " 동향 · by Jay"),
+        ("property", "og:title", title), ("property", "og:description", desc),
+        ("property", "og:url", site + page + ".html"), ("property", "og:image", site + "og-" + page + ".png?v=" + ver),
+        ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
+        ("name", "twitter:card", "summary_large_image"), ("name", "description", desc),
+    ]
+    return "".join('<meta ' + k + '="' + n + '" content="' + escape(v, quote=True) + '">' for k, n, v in tags)
+
+
+def share_day(d):
+    try:
+        t = datetime.fromisoformat(d.get("generated_at", "")).astimezone(KST)
+    except ValueError:
+        t = datetime.now(KST)
+    return str(t.month) + "/" + str(t.day) + "(" + render.WEEKDAYS[t.weekday()] + ")"
+
+
+def shell(active, label, title, asof, body, foot, meta=""):
     return (
         '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        "<title>" + escape(title) + " · by Jay</title>" + render.icons("")
+        "<title>" + escape(title) + " · by Jay</title>" + meta + render.icons("")
         + '<link rel="stylesheet" href="style.css?v=' + render.CSS_VER + '"></head><body><div class="wrap">'
         "<header>" + render.tabs(active) + '<div class="label">' + label + "</div>"
         "<h1>" + escape(title) + '<span class="byline">by Jay</span></h1>'
@@ -822,16 +847,41 @@ def page_els(d, cfg):
     body = first + glance + "".join("<section><h2>" + escape(t) + "</h2>" + h + "</section>" for t, h in sections)
     ref = (d.get("els") or {}).get("ref", "")
     asof = ("<b>" + render.kdate(ref) + " 종가 기준</b> · " if ref else "") + "자동 갱신 " + escape(_gen(d))
+    today = datetime.now(KST).date().isoformat()
+    items = (d.get("dart") or {}).get("items") or []
+    open_ = [i for i in items if not i.get("sub_end") or i["sub_end"] >= today]
+    cps = sorted(i["coupon"] for i in open_ if i.get("coupon"))
+    parts = []
+    if open_:
+        parts.append("청약 가능 신규 ELS " + str(len(open_)) + "개" + (" · 연 " + format(cps[0], "g") + "~" + format(cps[-1], "g") + "%" if cps else ""))
+    if lines:
+        parts.append(re.sub(r"<[^>]+>", "", lines[-1]))
+    desc = " | ".join(parts) or "대형 5개사 신규 ELS 조건, 기초자산 위험 체크, 발행·상환 흐름"
+    meta = og_meta(cfg, "els", "ELS 동향 " + share_day(d) + " · by Jay", desc)
     return shell("els", "Equity-Linked Securities", "ELS 동향", asof, body,
                  "업무 참고용 정보이며 투자 권유가 아닙니다. 신규 ELS 조건은 금융감독원 DART 공시 원문, 지수는 Yahoo Finance, "
                  "발행 통계는 금융투자협회(공공데이터포털)에서 가져옵니다. 조건은 원문에서 자동으로 읽은 값이고, "
-                 "상환·낙인 판정은 일반 구조를 가정한 단순 계산이라 실제와 다를 수 있습니다.")
+                 "상환·낙인 판정은 일반 구조를 가정한 단순 계산이라 실제와 다를 수 있습니다.", meta)
+
+
+def fund_desc(f):
+    try:
+        data = fund_daily((f or {}).get("items") or [])
+        tot = data.get("합계") or {}
+        days = sorted(tot)
+        if len(days) >= 2:
+            a, b = tot[days[-1]]["all"], tot[days[max(0, len(days) - 21)]]["all"]
+            return "전체 펀드 순자산 " + won(a) + " · 최근 1개월 " + won(a - b, True)
+    except (KeyError, TypeError):
+        pass
+    return "펀드 유형별 순자산과 1일·1주·1개월 증감"
 
 
 def page_funds(d, cfg):
+    meta = og_meta(cfg, "funds", "펀드 동향 " + share_day(d) + " · by Jay", fund_desc(d.get("fund")))
     body = "<section><h2>펀드 유형별 순자산 흐름</h2>" + render_funds(d.get("fund")) + "</section>"
     return shell("funds", "Funds", "펀드 동향", "자동 갱신 " + escape(_gen(d)), body,
-                 "업무 참고용 정보이며 투자 권유가 아닙니다. 펀드 통계는 금융투자협회(공공데이터포털)에서 가져옵니다.")
+                 "업무 참고용 정보이며 투자 권유가 아닙니다. 펀드 통계는 금융투자협회(공공데이터포털)에서 가져옵니다.", meta)
 
 
 REDIRECT = ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=els.html">'
