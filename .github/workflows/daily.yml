@@ -23,6 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25 # 어떤 이유로든 멈추면 25분 뒤 자동 종료
     outputs:
       problems: ${{ steps.build.outputs.problems }}
     steps:
