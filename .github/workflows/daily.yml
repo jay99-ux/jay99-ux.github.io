@@ -43,6 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898783+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/funds && touch data/funds/.keep # 펀드 자료가 없는 날에도 경로가 있도록
           git add data/history data/products data/funds
           if git diff --cached --quiet; then
             echo "새 기록 없음"
