@@ -12,6 +12,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -30,13 +31,19 @@ LEAF_CODES = (
 )
 GROUPS = ("전체", "주식", "채권", "혼합", "대체·기타")
 TOP = 10
+BUDGET_SEC = 360  # 펀드 수집 전체에 쓰는 최대 시간(6분). 넘으면 남은 항목은 이전 값 사용
+_deadline = [None]
+
+
+class Unreachable(Exception):
+    """사이트가 응답하지 않음(해외 접속 차단 등) → 나머지 요청도 하지 않음."""
 
 
 def warn(label, exc):
     print("[펀드-경고] " + label + ": " + str(exc)[:200], file=sys.stderr)
 
 
-def call(svc, fn, dto, fields, timeout=120):
+def call(svc, fn, dto, fields, timeout=25):
     body = ('<?xml version="1.0" encoding="utf-8"?>\n<message><proframeHeader><pfmAppName>FS-DIS2</pfmAppName>'
             "<pfmSvcName>" + svc + "</pfmSvcName><pfmFnName>" + fn + "</pfmFnName></proframeHeader>"
             "<systemHeader></systemHeader><" + dto + ">"
@@ -44,9 +51,17 @@ def call(svc, fn, dto, fields, timeout=120):
             + "</" + dto + "></message>")
     headers = dict(sources.UA)
     headers.update({"Content-Type": "text/xml; charset=utf-8", "Referer": "https://dis.kofia.or.kr/"})
+    if _deadline[0] is not None:
+        left = _deadline[0] - time.monotonic()
+        if left < 5:
+            raise Unreachable("펀드 수집 시간 한도(" + str(BUDGET_SEC) + "초) 초과")
+        timeout = min(timeout, left)
     req = urllib.request.Request(URL, data=body.encode("utf-8"), headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise Unreachable(str(exc)) from exc
     root = ET.fromstring(raw)
     err = root.findtext(".//pfmResponseBasc")
     if err and "error" in err.lower():
@@ -121,6 +136,8 @@ def latest_date(today):
         try:
             r = call("DISMainFlucFundSO", "select", "DISCondFuncDTO",
                      {"tmpV30": ds, "tmpV3": "", "tmpV5": "", "tmpV4": "", "tmpV7": "1", "tmpV9": "1", "tmpV40": "100000000"})
+        except Unreachable:
+            raise  # 접속 자체가 안 되면 다른 날짜도 시도하지 않음
         except Exception as exc:  # noqa: BLE001
             warn("기준일 확인 " + ds, exc)
             continue
@@ -155,7 +172,7 @@ def flows(ds, first):
 def weekly(ds):
     r = call("DISFundStdPrcRateSO", "select", "DISCondFuncDTO",
              {"tmpV30": ds, "tmpV3": "", "tmpV4": "", "tmpV5": "", "tmpV7": "1", "tmpV11": "", "tmpV12": "",
-              "tmpV50": "", "tmpV51": ""}, timeout=240)
+              "tmpV50": "", "tmpV51": ""}, timeout=120)
     items = []
     for x in rows(r, "selectMeta"):
         size = num(x.get("tmpV5"))  # 설정원본(백만원)
@@ -176,7 +193,9 @@ def monthly(month):
         try:
             r = call("DISFundMngResResSO", "fundROPCmp", "DISFundMngResResDTO",
                      {"standardDt": month, "manageResBrnCd": code, "fundGb": "", "mngScl": "Y", "standardCurr": ""},
-                     timeout=120)
+                     timeout=40)
+        except Unreachable:
+            raise
         except Exception as exc:  # noqa: BLE001
             warn("수익률 비교공시 " + str(code), exc)
             continue
@@ -197,10 +216,15 @@ def monthly(month):
 def collect(store_dir, now=None):
     now = (now or datetime.now(timezone.utc)).astimezone(KST)
     out = {"generated_at": now.isoformat(timespec="seconds")}
+    _deadline[0] = time.monotonic() + BUDGET_SEC
     try:
         ds, first = latest_date(now.date())
         out["base_date"] = ds
         out["flows"] = flows(ds, first)
+    except Unreachable as exc:
+        warn("금융투자협회 전자공시 접속 안 됨 — 펀드 순위는 이전 값 사용", exc)
+        out["unreachable"] = True
+        return out
     except Exception as exc:  # noqa: BLE001
         warn("자금 유출입", exc)
         out["error_flows"] = True
@@ -208,7 +232,7 @@ def collect(store_dir, now=None):
     if ds:
         try:
             out["weekly"] = weekly(ds)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001 (시간 한도 초과 포함)
             warn("주간 수익률", exc)
     # 월간(1개월·1년): 이번 달 자료를 아직 안 받았을 때만
     mfile = store_dir / "monthly.json"
@@ -221,6 +245,8 @@ def collect(store_dir, now=None):
     month = now.strftime("%Y%m")
     if prev.get("month") == month and prev.get("n"):
         out["monthly"] = prev
+    elif out.get("unreachable"):
+        pass
     else:
         try:
             m = monthly(month)
@@ -231,7 +257,7 @@ def collect(store_dir, now=None):
                 mfile.parent.mkdir(parents=True, exist_ok=True)
                 mfile.write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
                 out["monthly"] = m
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001 (시간 한도 초과 포함)
             warn("월간 수익률", exc)
         if "monthly" not in out and prev.get("n"):
             out["monthly"] = dict(prev, stale=True)
