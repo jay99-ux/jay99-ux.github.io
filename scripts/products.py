@@ -22,6 +22,7 @@ from html import escape
 
 import render
 import els_terms
+import funds
 import sources
 
 KST = timezone(timedelta(hours=9))
@@ -877,11 +878,104 @@ def fund_desc(f):
     return "펀드 유형별 순자산과 1일·1주·1개월 증감"
 
 
+def _slim(rows, key, kind):
+    out = []
+    for r in rows:
+        sub = r.get("region") or r.get("type") or ""
+        out.append({"n": r["name"], "c": r.get("comp", ""), "t": (sub + (" · ETF" if r.get("etf") else "")).strip(" ·"),
+                    "v": r.get(key), "s": r.get("size"), "r": r.get("risk", ""), "k": r.get("code", "")})
+    return out
+
+
+def render_rank(fr):
+    """수익률 상위: 기간 탭(주간/1개월/1년) × 유형 버튼 × ETF 포함 여부. 데이터는 페이지에 넣고 화면에서 고름."""
+    fr = fr or {}
+    wk, mo = fr.get("weekly") or {}, fr.get("monthly") or {}
+    data, labels = {}, {}
+    if wk.get("top"):
+        data["w"] = {g: {e: _slim(v[e], "w1", "w") for e in ("all", "fund")} for g, v in wk["top"].items()}
+        bd = fr.get("base_date", "")
+        labels["w"] = (bd[4:6].lstrip("0") + "/" + bd[6:8].lstrip("0") + " 기준가 · 전주말 대비") if bd else "전주말 대비"
+    for key, p, lab in (("r1m", "m", "최근 1개월"), ("r1y", "y", "최근 1년")):
+        if mo.get(key):
+            data[p] = {g: {e: _slim(v[e], key, p) for e in ("all", "fund")} for g, v in mo[key].items()}
+            m = mo.get("month", "")
+            labels[p] = lab + " · " + (m[:4] + "년 " + m[4:].lstrip("0") + "월 월초 기준" if m else "")
+    if not data:
+        return render.empty("펀드 수익률 자료를 아직 받지 못했습니다. 다음 갱신 때 다시 시도합니다.")
+    tabs = "".join('<button data-p="' + p + '"' + (' class="on"' if i == 0 else "") + ">" + lab + "</button>"
+                   for i, (p, lab) in enumerate((p, l) for p, l in (("w", "주간"), ("m", "1개월"), ("y", "1년")) if p in data))
+    groups = "".join('<button data-g="' + g + '"' + (' class="on"' if g == "전체" else "") + ">" + g + "</button>"
+                     for g in funds.GROUPS)
+    js = ("<script>(function(){var D=" + json.dumps(data, ensure_ascii=False) + ",L=" + json.dumps(labels, ensure_ascii=False) + ","
+          "st={p:'" + next(iter(data)) + "',g:'전체',etf:false},box=document.querySelector('.frank');"
+          "function esc(x){return String(x==null?'':x).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}"
+          "function f(v){return v==null?'–':(v>0?'+':'')+v.toFixed(2)+'%'}"
+          "function draw(){var rows=((D[st.p]||{})[st.g]||{})[st.etf?'all':'fund']||[];"
+          "box.querySelector('.fr-lab').textContent=L[st.p]||'';"
+          "box.querySelector('tbody').innerHTML=rows.length?rows.map(function(r,i){return '<tr><td class=\"rk\">'+(i+1)+'</td>'"
+          "+'<td class=\"fn\"><b>'+esc(r.n)+'</b>'"
+          "+'<small>'+esc(r.c)+(r.t?' · '+esc(r.t):'')+(r.r?' · '+esc(r.r):'')+'</small></td>'"
+          "+'<td class=\"'+(r.v>0?'up':r.v<0?'down':'')+' rv\">'+f(r.v)+'</td><td class=\"sz\">'+(r.s==null?'–':Math.round(r.s).toLocaleString()+'억')+'</td></tr>'}).join('')"
+          ":'<tr><td colspan=\"4\" class=\"empty\">해당 조건의 펀드가 없습니다.</td></tr>'}"
+          "box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){"
+          "if(b.dataset.p){st.p=b.dataset.p;box.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('on',x===b)})}"
+          "else if(b.dataset.g){st.g=b.dataset.g;box.querySelectorAll('[data-g]').forEach(function(x){x.classList.toggle('on',x===b)})}"
+          "else{st.etf=!st.etf;b.classList.toggle('on',st.etf)}draw()})});draw()})()</script>")
+    return ('<div class="frank"><div class="chips">' + tabs + '</div><div class="chips sorts">' + groups
+            + '<span class="lab">조건</span><button data-etf="1">ETF 포함</button></div>'
+            '<div class="knote fr-lab"></div>'
+            '<div class="card tablewrap"><table class="perf ftab"><thead><tr><th>#</th><th>펀드</th><th>수익률</th><th>규모</th></tr></thead>'
+            "<tbody></tbody></table></div>"
+            '<p class="note">공모펀드 중 규모 100억 이상, 같은 펀드의 여러 클래스는 하나로 묶었어요. 주간은 매일 갱신되는 전주말 대비 기준가 등락률, '
+            "1개월·1년은 매달 초 금융투자협회가 공시하는 운용실적 기준입니다. 레버리지 ETF가 상위를 차지하지 않도록 기본은 ETF를 뺐어요. "
+            "</p></div>" + js)
+
+
+def render_flows(fr):
+    fl = (fr or {}).get("flows") or {}
+    if not fl:
+        return render.empty("펀드 자금 유출입 자료를 아직 받지 못했습니다. 다음 갱신 때 다시 시도합니다.")
+    names = (("1", "전일 대비"), ("2", "전주말 대비"), ("3", "전월말 대비"))
+
+    def table(rows, cls):
+        if not rows:
+            return '<p class="empty">해당 펀드가 없습니다.</p>'
+        body = "".join(
+            '<tr><td class="rk">' + str(i + 1) + '</td><td class="fn">' + escape(r["name"]) + "<small>" + escape(r["comp"])
+            + " · " + escape(r["type"]) + "</small></td>"
+            '<td class="' + cls + ' rv">' + format(r["chg"], "+,.0f") + '억</td><td class="sz">'
+            + (format(r["orig"], ",.0f") + "억" if r.get("orig") is not None else "–") + "</td></tr>"
+            for i, r in enumerate(rows))
+        return ('<table class="perf ftab"><thead><tr><th>#</th><th>펀드</th><th>증감</th><th>설정원본</th></tr></thead><tbody>'
+                + body + "</tbody></table>")
+    tabs = "".join('<button data-f="' + k + '"' + (' class="on"' if k == "2" else "") + ">" + lab + "</button>"
+                   for k, lab in names if k in fl)
+    panels = "".join(
+        '<div class="fpanel" data-f="' + k + '"' + ("" if k == "2" else ' style="display:none"') + '><div class="fgrid">'
+        '<div class="card tablewrap"><h3>순매수(설정 증가) 상위</h3>' + table(fl[k]["in"], "up") + "</div>"
+        '<div class="card tablewrap"><h3>순매도(설정 감소) 상위</h3>' + table(fl[k]["out"], "down") + "</div></div></div>"
+        for k, _ in names if k in fl)
+    bd = (fr or {}).get("base_date", "")
+    js = ("<script>(function(){var b=document.querySelector('.fflow');b.querySelectorAll('.chips button').forEach(function(x){"
+          "x.addEventListener('click',function(){b.querySelectorAll('.chips button').forEach(function(y){y.classList.toggle('on',y===x)});"
+          "b.querySelectorAll('.fpanel').forEach(function(p){p.style.display=p.dataset.f===x.dataset.f?'':'none'})})})})()</script>")
+    return ('<div class="fflow"><div class="chips">' + tabs + "</div>"
+            + ('<div class="knote">' + bd[:4] + "-" + bd[4:6] + "-" + bd[6:] + " 기준 · 공모펀드 설정원본 증감(억원)</div>" if bd else "")
+            + panels
+            + '<p class="note">설정원본 증감은 투자자가 새로 넣거나(설정) 뺀(해지) 돈이라 순매수·순매도로 볼 수 있어요. '
+            "금융투자협회 '주요증감펀드' 기준이며 MMF(단기금융)는 법인 단기자금이라 뺐습니다. ETF는 순자산 기준입니다.</p></div>" + js)
+
+
 def page_funds(d, cfg):
     meta = og_meta(cfg, "funds", "펀드 동향 " + share_day(d) + " · by Jay", fund_desc(d.get("fund")))
-    body = "<section><h2>펀드 유형별 순자산 흐름</h2>" + render_funds(d.get("fund")) + "</section>"
+    fr = d.get("fund_rank")
+    body = ("<section><h2>수익률 상위 펀드</h2>" + render_rank(fr) + "</section>"
+            "<section><h2>자금 유입 · 유출 상위 펀드</h2>" + render_flows(fr) + "</section>"
+            "<section><h2>펀드 유형별 순자산 흐름</h2>" + render_funds(d.get("fund")) + "</section>")
     return shell("funds", "Funds", "펀드 동향", "자동 갱신 " + escape(_gen(d)), body,
-                 "업무 참고용 정보이며 투자 권유가 아닙니다. 펀드 통계는 금융투자협회(공공데이터포털)에서 가져옵니다.", meta)
+                 "업무 참고용 정보이며 투자 권유가 아닙니다. 펀드별 수익률·설정 증감은 금융투자협회 전자공시서비스, 유형별 통계는 "
+                 "금융투자협회(공공데이터포털)에서 가져옵니다. 과거 수익률은 미래 수익을 보장하지 않습니다.", meta)
 
 
 REDIRECT = ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=els.html">'
@@ -927,6 +1021,30 @@ def demo_fund(rnd, end):
     return out
 
 
+def demo_rank(rnd, end):
+    comps = ["미래에셋자산운용", "삼성자산운용", "한국투자신탁운용", "KB자산운용", "신한자산운용", "타임폴리오자산운용"]
+    kinds = [("주식", "국내", "주식형"), ("주식", "해외", "주식형"), ("채권", "국내", "채권형"), ("혼합", "국내", "혼합채권형"),
+             ("대체·기타", "해외", "재간접")]
+    pool = []
+    for i in range(60):
+        g, reg, typ = kinds[i % 5]
+        etf = i % 7 == 0
+        nm = ["코리아밸류", "글로벌테크", "단기채", "인컴플러스", "글로벌리츠"][i % 5] + str(i) + ("증권상장지수투자신탁[주식]" if etf else "증권투자신탁[" + typ + "]")
+        sc = 3 if g == "주식" else 1
+        pool.append({"name": nm, "comp": comps[i % 6], "group": g, "region": reg, "type": typ, "etf": etf,
+                     "size": rnd.randint(120, 9000), "w1": round(rnd.gauss(0.3, 1.2 * sc), 2), "r1m": round(rnd.gauss(1, 2.5 * sc), 2),
+                     "r1y": round(rnd.gauss(8, 9 * sc), 2), "risk": "높은위험", "code": "K5510" + str(i)})
+    fl = []
+    for i in range(40):
+        g, reg, typ = kinds[i % 5]
+        fl.append({"name": ["코리아밸류", "글로벌테크", "단기채", "인컴플러스", "글로벌리츠"][i % 5] + str(i) + "증권투자신탁", "comp": comps[i % 6],
+                   "type": typ, "chg": rnd.choice([1, -1]) * rnd.randint(20, 1500), "orig": rnd.randint(300, 20000), "etf": False})
+    fls = {k: {"in": sorted([f for f in fl if f["chg"] > 0], key=lambda f: -f["chg"])[:10],
+               "out": sorted([f for f in fl if f["chg"] < 0], key=lambda f: f["chg"])[:10]} for k in ("1", "2", "3")}
+    return {"base_date": end.strftime("%Y%m%d"), "flows": fls, "weekly": {"n": 60, "top": funds.tops(pool, "w1")},
+            "monthly": {"month": end.strftime("%Y%m"), "n": 60, "r1m": funds.tops(pool, "r1m"), "r1y": funds.tops(pool, "r1y")}}
+
+
 def demo(cfg, day):
     rnd = random.Random(7)
     end = date.fromisoformat(day)
@@ -964,7 +1082,8 @@ def demo(cfg, day):
     return {"generated_at": datetime.fromisoformat(day + "T22:40:00+00:00").isoformat(),
             "els": {"ref": day, "items": items},
             "dart": dart,
-            "els_trend": {"enabled": True, "items": demo_els(rnd, end)}, "fund": {"enabled": True, "items": demo_fund(rnd, end)}}
+            "els_trend": {"enabled": True, "items": demo_els(rnd, end)}, "fund": {"enabled": True, "items": demo_fund(rnd, end)},
+            "fund_rank": demo_rank(rnd, end)}
 
 
 def build(cfg, docs, store, now=None, demo_day=None):
@@ -985,6 +1104,17 @@ def build(cfg, docs, store, now=None, demo_day=None):
         for key in ("dart", "els_trend", "fund"):
             if (data.get(key) or {}).get("error") and (prev.get(key) or {}).get("items"):
                 data[key] = dict(prev[key], stale=True)
+        try:
+            fr = funds.collect(store.parent.parent / "funds", now)
+        except Exception as exc:  # noqa: BLE001
+            warn("펀드 상품별", exc)
+            fr = {}
+        pf = prev.get("fund_rank") or {}
+        for k in ("flows", "weekly", "monthly", "base_date"):
+            if not fr.get(k) and pf.get(k):
+                fr[k] = pf[k]
+                fr["stale"] = True
+        data["fund_rank"] = fr
         store.parent.mkdir(parents=True, exist_ok=True)
         store.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     (docs / "els.html").write_text(page_els(data, cfg), encoding="utf-8")
