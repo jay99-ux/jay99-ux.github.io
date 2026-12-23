@@ -90,7 +90,7 @@ def base_name(name):
     m = TYPE_BRACKET.match(n)
     if m:
         return m.group(1).strip()
-    n = re.split(r"종류|Class|클래스|\(운용\)|_운용", n)[0]
+    n = re.split(r"종류|Class|클래스|\(운용\)|_운용|_(?=[A-Za-z])", n)[0]
     return n.strip()
 
 
@@ -196,8 +196,11 @@ def flows_from_rows(by_gb):
                           "code": x.get("tmpV10", ""), "etf": "상장지수" in name})
         uniq = {}
         for i in items:
-            if i["chg"] is not None:
-                uniq[i["code"] or i["name"]] = i  # 유형별 조회가 겹쳐도 한 번만
+            if i["chg"] is None or "모투자신탁" in i["name"]:
+                continue  # 모(母)펀드는 자펀드와 같은 돈이 겹쳐 보임
+            k = base_name(i["name"])  # 클래스(종류C·C-F)와 운용펀드 합계 행을 하나로: 증감이 가장 큰 행(=합계)을 남김
+            if k not in uniq or abs(i["chg"]) > abs(uniq[k]["chg"]):
+                uniq[k] = dict(i, name=k)
         items = list(uniq.values())
         ins = sorted([i for i in items if i["chg"] > 0], key=lambda i: -i["chg"])
         outs = sorted([i for i in items if i["chg"] < 0], key=lambda i: i["chg"])
