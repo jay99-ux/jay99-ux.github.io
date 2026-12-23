@@ -375,9 +375,9 @@ def render_headline(h):
 # ---------------------------------------------------------------- 페이지
 
 def tabs(active, root=""):
-    """페이지 맨 위 탭: 미국장 브리핑 / ELS / 펀드."""
+    """페이지 맨 위 탭: 미국장 브리핑 / ELS / 펀드 / ETF."""
     items = (("brief", "미국장 브리핑", root + "index.html"), ("els", "ELS", root + "els.html"),
-             ("funds", "펀드", root + "funds.html"))
+             ("funds", "펀드", root + "funds.html"), ("etf", "ETF", root + "etf.html"))
     return ('<nav class="tabs">' + "".join(
         '<a href="' + href + '"' + (' class="on" aria-current="page"' if key == active else "") + ">" + label + "</a>"
         for key, label, href in items) + "</nav>")

@@ -30,6 +30,7 @@ LEAF_CODES = (
        261, 262, 263, 264, 265, 266, 270, 281, 285, 282, 283, 284, 290]
 )
 GROUPS = ("전체", "주식", "채권", "혼합", "대체·기타")
+LEV = re.compile(r"레버리지|인버스|2X|2배|3배|곱버스", re.I)
 TOP = 10
 BUDGET_SEC = 360  # 펀드 수집 전체에 쓰는 최대 시간(6분). 넘으면 남은 항목은 이전 값 사용
 _deadline = [None]
@@ -155,8 +156,12 @@ def tops(items, key):
         pool = [i for i in ok if g == "전체" or i["group"] == g]
         pool.sort(key=lambda i: -i[key])
         low = pool[::-1]
-        out[g] = {"all": pool[:TOP], "fund": [i for i in pool if not i["etf"]][:TOP],
-                  "all_low": low[:TOP], "fund_low": [i for i in low if not i["etf"]][:TOP]}
+        pick = {"all": lambda i: True, "fund": lambda i: not i["etf"],
+                "etf": lambda i: i["etf"] and not LEV.search(i["name"]), "etf_lev": lambda i: i["etf"]}
+        out[g] = {}
+        for k, f in pick.items():
+            out[g][k] = [i for i in pool if f(i)][:TOP]
+            out[g][k + "_low"] = [i for i in low if f(i)][:TOP]
     return out
 
 
@@ -206,8 +211,11 @@ def flows_from_rows(by_gb):
         items = list(uniq.values())
         ins = sorted([i for i in items if i["chg"] > 0], key=lambda i: -i["chg"])
         outs = sorted([i for i in items if i["chg"] < 0], key=lambda i: i["chg"])
+        etf_nolev = lambda i: i["etf"] and not LEV.search(i["name"])  # noqa: E731
         out[str(gb)] = {"in": ins[:TOP], "out": outs[:TOP],
                         "in_f": [i for i in ins if not i["etf"]][:TOP], "out_f": [i for i in outs if not i["etf"]][:TOP],
+                        "in_e": [i for i in ins if etf_nolev(i)][:TOP], "out_e": [i for i in outs if etf_nolev(i)][:TOP],
+                        "in_el": [i for i in ins if i["etf"]][:TOP], "out_el": [i for i in outs if i["etf"]][:TOP],
                         "n": len(items)}
     return out
 
