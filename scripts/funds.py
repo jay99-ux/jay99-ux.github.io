@@ -80,10 +80,17 @@ def num(v):
         return None
 
 
+TYPE_BRACKET = re.compile(r"^(.*?[\[(][^\])]*?(?:주식|채권|혼합|파생|재간접|부동산|특별자산|자산|MMF|인프라|원유)[^\])]*[\])])")
+
+
 def base_name(name):
-    """클래스(종류) 표기를 떼어 같은 펀드끼리 묶음."""
-    n = re.sub(r"^[┖▷\s]+", "", name)
-    n = re.split(r"종류|Class|클래스|\(운용\)", n)[0]
+    """클래스(종류) 표기를 떼어 같은 펀드끼리 묶음. 펀드 유형 괄호([주식], (채권혼합), [WTI원유-파생형] 등)
+    뒤에 붙는 ClassA·_Ce·(A)·종류C-P·운용 같은 것은 모두 클래스 표기로 봄."""
+    n = re.sub(r"^[┖▷\s]+", "", name).strip()
+    m = TYPE_BRACKET.match(n)
+    if m:
+        return m.group(1).strip()
+    n = re.split(r"종류|Class|클래스|\(운용\)|_운용", n)[0]
     return n.strip()
 
 
@@ -104,13 +111,40 @@ def group_of_code(code):
     return {1: "주식", 2: "채권", 3: "혼합"}.get(head, "대체·기타")
 
 
+VAL_KEYS = ("w1", "r1m", "r1y")
+
+
 def dedupe(items, size_key):
+    """같은 펀드를 하나로: 클래스 표기를 뗀 이름이 같거나, 같은 운용사에서 이름 앞부분과 수익률이 같으면(UH·H, 자펀드 변형).
+    모(母)펀드는 직접 가입하는 상품이 아니라서 뺌. 비정상 수익률(±500% 초과)은 공시 오류로 보고 그 값만 지움."""
     best = {}
     for it in items:
-        k = base_name(it["name"])
-        if k not in best or (it.get(size_key) or 0) > (best[k].get(size_key) or 0):
-            best[k] = dict(it, name=k)
-    return list(best.values())
+        if "모투자신탁" in it["name"]:
+            continue
+        it = dict(it)
+        for k in VAL_KEYS:
+            if it.get(k) is not None and abs(it[k]) > 500:
+                it[k] = None
+        name = base_name(it["name"])
+        val = next((it.get(k) for k in VAL_KEYS if it.get(k) is not None), None)
+        keys = [name]
+        if val is not None:
+            keys.append(it.get("comp", "") + "|" + re.sub(r"[\s\[\(].*$", "", name)[:10] + "|" + format(val, ".2f"))
+        hit = next((best[k] for k in keys if k in best), None)
+        if hit is None or (it.get(size_key) or 0) > (hit.get(size_key) or 0):
+            rec = dict(it, name=name)
+            for k in keys:
+                best[k] = rec
+            if hit is not None:  # 이전 대표를 가리키던 키도 새 대표로
+                for k, v in list(best.items()):
+                    if v is hit:
+                        best[k] = rec
+    seen, out = set(), []
+    for v in best.values():
+        if id(v) not in seen:
+            seen.add(id(v))
+            out.append(v)
+    return out
 
 
 def tops(items, key):
@@ -160,10 +194,16 @@ def flows_from_rows(by_gb):
             items.append({"name": name, "comp": x.get("tmpV2", ""), "type": x.get("tmpV4", ""),
                           "chg": num(x.get("tmpV7")), "orig": num(x.get("tmpV8")), "nav": num(x.get("tmpV9")),
                           "code": x.get("tmpV10", ""), "etf": "상장지수" in name})
-        items = [i for i in items if i["chg"] is not None]
-        out[str(gb)] = {"in": sorted([i for i in items if i["chg"] > 0], key=lambda i: -i["chg"])[:TOP],
-                   "out": sorted([i for i in items if i["chg"] < 0], key=lambda i: i["chg"])[:TOP],
-                   "n": len(items)}
+        uniq = {}
+        for i in items:
+            if i["chg"] is not None:
+                uniq[i["code"] or i["name"]] = i  # 유형별 조회가 겹쳐도 한 번만
+        items = list(uniq.values())
+        ins = sorted([i for i in items if i["chg"] > 0], key=lambda i: -i["chg"])
+        outs = sorted([i for i in items if i["chg"] < 0], key=lambda i: i["chg"])
+        out[str(gb)] = {"in": ins[:TOP], "out": outs[:TOP],
+                        "in_f": [i for i in ins if not i["etf"]][:TOP], "out_f": [i for i in outs if not i["etf"]][:TOP],
+                        "n": len(items)}
     return out
 
 
