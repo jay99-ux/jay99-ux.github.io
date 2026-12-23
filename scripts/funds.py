@@ -116,14 +116,14 @@ VAL_KEYS = ("w1", "r1m", "r1y")
 
 def dedupe(items, size_key):
     """같은 펀드를 하나로: 클래스 표기를 뗀 이름이 같거나, 같은 운용사에서 이름 앞부분과 수익률이 같으면(UH·H, 자펀드 변형).
-    모(母)펀드는 직접 가입하는 상품이 아니라서 뺌. 비정상 수익률(±500% 초과)은 공시 오류로 보고 그 값만 지움."""
+    모(母)펀드는 직접 가입하는 상품이 아니라서 뺌. 비정상 수익률(주간 ±50%·1개월 ±200%·1년 ±500% 초과)은 공시 오류로 보고 그 값만 지움."""
     best = {}
     for it in items:
         if "모투자신탁" in it["name"]:
             continue
         it = dict(it)
-        for k in VAL_KEYS:
-            if it.get(k) is not None and abs(it[k]) > 500:
+        for k in VAL_KEYS:  # 청산·분배·공시 오류로 보이는 값은 지움 (주간 ±50%, 1개월 ±200%, 1년 ±500%)
+            if it.get(k) is not None and abs(it[k]) > {"w1": 50, "r1m": 200}.get(k, 500):
                 it[k] = None
         name = base_name(it["name"])
         val = next((it.get(k) for k in VAL_KEYS if it.get(k) is not None), None)
@@ -148,13 +148,15 @@ def dedupe(items, size_key):
 
 
 def tops(items, key):
-    """{그룹: {"fund": ETF 제외 상위, "all": ETF 포함 상위}}."""
+    """{그룹: {"fund": ETF 제외 상위, "all": ETF 포함 상위, "fund_low"/"all_low": 하위}}."""
     out = {}
     ok = [i for i in items if i.get(key) is not None]
     for g in GROUPS:
         pool = [i for i in ok if g == "전체" or i["group"] == g]
         pool.sort(key=lambda i: -i[key])
-        out[g] = {"all": pool[:TOP], "fund": [i for i in pool if not i["etf"]][:TOP]}
+        low = pool[::-1]
+        out[g] = {"all": pool[:TOP], "fund": [i for i in pool if not i["etf"]][:TOP],
+                  "all_low": low[:TOP], "fund_low": [i for i in low if not i["etf"]][:TOP]}
     return out
 
 
