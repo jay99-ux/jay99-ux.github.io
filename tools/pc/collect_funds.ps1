@@ -1,4 +1,5 @@
-﻿# 금융투자협회 전자공시에서 펀드 자료를 받아 jay99-ux.github.io 저장소에 올립니다.
+﻿# Jay-Fund-Collector
+# 금융투자협회 전자공시에서 펀드 자료를 받아 jay99-ux.github.io 저장소에 올립니다.
 # (금융투자협회 사이트가 해외 GitHub 서버 접속을 막아서, 국내 PC가 대신 받아 올림)
 # 매일 아침 작업 스케줄러가 실행합니다. 직접 실행해도 됩니다.
 $ErrorActionPreference = "Stop"
@@ -62,6 +63,24 @@ function Upload($path, $obj, $token) {
   Write-Log ("올림: $path (" + [math]::Round($json.Length / 1024) + " KB)")
 }
 
+# 0) 저장소에 더 새로운 수집기가 있으면 바꿔 끼우고 새 버전으로 실행 (고칠 때마다 파일을 다시 받지 않아도 되게)
+if (-not $env:JAY_FUND_UPDATED) {
+  try {
+    $wc = New-Object System.Net.WebClient
+    $wc.Encoding = [Text.Encoding]::UTF8
+    $latest = $wc.DownloadString("https://raw.githubusercontent.com/$Repo/main/tools/pc/collect_funds.ps1?t=" + [DateTime]::Now.Ticks)
+    $self = $MyInvocation.MyCommand.Path
+    $current = [IO.File]::ReadAllText($self, [Text.Encoding]::UTF8)
+    if ($latest.Length -gt 1000 -and $latest.Contains("Jay-Fund-Collector") -and $latest.TrimStart([char]0xFEFF) -ne $current.TrimStart([char]0xFEFF)) {
+      [IO.File]::WriteAllText($self, $latest.TrimStart([char]0xFEFF), (New-Object Text.UTF8Encoding($true)))
+      Write-Log "수집기를 최신 버전으로 업데이트했어요"
+      $env:JAY_FUND_UPDATED = "1"
+      & powershell -NoProfile -ExecutionPolicy Bypass -File $self
+      exit $LASTEXITCODE
+    }
+  } catch { Write-Log ("업데이트 확인 건너뜀: " + $_.Exception.Message) }
+}
+
 try {
   Write-Log "===== 수집 시작"
   $token = Get-Token
@@ -80,12 +99,21 @@ try {
   if (-not $base) { throw "최근 10일 안에 자료가 있는 기준일을 찾지 못했습니다" }
   Write-Log "기준일 $base"
 
-  # 2) 순매수·순매도 (전일 / 전주말 / 전월말)
-  $flows = [ordered]@{ "1" = $first }
-  foreach ($gb in @("2","3")) {
-    $x = Call-Kofia "DISMainFlucFundSO" "select" "DISCondFuncDTO" ([ordered]@{tmpV30=$base; tmpV3=""; tmpV5=""; tmpV4=""; tmpV7="1"; tmpV9=$gb; tmpV40="100000000"})
-    $flows[$gb] = Rows $x "selectMeta" $flowKeep
+  # 2) 순매수·순매도 (전일 / 전주말 / 전월말) — 펀드 유형별로 받아야 MMF에 묻히지 않음
+  #    02 주식 03 혼합주식 04 혼합채권 01 채권 13 투자계약 06 파생 07 부동산 08 실물 09 재간접 11 특별자산 12 혼합자산 14 기업성장
+  $types = @("02","03","04","01","13","06","07","08","09","11","12","14")
+  $flows = [ordered]@{}
+  foreach ($gb in @("1","2","3")) {
+    $acc = New-Object System.Collections.ArrayList
+    foreach ($ty in $types) {
+      try {
+        $x = Call-Kofia "DISMainFlucFundSO" "select" "DISCondFuncDTO" ([ordered]@{tmpV30=$base; tmpV3=$ty; tmpV5=""; tmpV4=""; tmpV7="1"; tmpV9=$gb; tmpV40="100000000"})
+        foreach ($r in (Rows $x "selectMeta" $flowKeep)) { [void]$acc.Add($r) }
+      } catch { Write-Log "  유형 $ty / $gb 실패: $($_.Exception.Message)" }
+    }
+    $flows[$gb] = $acc
   }
+  Write-Log ("순매수·순매도 행: 전일 " + $flows["1"].Count + ", 전주말 " + $flows["2"].Count + ", 전월말 " + $flows["3"].Count)
 
   # 3) 주간 수익률 (기준가격등락률, 공모, 설정원본 100억 이상만 보관)
   $x = Call-Kofia "DISFundStdPrcRateSO" "select" "DISCondFuncDTO" ([ordered]@{tmpV30=$base; tmpV3=""; tmpV4=""; tmpV5=""; tmpV7="1"; tmpV11=""; tmpV12=""; tmpV50=""; tmpV51=""})

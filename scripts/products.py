@@ -942,29 +942,39 @@ def render_flows(fr):
         if not rows:
             return '<p class="empty">해당 펀드가 없습니다.</p>'
         body = "".join(
-            '<tr><td class="rk">' + str(i + 1) + '</td><td class="fn">' + escape(r["name"]) + "<small>" + escape(r["comp"])
-            + " · " + escape(r["type"]) + "</small></td>"
+            '<tr><td class="rk">' + str(i + 1) + '</td><td class="fn"><b>' + escape(r["name"]) + "</b><small>" + escape(r["comp"])
+            + " · " + escape(r["type"]) + (" · ETF" if r.get("etf") else "") + "</small></td>"
             '<td class="' + cls + ' rv">' + format(r["chg"], "+,.0f") + '억</td><td class="sz">'
             + (format(r["orig"], ",.0f") + "억" if r.get("orig") is not None else "–") + "</td></tr>"
             for i, r in enumerate(rows))
         return ('<table class="perf ftab"><thead><tr><th>#</th><th>펀드</th><th>증감</th><th>설정원본</th></tr></thead><tbody>'
                 + body + "</tbody></table>")
-    tabs = "".join('<button data-f="' + k + '"' + (' class="on"' if k == "2" else "") + ">" + lab + "</button>"
+    keys = [k for k, _ in names if k in fl]
+    first = "2" if "2" in keys else keys[0]
+    tabs = "".join('<button data-f="' + k + '"' + (' class="on"' if k == first else "") + ">" + lab + "</button>"
                    for k, lab in names if k in fl)
-    panels = "".join(
-        '<div class="fpanel" data-f="' + k + '"' + ("" if k == "2" else ' style="display:none"') + '><div class="fgrid">'
-        '<div class="card tablewrap"><h3>순매수(설정 증가) 상위</h3>' + table(fl[k]["in"], "up") + "</div>"
-        '<div class="card tablewrap"><h3>순매도(설정 감소) 상위</h3>' + table(fl[k]["out"], "down") + "</div></div></div>"
-        for k, _ in names if k in fl)
+    panels = ""
+    for k in keys:
+        for etf in ("0", "1"):
+            v = fl[k]
+            ins, outs = (v["in"], v["out"]) if etf == "1" else (v.get("in_f", v["in"]), v.get("out_f", v["out"]))
+            panels += ('<div class="fpanel" data-f="' + k + '" data-e="' + etf + '"'
+                       + ("" if (k == first and etf == "0") else ' style="display:none"') + '><div class="fgrid">'
+                       '<div class="card tablewrap"><h3>순매수(설정 증가) 상위</h3>' + table(ins, "up") + "</div>"
+                       '<div class="card tablewrap"><h3>순매도(설정 감소) 상위</h3>' + table(outs, "down") + "</div></div></div>")
     bd = (fr or {}).get("base_date", "")
-    js = ("<script>(function(){var b=document.querySelector('.fflow');b.querySelectorAll('.chips button').forEach(function(x){"
-          "x.addEventListener('click',function(){b.querySelectorAll('.chips button').forEach(function(y){y.classList.toggle('on',y===x)});"
-          "b.querySelectorAll('.fpanel').forEach(function(p){p.style.display=p.dataset.f===x.dataset.f?'':'none'})})})})()</script>")
-    return ('<div class="fflow"><div class="chips">' + tabs + "</div>"
+    js = ("<script>(function(){var b=document.querySelector('.fflow'),st={f:'" + first + "',e:'0'};"
+          "function show(){b.querySelectorAll('.fpanel').forEach(function(p){p.style.display=(p.dataset.f===st.f&&p.dataset.e===st.e)?'':'none'})}"
+          "b.querySelectorAll('[data-f]').forEach(function(x){if(x.tagName!=='BUTTON')return;x.addEventListener('click',function(){"
+          "b.querySelectorAll('button[data-f]').forEach(function(y){y.classList.toggle('on',y===x)});st.f=x.dataset.f;show()})});"
+          "b.querySelector('button[data-fe]').addEventListener('click',function(){st.e=st.e==='1'?'0':'1';this.classList.toggle('on',st.e==='1');show()});"
+          "})()</script>")
+    return ('<div class="fflow"><div class="chips">' + tabs + '<span class="lab">조건</span><button data-fe="1">ETF 포함</button></div>'
             + ('<div class="knote">' + bd[:4] + "-" + bd[4:6] + "-" + bd[6:] + " 기준 · 공모펀드 설정원본 증감(억원)</div>" if bd else "")
             + panels
             + '<p class="note">설정원본 증감은 투자자가 새로 넣거나(설정) 뺀(해지) 돈이라 순매수·순매도로 볼 수 있어요. '
-            "금융투자협회 '주요증감펀드' 기준이며 MMF(단기금융)는 법인 단기자금이라 뺐습니다. ETF는 순자산 기준입니다.</p></div>" + js)
+            "금융투자협회 '주요증감펀드'를 펀드 유형별로 받아 합쳤고, MMF(단기금융)는 법인 단기자금이라 뺐습니다. "
+            "기본은 ETF를 뺀 펀드만 보여 주고, ETF는 순자산 기준입니다. 월요일에는 전일과 전주말이 같은 날(지난 금요일)이라 두 탭이 같아요.</p></div>" + js)
 
 
 def page_funds(d, cfg):
