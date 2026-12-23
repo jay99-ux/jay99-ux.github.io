@@ -146,14 +146,12 @@ def latest_date(today):
     raise ValueError("최근 10일 안에 자료가 있는 기준일을 찾지 못했습니다")
 
 
-def flows(ds, first):
+def flows_from_rows(by_gb):
+    """{"1"|"2"|"3": [주요증감펀드 행]} → 순매수·순매도 상위."""
     out = {}
-    for gb in ("1", "2", "3"):  # 전일, 전주말, 전월말
-        r = first if gb == "1" else call(
-            "DISMainFlucFundSO", "select", "DISCondFuncDTO",
-            {"tmpV30": ds, "tmpV3": "", "tmpV5": "", "tmpV4": "", "tmpV7": "1", "tmpV9": gb, "tmpV40": "100000000"})
+    for gb, raw in by_gb.items():
         items = []
-        for x in rows(r, "selectMeta"):
+        for x in raw:
             name = x.get("tmpV3", "")
             if not name or name.startswith(("┖", "▷")):
                 continue  # 클래스 행은 운용펀드 합계와 겹침
@@ -163,18 +161,31 @@ def flows(ds, first):
                           "chg": num(x.get("tmpV7")), "orig": num(x.get("tmpV8")), "nav": num(x.get("tmpV9")),
                           "code": x.get("tmpV10", ""), "etf": "상장지수" in name})
         items = [i for i in items if i["chg"] is not None]
-        out[gb] = {"in": sorted([i for i in items if i["chg"] > 0], key=lambda i: -i["chg"])[:TOP],
+        out[str(gb)] = {"in": sorted([i for i in items if i["chg"] > 0], key=lambda i: -i["chg"])[:TOP],
                    "out": sorted([i for i in items if i["chg"] < 0], key=lambda i: i["chg"])[:TOP],
                    "n": len(items)}
     return out
+
+
+def flows(ds, first):
+    by = {"1": rows(first, "selectMeta")}
+    for gb in ("2", "3"):  # 전주말, 전월말
+        by[gb] = rows(call("DISMainFlucFundSO", "select", "DISCondFuncDTO",
+                           {"tmpV30": ds, "tmpV3": "", "tmpV5": "", "tmpV4": "", "tmpV7": "1", "tmpV9": gb,
+                            "tmpV40": "100000000"}), "selectMeta")
+    return flows_from_rows(by)
 
 
 def weekly(ds):
     r = call("DISFundStdPrcRateSO", "select", "DISCondFuncDTO",
              {"tmpV30": ds, "tmpV3": "", "tmpV4": "", "tmpV5": "", "tmpV7": "1", "tmpV11": "", "tmpV12": "",
               "tmpV50": "", "tmpV51": ""}, timeout=120)
+    return weekly_from_rows(rows(r, "selectMeta"))
+
+
+def weekly_from_rows(raw):
     items = []
-    for x in rows(r, "selectMeta"):
+    for x in raw:
         size = num(x.get("tmpV5"))  # 설정원본(백만원)
         g = group_of_type(x.get("tmpV3", ""))
         if g is None or size is None or size < 10000:  # 100억 미만 제외
@@ -185,6 +196,23 @@ def weekly(ds):
                       "code": x.get("tmpV13", ""), "etf": "상장지수" in name})
     items = dedupe(items, "size")
     return {"n": len(items), "top": tops(items, "w1")}
+
+
+def monthly_from_rows(month, raw):
+    """비교공시 행(각 행에 분류코드 _code 포함) → 1개월·1년 상위."""
+    items = []
+    for x in raw:
+        name = x.get("fundNm", "")
+        code = int(x.get("_code") or 0)
+        if not name or not code:
+            continue
+        items.append({"name": name, "comp": x.get("koreanShotNm", ""), "group": group_of_code(code),
+                      "region": "국내" if code < 200 else "해외", "size": num(x.get("netAsstotAmt")),
+                      "r1m": num(x.get("ropGb1")), "r1y": num(x.get("ropGb5")), "ytd": num(x.get("ropGb10")),
+                      "risk": re.sub(r"\(.*\)", "", x.get("riskRate", "")), "code": x.get("standardCd", ""),
+                      "etf": "상장지수" in name})
+    items = dedupe(items, "size")
+    return {"month": month, "n": len(items), "r1m": tops(items, "r1m"), "r1y": tops(items, "r1y")}
 
 
 def monthly(month):
@@ -211,6 +239,35 @@ def monthly(month):
         time.sleep(0.3)
     items = dedupe(items, "size")
     return {"month": month, "n": len(items), "r1m": tops(items, "r1m"), "r1y": tops(items, "r1y")}
+
+
+def from_pc(pc_dir):
+    """PC(국내)에서 올린 원자료(data/funds/pc_daily.json, pc_monthly.json)로 순위 계산.
+    금융투자협회 전자공시가 해외(GitHub) 접속을 막아서 PC가 대신 받아 올림."""
+    out = {}
+    daily, mon = pc_dir / "pc_daily.json", pc_dir / "pc_monthly.json"
+    if daily.exists():
+        try:
+            d = json.loads(daily.read_text(encoding="utf-8-sig"))
+            out["base_date"] = d.get("base_date", "")
+            out["uploaded_at"] = d.get("uploaded_at", "")
+            if d.get("flows"):
+                out["flows"] = flows_from_rows(d["flows"])
+            if d.get("weekly"):
+                out["weekly"] = weekly_from_rows(d["weekly"])
+        except (ValueError, KeyError, TypeError) as exc:
+            warn("PC 일간 자료 읽기", exc)
+    if mon.exists():
+        try:
+            m = json.loads(mon.read_text(encoding="utf-8-sig"))
+            if m.get("rows"):
+                out["monthly"] = monthly_from_rows(m.get("month", ""), m["rows"])
+        except (ValueError, KeyError, TypeError) as exc:
+            warn("PC 월간 자료 읽기", exc)
+    print("[펀드] PC 자료: 기준일 " + str(out.get("base_date")) + " · 올린 시각 " + str(out.get("uploaded_at"))
+          + " · 주간 후보 " + str((out.get("weekly") or {}).get("n")) + " · 월간(" + str((out.get("monthly") or {}).get("month"))
+          + ") 후보 " + str((out.get("monthly") or {}).get("n")), file=sys.stderr)
+    return out
 
 
 def collect(store_dir, now=None):

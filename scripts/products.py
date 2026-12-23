@@ -970,7 +970,17 @@ def render_flows(fr):
 def page_funds(d, cfg):
     meta = og_meta(cfg, "funds", "펀드 동향 " + share_day(d) + " · by Jay", fund_desc(d.get("fund")))
     fr = d.get("fund_rank")
-    body = ("<section><h2>수익률 상위 펀드</h2>" + render_rank(fr) + "</section>"
+    warn_html = ""
+    bd = (fr or {}).get("base_date", "")
+    if bd:
+        try:
+            age = (datetime.now(KST).date() - datetime.strptime(bd, "%Y%m%d").date()).days
+            if age > 4:
+                warn_html = ('<div class="knote">펀드 순위는 ' + bd[:4] + "-" + bd[4:6] + "-" + bd[6:]
+                             + " 기준이에요. 수집용 PC에서 최근 자료가 올라오지 않았어요.</div>")
+        except ValueError:
+            pass
+    body = (warn_html + "<section><h2>수익률 상위 펀드</h2>" + render_rank(fr) + "</section>"
             "<section><h2>자금 유입 · 유출 상위 펀드</h2>" + render_flows(fr) + "</section>"
             "<section><h2>펀드 유형별 순자산 흐름</h2>" + render_funds(d.get("fund")) + "</section>")
     return shell("funds", "Funds", "펀드 동향", "자동 갱신 " + escape(_gen(d)), body,
@@ -1104,8 +1114,8 @@ def build(cfg, docs, store, now=None, demo_day=None):
         for key in ("dart", "els_trend", "fund"):
             if (data.get(key) or {}).get("error") and (prev.get(key) or {}).get("items"):
                 data[key] = dict(prev[key], stale=True)
-        try:
-            fr = funds.collect(store.parent.parent / "funds", now)
+        try:  # PC가 올린 원자료로 계산 (GitHub에서는 금융투자협회 전자공시 접속이 막혀 있음)
+            fr = funds.from_pc(store.parent.parent / "funds")
         except Exception as exc:  # noqa: BLE001
             warn("펀드 상품별", exc)
             fr = {}
