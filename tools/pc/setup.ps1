@@ -1,5 +1,6 @@
 ﻿# 처음 한 번 실행: GitHub 토큰 저장 + 매일 아침 자동 실행 등록 + 바로 한 번 수집
 $Here = Split-Path -Parent $MyInvocation.MyCommand.Path
+trap { Write-Host ""; Write-Host ("오류: " + $_.Exception.Message) -ForegroundColor Red; Read-Host "Enter 를 누르면 닫혀요"; exit 1 }
 Write-Host ""
 Write-Host "== Jay 펀드 자료 수집기 설치 ==" -ForegroundColor Cyan
 Write-Host "GitHub 토큰(github_pat_...)을 붙여 넣고 Enter 를 누르세요. (화면에는 보이지 않아요)"
