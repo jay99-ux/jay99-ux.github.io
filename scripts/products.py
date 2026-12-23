@@ -893,12 +893,12 @@ def render_rank(fr):
     wk, mo = fr.get("weekly") or {}, fr.get("monthly") or {}
     data, labels = {}, {}
     if wk.get("top"):
-        data["w"] = {g: {e: _slim(v[e], "w1", "w") for e in ("all", "fund")} for g, v in wk["top"].items()}
+        data["w"] = {g: {e: _slim(v.get(e, []), "w1", "w") for e in ("all", "fund", "all_low", "fund_low")} for g, v in wk["top"].items()}
         bd = fr.get("base_date", "")
         labels["w"] = (bd[4:6].lstrip("0") + "/" + bd[6:8].lstrip("0") + " 기준가 · 전주말 대비") if bd else "전주말 대비"
     for key, p, lab in (("r1m", "m", "최근 1개월"), ("r1y", "y", "최근 1년")):
         if mo.get(key):
-            data[p] = {g: {e: _slim(v[e], key, p) for e in ("all", "fund")} for g, v in mo[key].items()}
+            data[p] = {g: {e: _slim(v.get(e, []), key, p) for e in ("all", "fund", "all_low", "fund_low")} for g, v in mo[key].items()}
             m = mo.get("month", "")
             labels[p] = lab + " · " + (m[:4] + "년 " + m[4:].lstrip("0") + "월 월초 기준" if m else "")
     if not data:
@@ -908,10 +908,10 @@ def render_rank(fr):
     groups = "".join('<button data-g="' + g + '"' + (' class="on"' if g == "전체" else "") + ">" + g + "</button>"
                      for g in funds.GROUPS)
     js = ("<script>(function(){var D=" + json.dumps(data, ensure_ascii=False) + ",L=" + json.dumps(labels, ensure_ascii=False) + ","
-          "st={p:'" + next(iter(data)) + "',g:'전체',etf:false},box=document.querySelector('.frank');"
+          "st={p:'" + next(iter(data)) + "',g:'전체',etf:false,low:false},box=document.querySelector('.frank');"
           "function esc(x){return String(x==null?'':x).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}"
           "function f(v){return v==null?'–':(v>0?'+':'')+v.toFixed(2)+'%'}"
-          "function draw(){var rows=((D[st.p]||{})[st.g]||{})[st.etf?'all':'fund']||[];"
+          "function draw(){var rows=((D[st.p]||{})[st.g]||{})[(st.etf?'all':'fund')+(st.low?'_low':'')]||[];"
           "box.querySelector('.fr-lab').textContent=L[st.p]||'';"
           "box.querySelector('tbody').innerHTML=rows.length?rows.map(function(r,i){return '<tr><td class=\"rk\">'+(i+1)+'</td>'"
           "+'<td class=\"fn\"><b>'+esc(r.n)+'</b>'"
@@ -921,9 +921,11 @@ def render_rank(fr):
           "box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){"
           "if(b.dataset.p){st.p=b.dataset.p;box.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('on',x===b)})}"
           "else if(b.dataset.g){st.g=b.dataset.g;box.querySelectorAll('[data-g]').forEach(function(x){x.classList.toggle('on',x===b)})}"
+          "else if(b.dataset.o){st.low=b.dataset.o==='low';box.querySelectorAll('[data-o]').forEach(function(x){x.classList.toggle('on',x===b)})}"
           "else{st.etf=!st.etf;b.classList.toggle('on',st.etf)}draw()})});draw()})()</script>")
     return ('<div class="frank"><div class="chips">' + tabs + '</div><div class="chips sorts">' + groups
-            + '<span class="lab">조건</span><button data-etf="1">ETF 포함</button></div>'
+            + '<span class="lab">순서</span><button data-o="high" class="on">상위</button><button data-o="low">하위</button>'
+            '<span class="lab">조건</span><button data-etf="1">ETF 포함</button></div>'
             '<div class="knote fr-lab"></div>'
             '<div class="card tablewrap"><table class="perf ftab"><thead><tr><th>#</th><th>펀드</th><th>수익률</th><th>규모</th></tr></thead>'
             "<tbody></tbody></table></div>"
@@ -990,7 +992,7 @@ def page_funds(d, cfg):
                              + " 기준이에요. 수집용 PC에서 최근 자료가 올라오지 않았어요.</div>")
         except ValueError:
             pass
-    body = (warn_html + "<section><h2>수익률 상위 펀드</h2>" + render_rank(fr) + "</section>"
+    body = (warn_html + "<section><h2>펀드 수익률 순위</h2>" + render_rank(fr) + "</section>"
             "<section><h2>자금 유입 · 유출 상위 펀드</h2>" + render_flows(fr) + "</section>"
             "<section><h2>펀드 유형별 순자산 흐름</h2>" + render_funds(d.get("fund")) + "</section>")
     return shell("funds", "Funds", "펀드 동향", "자동 갱신 " + escape(_gen(d)), body,
