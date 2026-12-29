@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:06:37+00:00",
+  "generated_at": "2026-12-29T04:01:29+00:00",
   "indices": [
     {
       "date": "2026-12-28",
@@ -1155,9 +1155,9 @@
   "macro": [
     {
       "date": "2026-12-28",
-      "close": 80.12000274658203,
-      "change": -0.80999755859375,
-      "pct": -1.0008619245512935,
+      "close": 80.83000183105469,
+      "change": -0.09999847412109375,
+      "pct": -0.12356168756210725,
       "spark": [
         83.68,
         83.08,
@@ -1180,17 +1180,17 @@
         84.34,
         81.29,
         80.93,
-        80.12
+        80.83
       ],
       "perf": {
-        "w1": -2.2211369790056668,
-        "m1": -3.5628298257526447,
-        "ytd": 39.53327290406228
+        "w1": -1.3546504482292443,
+        "m1": -2.7082329687178275,
+        "ytd": 40.76977430969391
       },
       "hi52": 112.94999694824219,
-      "dd52": -29.065954040445042,
-      "ma200": 89.46770015716552,
-      "vs200": -10.448125294561772,
+      "dd52": -28.43735810980682,
+      "ma200": 89.47125015258788,
+      "vs200": -9.658128512562492,
       "src": "Yahoo",
       "name": "WTI 유가",
       "symbol": "CL=F",
@@ -1200,9 +1200,9 @@
     },
     {
       "date": "2026-12-28",
-      "close": 3615.60009765625,
-      "change": -31.099853515625,
-      "pct": -0.8528218370593116,
+      "close": 3627.39990234375,
+      "change": -19.300048828125,
+      "pct": -0.5292469653809299,
       "spark": [
         3535.8,
         3639.6001,
@@ -1225,17 +1225,17 @@
         3607.3,
         3618.6001,
         3646.7,
-        3615.6001
+        3627.3999
       ],
       "perf": {
-        "w1": -0.5583158291682988,
-        "m1": -0.6594131046280371,
-        "ytd": -16.712353635699294
+        "w1": -0.23377981320444885,
+        "m1": -0.33520702783683687,
+        "ytd": -16.440537634638396
       },
       "hi52": 5318.39990234375,
-      "dd52": -32.01714492994591,
-      "ma200": 4273.114494628906,
-      "vs200": -15.387240332528396,
+      "dd52": -31.795277358793538,
+      "ma200": 4273.1734936523435,
+      "vs200": -15.112271764014928,
       "src": "Yahoo",
       "name": "금",
       "symbol": "GC=F",
@@ -1245,9 +1245,9 @@
     },
     {
       "date": "2026-12-29",
-      "close": 1336.97998046875,
-      "change": 3.72998046875,
-      "pct": 0.27976602053253324,
+      "close": 1334.31005859375,
+      "change": 1.06005859375,
+      "pct": 0.07950936386649166,
       "spark": [
         1343.53,
         1331.47,
@@ -1270,17 +1270,17 @@
         1336.33,
         1336.25,
         1333.25,
-        1336.98
+        1334.3101
       ],
       "perf": {
-        "w1": 0.4108095818286639,
-        "m1": -0.4875253016527581,
-        "ytd": -7.019218957500151
+        "w1": 0.21029123383142778,
+        "m1": -0.6862496931274498,
+        "ytd": -7.204899689363398
       },
       "hi52": 1554.47998046875,
-      "dd52": -13.99181737512074,
-      "ma200": 1421.8536499023437,
-      "vs200": -5.9692268215806195,
+      "dd52": -14.163573969515408,
+      "ma200": 1421.8403002929688,
+      "vs200": -6.156123277781845,
       "src": "Yahoo",
       "name": "달러/원",
       "symbol": "KRW=X",
@@ -1290,9 +1290,9 @@
     },
     {
       "date": "2026-12-28",
-      "close": 106.4219970703125,
-      "change": 0.36199951171875,
-      "pct": 0.3413157835674664,
+      "close": 106.45800018310547,
+      "change": 0.39800262451171875,
+      "pct": 0.37526177038787767,
       "spark": [
         103.67,
         104.01,
@@ -1315,17 +1315,17 @@
         106.11,
         106.37,
         106.06,
-        106.422
+        106.458
       ],
       "perf": {
-        "w1": 0.24679106929668126,
-        "m1": 2.3190028694767717,
-        "ytd": 8.284491648498848
+        "w1": 0.28070507791668753,
+        "m1": 2.353617918081241,
+        "ytd": 8.321124852853924
       },
       "hi52": 106.62000274658203,
-      "dd52": -0.18571156553067736,
-      "ma200": 100.87851028442383,
-      "vs200": 5.495210793913374,
+      "dd52": -0.15194387479205984,
+      "ma200": 100.8786902999878,
+      "vs200": 5.530712052789566,
       "src": "Yahoo",
       "name": "달러 인덱스",
       "symbol": "DX-Y.NYB",
@@ -1380,9 +1380,9 @@
     },
     {
       "date": "2026-12-29",
-      "close": 49007.9296875,
-      "change": -229.05859375,
-      "pct": -0.46521650033015544,
+      "close": 49053.12109375,
+      "change": -183.8671875,
+      "pct": -0.373433050879797,
       "spark": [
         47403.4336,
         47297.5195,
@@ -1405,17 +1405,17 @@
         49856.1289,
         49297.6445,
         49236.9883,
-        49007.9297
+        49053.1211
       ],
       "perf": {
-        "w1": 2.1349208358566463,
-        "m1": -18.264924726514543,
-        "ytd": -43.99658784426214
+        "w1": 2.229101935308031,
+        "m1": -18.189554821784604,
+        "ytd": -43.94494573315371
       },
       "hi52": 96929.328125,
-      "dd52": -49.439523995978384,
-      "ma200": 68249.852109375,
-      "vs200": -28.19335401787907,
+      "dd52": -49.39290094893557,
+      "ma200": 68250.07806640625,
+      "vs200": -28.127377310803826,
       "src": "Yahoo",
       "name": "비트코인",
       "symbol": "BTC-USD",
@@ -1454,16 +1454,34 @@
   ],
   "news": [
     {
+      "title": "Tougher U.S. chip curbs put Washington and Beijing’s trade truce to the test",
+      "link": "",
+      "source": "CNBC",
+      "time": "2026-12-29T03:55:19+00:00"
+    },
+    {
+      "title": "Singapore Dollar Consolidates Amid Holiday-Thinned Trading",
+      "link": "",
+      "source": "WSJ 마켓",
+      "time": "2026-12-29T03:28:00+00:00"
+    },
+    {
+      "title": "A New Breed of Firms Is Encroaching on Private Equity’s Turf",
+      "link": "https://www.wsj.com/finance/investing/a-new-breed-of-firms-is-encroaching-on-private-equitys-turf-03bdcbac?mod=rss_markets_main",
+      "source": "WSJ 마켓",
+      "time": "2026-12-29T03:00:00+00:00"
+    },
+    {
+      "title": "Sound smart this holiday season with these conversation starters around AI, wealth and more",
+      "link": "https://www.marketwatch.com/story/sound-smart-at-your-holiday-table-with-these-conversation-starters-around-ai-wealth-and-more-0300d163?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "time": "2026-12-29T00:50:00+00:00"
+    },
+    {
       "title": "U.S. investors double down on domestic prediction markets after regulatory losses in India",
       "link": "https://www.cnbc.com/2026/12/28/india-online-gaming-ban-us-prediction-markets-investors.html",
       "source": "CNBC",
       "time": "2026-12-28T22:02:35+00:00"
-    },
-    {
-      "title": "U.S. Stocks Decline Slightly After Cuba Strike",
-      "link": "https://www.wsj.com/finance/stocks/u-s-stocks-decline-slightly-after-cuba-strike-2604b96a?mod=rss_markets_main",
-      "source": "WSJ 마켓",
-      "time": "2026-12-28T21:39:00+00:00"
     },
     {
       "title": "Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
@@ -1496,12 +1514,6 @@
       "time": "2026-12-28T18:13:00+00:00"
     },
     {
-      "title": "From AI bets to oil shocks: Turbulent 2026 in six charts",
-      "link": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
-      "source": "CNBC",
-      "time": "2026-12-28T17:31:11+00:00"
-    },
-    {
       "title": "In a Weird 2026, Gold Often Traded More Like a Stock Than a Safe Haven",
       "link": "https://www.wsj.com/finance/commodities-futures/in-a-weird-2026-gold-often-traded-more-like-a-stock-than-a-safe-haven-34a7342f?mod=rss_markets_main",
       "source": "WSJ 마켓",
@@ -1512,18 +1524,6 @@
       "link": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html",
       "source": "CNBC",
       "time": "2026-12-28T17:16:45+00:00"
-    },
-    {
-      "title": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-      "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-      "source": "CNBC",
-      "time": "2026-12-28T14:33:25+00:00"
-    },
-    {
-      "title": "Trump says he will let export control bill become law without his signature",
-      "link": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
-      "source": "CNBC",
-      "time": "2026-12-28T14:21:13+00:00"
     }
   ],
   "fed": [
@@ -1590,10 +1590,10 @@
   },
   "market_date": "2026-12-28",
   "headline": {
-    "text": "The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
-    "tag": "연준",
-    "link": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
-    "source": "CNBC",
+    "text": "Stock Market News, Dec. 28, 2026: Cuba Strike, Chip Bill Send Nasdaq Lower",
+    "tag": "AI",
+    "link": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-28-2026?mod=rss_markets_main",
+    "source": "WSJ 마켓",
     "note": "",
     "manual": false
   },
